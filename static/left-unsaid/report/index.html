@@ -2545,13 +2545,14 @@ table.nt.rw td:first-child { font-weight: 600; }
 
 /* readability pass (user, 28 Nov) */
 :root { --head: #4e2a8a; --head-mark: #7a4ec2; --find-bg: #f5f0fc; --find-edge: #e6dcf7; --ink-2: #383838; --ink-3: #575757;
+  --track: #ffffff;
   --head-line: color-mix(in srgb, var(--head) 38%, transparent); }
+/* dark, reworked (user, 28 Nov: "the dark mode of the report is just too hard to read"): a softer graphite, text a
+   little off white so it glares less, muted lilac headings, a quieter violet under the figures and brighter tracks */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --head: #cfbff8; --head-mark: #a98bf0; --find-bg: #2a2538; --find-edge: #3c3452;
-    --ink-2: #cacad2; --ink-3: #acacb6; }
+  :root:not([data-theme="light"]) { --page: #1d1e22; --mist: #26272c; --mist-2: #2e2f35; --hl: #2a2b30; --hl-edge: #3a3b42; --rule: #303137; --edge: #3b3c43; --ink: #e3e3e8; --ink-2: #c0c0c8; --ink-3: #a1a1ab; --head: #cbbdf4; --head-mark: #a991ee; --find-bg: #25222e; --find-edge: #342f45; --track: rgba(255, 255, 255, 0.09); }
 }
-:root[data-theme="dark"] { --head: #cfbff8; --head-mark: #a98bf0; --find-bg: #2a2538; --find-edge: #3c3452;
-  --ink-2: #cacad2; --ink-3: #acacb6; }
+:root[data-theme="dark"] { --page: #1d1e22; --mist: #26272c; --mist-2: #2e2f35; --hl: #2a2b30; --hl-edge: #3a3b42; --rule: #303137; --edge: #3b3c43; --ink: #e3e3e8; --ink-2: #c0c0c8; --ink-3: #a1a1ab; --head: #cbbdf4; --head-mark: #a991ee; --find-bg: #25222e; --find-edge: #342f45; --track: rgba(255, 255, 255, 0.09); }
 main:is(.pg-post, .pg-report) :is(h2, h3), main:is(.pg-post, .pg-report) :is(section.sub > h3, .sub > .f-head > h3) { color: var(--head); }
 main:is(.pg-post, .pg-report) .f-head .eyebrow { color: var(--head-mark); }
 /* a heading's own link: a # beside it on hover or focus, always faintly there on a touch screen */
@@ -2640,7 +2641,27 @@ main:is(.pg-post, .pg-report) table.nt td:first-child { font-weight: 600; }
   :is(main, header):is(.pg-post, .pg-report) figure:not(.run-view, figure figure)::before { border-radius: 14px; }
 }
 /* the drawing's own pale parts sit on the page's white, so they still read on the panel */
-:is(.pg-post, .pg-report) figure .chart-track { background: var(--page); }
+:is(.pg-post, .pg-report) figure .chart-track { background: var(--track); }
+/* one rhythm around figures (user, 28 Nov: "spacing before and after figs is very uneven", "even ~28px, compact"):
+   every figure keeps 28px above its panel and below its caption, the figures that close a finding included, and the
+   next finding starts about twice that below. A finding stacks its parts as a column of blocks, so the space between
+   them is the larger of their margins, never their sum. */
+:is(main, header):is(.pg-post, .pg-report) figure:not(.run-view, figure figure) { margin-block: 28px; }
+main:is(.pg-post, .pg-report) .figs { display: block; gap: 0; margin-block: 28px; }
+main:is(.pg-post, .pg-report) :is(.finding, .finding.card, .finding.pending) { display: block; margin-top: 28px; padding-top: 28px; }
+main:is(.pg-post, .pg-report) .finding > * { margin-block: 0; }
+main:is(.pg-post, .pg-report) .finding > * + * { margin-top: 22px; }
+main:is(.pg-post, .pg-report) .finding > :is(figure, .figs) { margin-block: 28px; }
+main:is(.pg-post, .pg-report) .finding > .f-head + * { margin-top: 20px; }
+main.pg-post > section.part:not(:first-child) { padding-top: 28px; }
+/* the interval now waits in a tip, so a bar's value needs only its own width and the bar keeps the rest */
+:is(.pg-post, .pg-report) .chart.full.grouped .chart-row { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 4.4rem; }
+@media (max-width: 560px) {
+  :is(.pg-post, .pg-report) :is(.grouped, .chart.full.grouped) .chart-row { grid-template-columns: minmax(0, 7.6rem) minmax(0, 1fr) 3.9rem; gap: 10px; }
+}
+:is(.pg-post, .pg-report) :is(.pair-bar, .chart.full .pair-bar) { grid-template-columns: minmax(0, 1fr) 3.9rem; }
+/* an opened fold's pill already keeps 14px below it */
+main:is(.pg-post, .pg-report) details[open] > summary + figure { margin-top: 14px; }
 </style>
 </head>
 <body data-pagefind-ignore="all">
