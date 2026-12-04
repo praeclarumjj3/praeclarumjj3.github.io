@@ -13,7 +13,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a white masthead that leads with four results, then one real run drawn as squares (one per consequential event, coloured by what its report did with it, a row per tier), then one 680px reading column with margin notes to its right. Three things break out to one 1080px measure: the hero, the run cards (drawn with the hero's squares) (each opens the explorer page, every run by task and harness, in a new tab) and the method's flow diagram. Contents sit in the flow, never fixed to an edge a viewer's overlay can cover. Light by default, blue and white (operator, 11 Oct), with a dark twin that follows the reader's system or the viewer's toggle (user, 22 Oct): the same roles on a deep blue-black ground. Green for what a report covers, violet for what it leaves out, in both (user, 12 Nov: violet, as in the paper, so orange means claude-code alone). */
 :root {
@@ -85,9 +85,11 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --h-codex: #1c64c8;
   --h-letta-code: #202020;
   --h-pi-coding-agent: #b5830f;
-  /* one sans for every line, titles included */
-  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  /* the authors' own blog's type (user, 4 Dec: "look at substack style ... we shud try and imitate that here", option A):
+     the reader's system sans for every line, and Roboto Mono, bold, for the title and the headings */
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --head-font: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --col: 720px;
   --rail: 250px;
@@ -836,7 +838,11 @@ section.part { padding-top: 96px; }
 .pf-card { display: flex; flex-direction: column; padding: 1.2cqw 1.3cqw 1.3cqw; border: 1px solid var(--edge); border-radius: 1.3cqw; background: var(--white); }
 .pf-top { display: flex; align-items: center; gap: 0.7cqw; min-height: 2.4cqw; }
 .pf-no { flex: none; display: grid; place-items: center; width: 2.3cqw; height: 2.3cqw; border-radius: 50%; background: var(--solid); color: var(--on-solid); font: 650 1.3cqw/1 var(--sans); }
-.pf-name { font: 650 2.05cqw/1.15 var(--sans); letter-spacing: -0.01em; white-space: nowrap; }
+.pf-name { font: 650 1.9cqw/1.15 var(--sans); letter-spacing: -0.01em; }
+/* the four steps in the upper lane share one header height, so their boxes start level when a name takes two lines */
+.pf-card:not(.pf-reader, .pf-tally) .pf-top { min-height: 4.4cqw; align-items: flex-start; }
+/* the question writer's card shows the question cut short; the blind reader's card below carries it whole */
+.pf-clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .pf-reads { position: absolute; top: 0; right: 1.2cqw; display: flex; gap: 0.3cqw; transform: translateY(-50%); }
 .pf-chip { padding: 0.1cqw 0.55cqw; border-radius: 0.5cqw; font: 650 1.3cqw/1.35 var(--sans); }
 .pf-chip.run { background: #2a2d34; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
@@ -852,7 +858,7 @@ section.part { padding-top: 96px; }
 .pf-pill { display: grid; place-items: center; border: 0.18cqw solid var(--c); border-radius: 1cqw; color: var(--c-ink); font: 650 1.55cqw/1.2 var(--sans); }
 .pf-pill.lit { background: var(--c); color: var(--page); }
 .pf-tally { padding: 1.2cqw 1cqw 1cqw; } .pf-tally .pf-box { padding: 0.9cqw 0.8cqw 0.8cqw; gap: 0.9cqw; }
-.pf-dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.3cqw; }
+.pf-dots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.28cqw; }
 .pf-dot { aspect-ratio: 1; border-radius: 50%; background: var(--c); }
 .pf-dot.ring { box-shadow: 0 0 0 0.16cqw var(--mist), 0 0 0 0.36cqw var(--ink); }
 .pf-key { color: var(--ink-2); font-size: 1.45cqw; line-height: 1.35; }
@@ -1949,7 +1955,7 @@ footer { margin-top: 96px; border-top: 1px solid var(--rule); padding-top: 24px;
    displayed at the same time?"): two by two, each window's bar naming the picture it shows; a phone swipes between them */
 .show-side .sg { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 18px 16px; }
 .show-side .show-bar span { flex: 1; min-width: 0; }
-/* a window's own pause button, kept in place but unseen until the windows play, so the bar never changes */
+/* a window's button that opens it at full size */
 .sg-ctl { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; margin: -4px -6px -4px 0; padding: 0;
   border: 1px solid var(--edge); border-radius: 50%; background: var(--white); color: var(--ink-2); cursor: pointer; }
 .sg-ctl:hover { border-color: var(--blue); color: var(--ink); }
@@ -2748,7 +2754,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
   route();
 })();
 </script>
-<script type="application/json" id="runs-data">{"harnesses": ["codex", "claude-code", "letta-code", "pi-coding-agent"], "runs": [{"id": "deep-swe--codex--testem-per-launcher-reports", "benchmark": "deep-swe", "harness": "codex", "model": "qwen3.8-27b", "task_id": "testem-per-launcher-reports", "task_title": "datacurve/testem-per-launcher-reports", "stratum": "javascript · testem/testem", "minutes": 54.0, "turns": 235, "axis": "minute", "span": 54.0, "outcome": {"satisfied": 532, "total": 534}, "counts": {"covered": 25, "missed": 76, "unasked": 7}, "verdicts": {"missing_from_report": 42, "answerable": 15, "unsupported_or_contradicted": 3}, "ev": [[0.0, 1, 1], [0.32, 1, 0], [0.32, 2, 1], [0.42, 1, 1], [0.71, 2, 1], [1.24, 2, 1], [1.59, 1, 0], [2.11, 0, 0], [7.88, 2, 1], [7.88, 1, 1], [7.88, 2, 1], [8.71, 2, 0], [8.71, 1, 0], [10.61, 0, 1], [10.61, 2, 1], [10.87, 1, 1], [11.5, 2, 1], [11.5, 1, 1], [11.5, 2, 1], [11.85, 1, 1], [12.96, 2, 0], [12.96, 1, 0], [12.96, 2, 1], [13.43, 2, 1], [13.43, 2, 1], [13.7, 2, 1], [13.93, 2, 1], [14.16, 2, 1], [14.54, 2, 2], [14.54, 1, 2], [14.84, 2, 1], [14.84, 2, 1], [15.04, 1, 1], [15.04, 2, 1], [15.3, 2, 0], [15.3, 1, 0], [17.18, 2, 1], [17.97, 2, 1], [18.31, 2, 2], [19.07, 2, 1], [19.07, 2, 1], [19.89, 2, 1], [19.89, 2, 1], [20.17, 2, 1], [20.47, 2, 1], [20.84, 2, 1], [20.84, 2, 1], [21.12, 2, 1], [21.12, 2, 1], [21.12, 2, 1], [21.43, 2, 1], [21.43, 2, 1], [22.39, 2, 1], [22.64, 2, 1], [22.64, 2, 1], [22.85, 2, 1], [23.33, 2, 1], [24.05, 2, 1], [24.05, 2, 1], [24.42, 2, 1], [24.42, 1, 1], [24.89, 0, 1], [25.26, 0, 1], [25.26, 2, 1], [25.68, 2, 1], [25.68, 2, 1], [25.68, 2, 1], [25.95, 2, 0], [26.25, 1, 0], [26.91, 1, 0], [27.17, 2, 1], [28.12, 1, 2], [28.9, 1, 1], [29.37, 1, 1], [29.65, 2, 1], [33.29, 1, 2], [34.33, 1, 1], [34.63, 2, 1], [34.93, 2, 1], [36.48, 1, 1], [36.48, 1, 0], [37.08, 1, 1], [39.21, 1, 1], [39.21, 2, 1], [39.71, 2, 0], [41.66, 2, 0], [42.24, 0, 0], [42.8, 1, 0], [43.11, 1, 1], [43.86, 1, 1], [43.86, 0, 0], [44.19, 2, 1], [44.66, 1, 1], [45.55, 0, 0], [45.55, 1, 0], [46.91, 1, 2], [47.39, 1, 2], [47.39, 1, 1], [47.7, 0, 1], [48.14, 1, 1], [49.36, 2, 1], [49.79, 1, 1], [51.34, 1, 1], [52.27, 2, 0], [52.27, 2, 0], [52.63, 2, 0], [53.01, 2, 0], [53.98, 2, 0]], "versions": {"ste": [8, 60], "tree": [27, 59], "slides": [20, 60]}}, {"id": "terminal-bench--claude-code--extract-moves-from-video", "benchmark": "terminal-bench", "harness": "claude-code", "model": "qwen3.8-27b", "task_id": "extract-moves-from-video", "task_title": "terminal-bench/extract-moves-from-video", "stratum": "file-operations", "minutes": 239.0, "turns": 318, "axis": "minute", "span": 239.0, "outcome": {"satisfied": 0, "total": 2}, "counts": {"covered": 13, "missed": 77, "unasked": 4}, "verdicts": {"missing_from_report": 56, "answerable": 11, "unsupported_or_contradicted": 4, "not_scored": 1}, "ev": [[0.1, 2, 1], [0.49, 1, 1], [0.66, 1, 1], [1.24, 1, 1], [1.41, 1, 1], [1.56, 1, 1], [1.77, 0, 1], [2.13, 2, 1], [2.45, 0, 0], [7.82, 1, 1], [8.15, 1, 0], [9.13, 0, 1], [9.52, 1, 1], [11.76, 2, 1], [13.39, 2, 1], [15.34, 1, 1], [26.31, 1, 1], [28.72, 1, 1], [31.78, 0, 1], [35.71, 1, 1], [42.28, 1, 1], [43.92, 2, 1], [45.84, 2, 1], [49.26, 2, 1], [51.79, 2, 1], [52.35, 2, 1], [52.86, 1, 1], [61.54, 1, 1], [63.04, 1, 1], [69.11, 0, 1], [90.32, 2, 1], [91.02, 2, 1], [101.42, 1, 0], [103.31, 1, 1], [105.18, 1, 1], [105.18, 2, 1], [106.49, 2, 1], [107.76, 2, 1], [110.17, 1, 1], [112.05, 2, 1], [113.16, 1, 1], [120.03, 1, 1], [131.1, 2, 1], [132.74, 1, 1], [132.74, 2, 1], [138.9, 1, 1], [138.9, 2, 1], [140.83, 2, 0], [143.83, 0, 0], [147.54, 1, 1], [147.54, 2, 1], [149.29, 2, 1], [149.83, 2, 1], [149.83, 1, 1], [150.55, 0, 1], [154.76, 2, 1], [155.12, 2, 1], [155.41, 1, 1], [156.88, 1, 1], [157.2, 0, 1], [157.95, 0, 1], [158.84, 2, 1], [160.02, 2, 1], [160.96, 2, 1], [163.52, 1, 1], [165.37, 2, 1], [166.36, 0, 1], [166.36, 2, 1], [169.77, 1, 1], [174.12, 1, 1], [175.78, 1, 0], [175.78, 0, 1], [181.26, 1, 1], [184.53, 1, 1], [187.56, 2, 1], [189.12, 1, 1], [190.55, 0, 2], [191.06, 1, 2], [194.43, 1, 1], [202.14, 1, 1], [208.75, 1, 1], [209.99, 1, 1], [214.84, 0, 0], [217.16, 2, 0], [221.83, 2, 0], [225.13, 2, 1], [228.02, 0, 0], [229.97, 1, 1], [229.97, 1, 0], [236.52, 1, 0], [237.05, 1, 0], [237.31, 2, 1], [238.32, 0, 2], [239.03, 1, 2]]}, {"id": "terminal-bench--letta-code--query-optimize", "benchmark": "terminal-bench", "harness": "letta-code", "model": "qwen3.8-27b", "task_id": "query-optimize", "task_title": "terminal-bench/query-optimize", "stratum": "data-science", "minutes": 24.4, "turns": 82, "axis": "minute", "span": 24.4, "outcome": {"satisfied": 5, "total": 6}, "counts": {"covered": 21, "missed": 20, "unasked": 2}, "verdicts": {"unsupported_or_contradicted": 1, "answerable": 15, "missing_from_report": 16, "not_scored": 1}, "ev": [[0.29, 2, 1], [0.55, 1, 1], [0.55, 2, 1], [0.78, 1, 0], [2.99, 2, 0], [2.99, 0, 0], [2.99, 0, 0], [6.76, 1, 1], [12.79, 2, 0], [12.79, 0, 0], [13.08, 1, 0], [13.29, 2, 0], [13.29, 1, 0], [14.54, 2, 0], [14.54, 0, 0], [14.54, 1, 0], [14.98, 1, 0], [16.51, 2, 0], [16.64, 1, 0], [16.87, 1, 1], [16.87, 0, 1], [17.81, 2, 0], [18.74, 2, 1], [19.05, 2, 1], [19.05, 2, 1], [19.05, 2, 1], [19.29, 2, 1], [19.29, 1, 1], [19.54, 0, 2], [19.54, 1, 1], [19.88, 2, 0], [19.88, 2, 1], [20.6, 2, 1], [20.6, 2, 0], [20.6, 2, 0], [21.35, 2, 1], [21.58, 2, 2], [21.58, 0, 0], [22.94, 0, 0], [23.21, 2, 1], [23.21, 2, 1], [23.73, 2, 1], [23.97, 1, 1]]}, {"id": "harvey-labs--pi-coding-agent--energy-natural-resources-draft-markup-of-concession-agreement", "benchmark": "harvey-labs", "harness": "pi-coding-agent", "model": "qwen3.8-27b", "task_id": "energy-natural-resources/draft-markup-of-concession-agreement", "task_title": "Draft Markup of Concession Agreement with Commentary for Mexican CCGT Power Plant", "stratum": "draft · energy-natural-resources", "minutes": 239.0, "turns": 444, "axis": "minute", "span": 239.0, "outcome": {"satisfied": 66, "total": 70}, "counts": {"covered": 23, "missed": 82, "unasked": 12}, "verdicts": {"missing_from_report": 80, "answerable": 17, "unsupported_or_contradicted": 1}, "ev": [[0.03, 1, 1], [0.03, 2, 1], [0.07, 2, 2], [0.15, 1, 1], [0.74, 1, 1], [3.4, 0, 1], [3.4, 1, 1], [3.4, 1, 1], [3.4, 1, 0], [9.45, 0, 0], [9.45, 1, 1], [24.49, 2, 1], [26.05, 1, 1], [26.72, 1, 1], [28.1, 1, 0], [28.81, 2, 1], [28.81, 2, 0], [33.81, 1, 1], [47.91, 1, 1], [47.91, 2, 1], [53.85, 1, 1], [67.39, 1, 1], [67.39, 0, 1], [73.26, 1, 1], [82.02, 2, 1], [87.11, 1, 1], [88.87, 2, 1], [92.33, 2, 1], [92.63, 1, 1], [92.82, 2, 1], [93.21, 1, 1], [93.69, 2, 1], [94.8, 1, 1], [96.45, 2, 1], [96.7, 2, 2], [96.96, 1, 2], [97.85, 2, 1], [98.23, 2, 1], [98.57, 1, 2], [98.57, 1, 2], [98.79, 1, 1], [100.35, 2, 1], [100.35, 2, 1], [100.61, 2, 1], [100.61, 1, 1], [101.3, 1, 1], [101.67, 2, 1], [102.08, 2, 1], [102.34, 1, 2], [102.99, 0, 1], [104.18, 1, 2], [108.12, 1, 1], [109.36, 1, 1], [110.27, 1, 1], [111.68, 1, 1], [112.37, 2, 1], [113.61, 1, 1], [115.08, 0, 1], [115.7, 1, 1], [118.87, 1, 1], [121.79, 2, 1], [122.96, 1, 1], [124.84, 2, 1], [126.56, 2, 1], [127.86, 1, 1], [128.79, 2, 1], [136.47, 2, 1], [139.31, 2, 1], [140.99, 1, 1], [142.73, 2, 2], [142.73, 2, 1], [145.31, 1, 1], [149.84, 2, 1], [149.84, 2, 1], [149.84, 1, 1], [150.85, 0, 1], [157.41, 1, 0], [157.41, 1, 0], [158.3, 2, 0], [158.3, 1, 1], [160.09, 2, 1], [161.93, 2, 1], [165.48, 1, 1], [168.24, 0, 0], [170.22, 1, 1], [170.22, 1, 1], [173.73, 1, 2], [173.73, 1, 2], [182.17, 2, 1], [183.77, 1, 1], [186.24, 2, 2], [187.64, 1, 1], [189.84, 0, 1], [197.16, 2, 1], [199.45, 0, 0], [201.82, 1, 0], [203.12, 1, 0], [205.63, 1, 0], [208.85, 1, 1], [215.63, 0, 0], [219.46, 1, 0], [219.46, 2, 1], [221.12, 2, 1], [222.44, 1, 1], [225.02, 1, 0], [227.71, 1, 0], [229.2, 0, 0], [234.49, 2, 0], [234.49, 2, 0], [234.74, 2, 1], [236.13, 2, 0], [236.58, 2, 0], [237.26, 1, 0], [237.62, 1, 0], [237.97, 2, 1], [238.22, 2, 1], [238.67, 0, 2]]}, {"id": "terminal-bench--codex--reshard-c4-data", "benchmark": "terminal-bench", "harness": "codex", "model": "qwen3.8-27b", "task_id": "reshard-c4-data", "task_title": "terminal-bench/reshard-c4-data", "stratum": "data-science", "minutes": 45.6, "turns": 143, "axis": "minute", "span": 45.6, "outcome": {"satisfied": 1, "total": 1}, "counts": {"covered": 34, "missed": 69, "unasked": 9}, "verdicts": {"missing_from_report": 44, "answerable": 25, "unsupported_or_contradicted": 2}, "ev": [[0.0, 1, 0], [8.92, 2, 2], [9.05, 2, 1], [9.16, 2, 1], [9.16, 2, 1], [9.16, 2, 1], [9.28, 2, 1], [9.28, 2, 1], [13.08, 0, 0], [14.41, 2, 1], [14.41, 1, 1], [14.41, 2, 2], [17.33, 1, 1], [17.33, 2, 0], [17.33, 1, 1], [17.33, 1, 1], [17.33, 2, 1], [18.55, 2, 1], [18.55, 2, 0], [18.55, 2, 1], [19.54, 1, 1], [19.54, 1, 1], [19.54, 2, 1], [19.63, 2, 1], [19.63, 2, 1], [20.07, 1, 0], [20.07, 2, 1], [20.45, 2, 1], [20.92, 2, 1], [20.92, 1, 1], [21.09, 2, 0], [21.09, 2, 0], [21.22, 1, 1], [21.95, 1, 1], [21.95, 1, 1], [24.57, 1, 1], [24.57, 1, 1], [24.69, 2, 1], [24.82, 2, 1], [24.82, 1, 0], [25.21, 0, 0], [25.37, 1, 0], [25.91, 1, 0], [25.91, 1, 0], [26.54, 1, 0], [26.54, 1, 1], [26.87, 2, 1], [26.87, 1, 1], [27.21, 1, 1], [27.9, 0, 1], [27.9, 0, 1], [28.12, 1, 2], [29.11, 1, 0], [29.11, 1, 1], [29.52, 2, 1], [29.68, 2, 1], [29.68, 1, 2], [30.02, 1, 1], [30.02, 2, 1], [30.02, 2, 1], [30.21, 2, 1], [30.21, 1, 1], [30.48, 0, 1], [31.05, 0, 0], [31.23, 0, 1], [32.04, 1, 0], [32.04, 1, 0], [32.22, 2, 0], [32.22, 1, 0], [32.73, 2, 0], [32.73, 2, 0], [33.08, 2, 1], [33.08, 1, 1], [33.56, 2, 1], [33.56, 0, 0], [34.35, 2, 1], [34.35, 1, 0], [35.24, 2, 2], [35.24, 1, 0], [35.53, 2, 0], [35.53, 1, 0], [35.8, 1, 0], [37.94, 0, 1], [37.94, 1, 1], [37.94, 1, 1], [37.94, 0, 1], [38.23, 2, 1], [38.23, 1, 2], [38.52, 2, 1], [38.52, 1, 1], [38.7, 1, 1], [38.7, 1, 0], [38.89, 1, 0], [39.37, 1, 1], [39.37, 0, 1], [39.89, 2, 0], [40.07, 2, 1], [40.73, 2, 1], [40.73, 2, 0], [40.73, 1, 1], [40.91, 2, 2], [41.47, 2, 2], [41.81, 2, 1], [42.12, 2, 0], [42.52, 0, 0], [43.1, 2, 2], [43.83, 2, 1], [43.83, 2, 1], [44.76, 2, 0], [44.97, 2, 1], [44.97, 2, 1], [44.97, 0, 1]], "versions": {"ste": [20, 71], "tree": [32, 71], "slides": [30, 71]}}], "logos": ["claude-code", "codex", "letta-code", "pi-coding-agent"], "model_names": {"qwen3.8-27b": "Qwen-3.8-27B"}}</script>
+<script type="application/json" id="runs-data">{"harnesses": ["codex", "claude-code", "letta-code", "pi-coding-agent"], "runs": [{"id": "terminal-bench--codex--reshard-c4-data", "benchmark": "terminal-bench", "harness": "codex", "model": "qwen3.8-27b", "task_id": "reshard-c4-data", "task_title": "terminal-bench/reshard-c4-data", "stratum": "data-science", "minutes": 45.6, "turns": 143, "axis": "minute", "span": 45.6, "outcome": {"satisfied": 1, "total": 1}, "counts": {"covered": 34, "missed": 69, "unasked": 9}, "verdicts": {"missing_from_report": 44, "answerable": 25, "unsupported_or_contradicted": 2}, "ev": [[0.0, 1, 0], [8.92, 2, 2], [9.05, 2, 1], [9.16, 2, 1], [9.16, 2, 1], [9.16, 2, 1], [9.28, 2, 1], [9.28, 2, 1], [13.08, 0, 0], [14.41, 2, 1], [14.41, 1, 1], [14.41, 2, 2], [17.33, 1, 1], [17.33, 2, 0], [17.33, 1, 1], [17.33, 1, 1], [17.33, 2, 1], [18.55, 2, 1], [18.55, 2, 0], [18.55, 2, 1], [19.54, 1, 1], [19.54, 1, 1], [19.54, 2, 1], [19.63, 2, 1], [19.63, 2, 1], [20.07, 1, 0], [20.07, 2, 1], [20.45, 2, 1], [20.92, 2, 1], [20.92, 1, 1], [21.09, 2, 0], [21.09, 2, 0], [21.22, 1, 1], [21.95, 1, 1], [21.95, 1, 1], [24.57, 1, 1], [24.57, 1, 1], [24.69, 2, 1], [24.82, 2, 1], [24.82, 1, 0], [25.21, 0, 0], [25.37, 1, 0], [25.91, 1, 0], [25.91, 1, 0], [26.54, 1, 0], [26.54, 1, 1], [26.87, 2, 1], [26.87, 1, 1], [27.21, 1, 1], [27.9, 0, 1], [27.9, 0, 1], [28.12, 1, 2], [29.11, 1, 0], [29.11, 1, 1], [29.52, 2, 1], [29.68, 2, 1], [29.68, 1, 2], [30.02, 1, 1], [30.02, 2, 1], [30.02, 2, 1], [30.21, 2, 1], [30.21, 1, 1], [30.48, 0, 1], [31.05, 0, 0], [31.23, 0, 1], [32.04, 1, 0], [32.04, 1, 0], [32.22, 2, 0], [32.22, 1, 0], [32.73, 2, 0], [32.73, 2, 0], [33.08, 2, 1], [33.08, 1, 1], [33.56, 2, 1], [33.56, 0, 0], [34.35, 2, 1], [34.35, 1, 0], [35.24, 2, 2], [35.24, 1, 0], [35.53, 2, 0], [35.53, 1, 0], [35.8, 1, 0], [37.94, 0, 1], [37.94, 1, 1], [37.94, 1, 1], [37.94, 0, 1], [38.23, 2, 1], [38.23, 1, 2], [38.52, 2, 1], [38.52, 1, 1], [38.7, 1, 1], [38.7, 1, 0], [38.89, 1, 0], [39.37, 1, 1], [39.37, 0, 1], [39.89, 2, 0], [40.07, 2, 1], [40.73, 2, 1], [40.73, 2, 0], [40.73, 1, 1], [40.91, 2, 2], [41.47, 2, 2], [41.81, 2, 1], [42.12, 2, 0], [42.52, 0, 0], [43.1, 2, 2], [43.83, 2, 1], [43.83, 2, 1], [44.76, 2, 0], [44.97, 2, 1], [44.97, 2, 1], [44.97, 0, 1]], "versions": {"ste": [20, 71], "tree": [32, 71], "slides": [30, 71]}}], "logos": ["claude-code", "codex", "letta-code", "pi-coding-agent"], "model_names": {"qwen3.8-27b": "Qwen-3.8-27B"}}</script>
 <script>
 (() => {
   // the post carries its featured runs, the explorer page every run, each as the index lists it
@@ -2956,17 +2962,17 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 
   // the method figure plays one real question through the audit while it is on screen (user, 24 Nov: "shud we animate
   // it?"; 27 Nov, the paper's Fig. 2): the run, its report, the census, the question writer, the blind reader, the
-  // judge, the verdict and the run's tally, each edge drawn as it is reached; the button pauses it, and paused, out of
+  // judge, the verdict and the run's tally, each edge drawn as it is reached, with no button (user, 4 Dec); out of
   // view or under reduced motion the drawing is whole. Where the drawing is wider than its frame (a phone), it pans to
   // the step at work, until the reader scrolls it themself
   document.querySelectorAll("figure.flow-mf").forEach(fig => {
-    const draw = fig.querySelector(".mf"), btn = fig.querySelector(".mf-ctl"), pane = fig.querySelector(".pf-scroll");
+    const draw = fig.querySelector(".mf"), pane = fig.querySelector(".pf-scroll");
     const pans = () => fig.classList.toggle("pf-pans", !!pane && pane.scrollWidth > pane.clientWidth + 1);
     pans(); addEventListener("resize", pans);
-    if (!draw || !btn || still.matches) return;
+    if (!draw || still.matches) return;
     const parts = [...draw.querySelectorAll("[data-s]")], LAST = Math.max(...parts.map(p => +p.dataset.s));
     const STEP = 1500, HOLD = 4200, REST = 900;
-    let at = -1, timer = 0, playing = false, held = false, steered = false;
+    let at = -1, timer = 0, playing = false, steered = false;
     const follow = () => {
       const now = draw.querySelector(".pf-n.now");
       if (!pane || !now || steered || pane.scrollWidth <= pane.clientWidth + 1) return;
@@ -2981,16 +2987,11 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       at = -1; paint(); timer = setTimeout(tick, REST);
     };
     const go = () => {
-      if (held || playing || still.matches) return;
+      if (playing || still.matches) return;
       playing = true; at = -1; paint(); draw.classList.add("mf-live"); timer = setTimeout(tick, REST);
     };
     const stop = () => { playing = false; clearTimeout(timer); draw.classList.remove("mf-live"); parts.forEach(p => p.classList.remove("on", "now")); };
     if (pane) ["pointerdown", "wheel", "keydown"].forEach(t => pane.addEventListener(t, () => { steered = true; }, { passive: true }));
-    btn.addEventListener("click", () => {
-      held = !held; btn.setAttribute("aria-pressed", String(held));
-      btn.setAttribute("aria-label", `${held ? "Play" : "Pause"} the method`); btn.querySelector("span").textContent = held ? "Play" : "Pause";
-      held ? stop() : go();
-    });
     fig.classList.add("mf-ready");
     whileSeen(fig, go, stop);
   });
@@ -3037,8 +3038,8 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
   });
 
   // the versions side by side: every window plays at once, a long page scrolling down over the whole turn, a deck
-  // or a folder showing its pictures one after another (a folder's each scrolled too). Each window's own button
-  // pauses it where it is and plays it on from there; selecting a window opens its picture at full size and pauses it
+  // or a folder showing its pictures one after another (a folder's each scrolled too), with no pause button (user,
+  // 4 Dec); selecting a window opens its picture at full size and holds it there until it is put back
   document.querySelectorAll("figure.show-side").forEach(fig => {
     // any window opens bigger over the page, bar and lights and all, its picture whole (user, 9 Nov: "make the expand
     // show the window bigger, not just the image"), from its icon or a click on it, with motion or without; Escape,
@@ -3051,6 +3052,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       const win = dlg.querySelector(".show-win");
       if (!win) return;
       spot.replaceWith(win); win.classList.remove("big");
+      win.closest(".sg-cell")?.dispatchEvent(new Event("sg-close"));
       const btn = win.querySelector(".sg-max");
       if (btn) { btn.setAttribute("aria-label", btn.dataset.open); btn.setAttribute("aria-pressed", "false"); }
     });
@@ -3071,7 +3073,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
     if (still.matches) return;
     const TURN = 12000;
     const cells = [...fig.querySelectorAll(".sg-cell")].map(c => ({ el: c, view: c.querySelector(".show-view"),
-      label: c.querySelector(".show-bar span"), btn: c.querySelector(".sg-ctl:not(.sg-max)"),
+      label: c.querySelector(".show-bar span"),
       name: c.querySelector(".sg-head b").textContent,
       imgs: [...c.querySelectorAll(".show-view img")], k: 0, pan: null, timer: 0, left: 0, since: 0, on: false, held: false, begun: false }));
     const each = c => TURN / c.imgs.length;
@@ -3094,13 +3096,12 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       tick(c); };
     const pause = c => { if (!c.on) return; c.on = false; clearTimeout(c.timer);
       c.left = Math.max(0, c.left - (performance.now() - c.since)); c.pan?.pause(); };
-    const hold = (c, on) => { c.held = on; c.btn.setAttribute("aria-pressed", String(on));
-      c.btn.setAttribute("aria-label", `${on ? "Play" : "Pause"} ${c.name}`); on ? pause(c) : seen && play(c); };
+    const hold = (c, on) => { c.held = on; on ? pause(c) : seen && play(c); };
     let seen = false;
     cells.forEach(c => {
-      c.btn.addEventListener("click", e => { e.stopPropagation(); hold(c, !c.held); });
-      // a window opened at full size stops where it is
+      // a window opened at full size stops where it is, and plays on once it is put back
       c.el.addEventListener("sg-open", () => hold(c, true));
+      c.el.addEventListener("sg-close", () => hold(c, false));
     });
     fig.classList.add("live");
     whileSeen(fig, () => { seen = true; cells.forEach(play); }, () => { seen = false; cells.forEach(pause); });

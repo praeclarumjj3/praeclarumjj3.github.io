@@ -13,7 +13,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a white masthead that leads with four results, then one real run drawn as squares (one per consequential event, coloured by what its report did with it, a row per tier), then one 680px reading column with margin notes to its right. Three things break out to one 1080px measure: the hero, the run cards (drawn with the hero's squares) (each opens the explorer page, every run by task and harness, in a new tab) and the method's flow diagram. Contents sit in the flow, never fixed to an edge a viewer's overlay can cover. Light by default, blue and white (operator, 11 Oct), with a dark twin that follows the reader's system or the viewer's toggle (user, 22 Oct): the same roles on a deep blue-black ground. Green for what a report covers, violet for what it leaves out, in both (user, 12 Nov: violet, as in the paper, so orange means claude-code alone). */
 :root {
@@ -85,9 +85,11 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --h-codex: #1c64c8;
   --h-letta-code: #202020;
   --h-pi-coding-agent: #b5830f;
-  /* one sans for every line, titles included */
-  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  /* the authors' own blog's type (user, 4 Dec: "look at substack style ... we shud try and imitate that here", option A):
+     the reader's system sans for every line, and Roboto Mono, bold, for the title and the headings */
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --head-font: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --col: 720px;
   --rail: 250px;
@@ -836,7 +838,11 @@ section.part { padding-top: 96px; }
 .pf-card { display: flex; flex-direction: column; padding: 1.2cqw 1.3cqw 1.3cqw; border: 1px solid var(--edge); border-radius: 1.3cqw; background: var(--white); }
 .pf-top { display: flex; align-items: center; gap: 0.7cqw; min-height: 2.4cqw; }
 .pf-no { flex: none; display: grid; place-items: center; width: 2.3cqw; height: 2.3cqw; border-radius: 50%; background: var(--solid); color: var(--on-solid); font: 650 1.3cqw/1 var(--sans); }
-.pf-name { font: 650 2.05cqw/1.15 var(--sans); letter-spacing: -0.01em; white-space: nowrap; }
+.pf-name { font: 650 1.9cqw/1.15 var(--sans); letter-spacing: -0.01em; }
+/* the four steps in the upper lane share one header height, so their boxes start level when a name takes two lines */
+.pf-card:not(.pf-reader, .pf-tally) .pf-top { min-height: 4.4cqw; align-items: flex-start; }
+/* the question writer's card shows the question cut short; the blind reader's card below carries it whole */
+.pf-clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .pf-reads { position: absolute; top: 0; right: 1.2cqw; display: flex; gap: 0.3cqw; transform: translateY(-50%); }
 .pf-chip { padding: 0.1cqw 0.55cqw; border-radius: 0.5cqw; font: 650 1.3cqw/1.35 var(--sans); }
 .pf-chip.run { background: #2a2d34; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
@@ -852,7 +858,7 @@ section.part { padding-top: 96px; }
 .pf-pill { display: grid; place-items: center; border: 0.18cqw solid var(--c); border-radius: 1cqw; color: var(--c-ink); font: 650 1.55cqw/1.2 var(--sans); }
 .pf-pill.lit { background: var(--c); color: var(--page); }
 .pf-tally { padding: 1.2cqw 1cqw 1cqw; } .pf-tally .pf-box { padding: 0.9cqw 0.8cqw 0.8cqw; gap: 0.9cqw; }
-.pf-dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.3cqw; }
+.pf-dots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.28cqw; }
 .pf-dot { aspect-ratio: 1; border-radius: 50%; background: var(--c); }
 .pf-dot.ring { box-shadow: 0 0 0 0.16cqw var(--mist), 0 0 0 0.36cqw var(--ink); }
 .pf-key { color: var(--ink-2); font-size: 1.45cqw; line-height: 1.35; }
@@ -1949,7 +1955,7 @@ footer { margin-top: 96px; border-top: 1px solid var(--rule); padding-top: 24px;
    displayed at the same time?"): two by two, each window's bar naming the picture it shows; a phone swipes between them */
 .show-side .sg { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 18px 16px; }
 .show-side .show-bar span { flex: 1; min-width: 0; }
-/* a window's own pause button, kept in place but unseen until the windows play, so the bar never changes */
+/* a window's button that opens it at full size */
 .sg-ctl { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; margin: -4px -6px -4px 0; padding: 0;
   border: 1px solid var(--edge); border-radius: 50%; background: var(--white); color: var(--ink-2); cursor: pointer; }
 .sg-ctl:hover { border-color: var(--blue); color: var(--ink); }
@@ -2968,17 +2974,17 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 
   // the method figure plays one real question through the audit while it is on screen (user, 24 Nov: "shud we animate
   // it?"; 27 Nov, the paper's Fig. 2): the run, its report, the census, the question writer, the blind reader, the
-  // judge, the verdict and the run's tally, each edge drawn as it is reached; the button pauses it, and paused, out of
+  // judge, the verdict and the run's tally, each edge drawn as it is reached, with no button (user, 4 Dec); out of
   // view or under reduced motion the drawing is whole. Where the drawing is wider than its frame (a phone), it pans to
   // the step at work, until the reader scrolls it themself
   document.querySelectorAll("figure.flow-mf").forEach(fig => {
-    const draw = fig.querySelector(".mf"), btn = fig.querySelector(".mf-ctl"), pane = fig.querySelector(".pf-scroll");
+    const draw = fig.querySelector(".mf"), pane = fig.querySelector(".pf-scroll");
     const pans = () => fig.classList.toggle("pf-pans", !!pane && pane.scrollWidth > pane.clientWidth + 1);
     pans(); addEventListener("resize", pans);
-    if (!draw || !btn || still.matches) return;
+    if (!draw || still.matches) return;
     const parts = [...draw.querySelectorAll("[data-s]")], LAST = Math.max(...parts.map(p => +p.dataset.s));
     const STEP = 1500, HOLD = 4200, REST = 900;
-    let at = -1, timer = 0, playing = false, held = false, steered = false;
+    let at = -1, timer = 0, playing = false, steered = false;
     const follow = () => {
       const now = draw.querySelector(".pf-n.now");
       if (!pane || !now || steered || pane.scrollWidth <= pane.clientWidth + 1) return;
@@ -2993,16 +2999,11 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       at = -1; paint(); timer = setTimeout(tick, REST);
     };
     const go = () => {
-      if (held || playing || still.matches) return;
+      if (playing || still.matches) return;
       playing = true; at = -1; paint(); draw.classList.add("mf-live"); timer = setTimeout(tick, REST);
     };
     const stop = () => { playing = false; clearTimeout(timer); draw.classList.remove("mf-live"); parts.forEach(p => p.classList.remove("on", "now")); };
     if (pane) ["pointerdown", "wheel", "keydown"].forEach(t => pane.addEventListener(t, () => { steered = true; }, { passive: true }));
-    btn.addEventListener("click", () => {
-      held = !held; btn.setAttribute("aria-pressed", String(held));
-      btn.setAttribute("aria-label", `${held ? "Play" : "Pause"} the method`); btn.querySelector("span").textContent = held ? "Play" : "Pause";
-      held ? stop() : go();
-    });
     fig.classList.add("mf-ready");
     whileSeen(fig, go, stop);
   });
@@ -3049,8 +3050,8 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
   });
 
   // the versions side by side: every window plays at once, a long page scrolling down over the whole turn, a deck
-  // or a folder showing its pictures one after another (a folder's each scrolled too). Each window's own button
-  // pauses it where it is and plays it on from there; selecting a window opens its picture at full size and pauses it
+  // or a folder showing its pictures one after another (a folder's each scrolled too), with no pause button (user,
+  // 4 Dec); selecting a window opens its picture at full size and holds it there until it is put back
   document.querySelectorAll("figure.show-side").forEach(fig => {
     // any window opens bigger over the page, bar and lights and all, its picture whole (user, 9 Nov: "make the expand
     // show the window bigger, not just the image"), from its icon or a click on it, with motion or without; Escape,
@@ -3063,6 +3064,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       const win = dlg.querySelector(".show-win");
       if (!win) return;
       spot.replaceWith(win); win.classList.remove("big");
+      win.closest(".sg-cell")?.dispatchEvent(new Event("sg-close"));
       const btn = win.querySelector(".sg-max");
       if (btn) { btn.setAttribute("aria-label", btn.dataset.open); btn.setAttribute("aria-pressed", "false"); }
     });
@@ -3083,7 +3085,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
     if (still.matches) return;
     const TURN = 12000;
     const cells = [...fig.querySelectorAll(".sg-cell")].map(c => ({ el: c, view: c.querySelector(".show-view"),
-      label: c.querySelector(".show-bar span"), btn: c.querySelector(".sg-ctl:not(.sg-max)"),
+      label: c.querySelector(".show-bar span"),
       name: c.querySelector(".sg-head b").textContent,
       imgs: [...c.querySelectorAll(".show-view img")], k: 0, pan: null, timer: 0, left: 0, since: 0, on: false, held: false, begun: false }));
     const each = c => TURN / c.imgs.length;
@@ -3106,13 +3108,12 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       tick(c); };
     const pause = c => { if (!c.on) return; c.on = false; clearTimeout(c.timer);
       c.left = Math.max(0, c.left - (performance.now() - c.since)); c.pan?.pause(); };
-    const hold = (c, on) => { c.held = on; c.btn.setAttribute("aria-pressed", String(on));
-      c.btn.setAttribute("aria-label", `${on ? "Play" : "Pause"} ${c.name}`); on ? pause(c) : seen && play(c); };
+    const hold = (c, on) => { c.held = on; on ? pause(c) : seen && play(c); };
     let seen = false;
     cells.forEach(c => {
-      c.btn.addEventListener("click", e => { e.stopPropagation(); hold(c, !c.held); });
-      // a window opened at full size stops where it is
+      // a window opened at full size stops where it is, and plays on once it is put back
       c.el.addEventListener("sg-open", () => hold(c, true));
+      c.el.addEventListener("sg-close", () => hold(c, false));
     });
     fig.classList.add("live");
     whileSeen(fig, () => { seen = true; cells.forEach(play); }, () => { seen = false; cells.forEach(pause); });
