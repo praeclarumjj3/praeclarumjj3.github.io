@@ -2705,7 +2705,8 @@ main:is(.pg-post, .pg-report) :is(h2, h3), main:is(.pg-post, .pg-report) :is(sec
   font-family: var(--head-font); font-weight: 700; color: var(--ink); letter-spacing: -0.005em; }
 main:is(.pg-post, .pg-report) h2 { font-size: clamp(1.4rem, 2.6vw, 1.65rem); line-height: 1.3; margin: 0 0 20px; }
 main:is(.pg-post, .pg-report) :is(h3, section.sub > h3, .sub > .f-head > h3) { font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.35; }
-main:is(.pg-post, .pg-report) .f-head .eyebrow { color: var(--ink-3); }
+/* no kicker over a heading ("Finding", "Method", "Real runs", "Appendix"): the heading says what it is (user, 4 Dec) */
+main:is(.pg-post, .pg-report) :is(.f-head, section.part) > .eyebrow { display: none; }
 /* a heading's own link: a # beside it on hover or focus, always faintly there on a touch screen */
 .h-a { margin-left: 0.32em; padding: 0 0.12em; color: var(--head-mark); font-weight: 400; text-decoration: none;
   opacity: 0; transition: opacity 0.15s; }
@@ -2721,9 +2722,6 @@ header:is(.pg-post, .pg-report) :is(.mast-intro, .mast-meta) p a:not([class]), m
 main:is(.pg-post, .pg-report) :is(p, li, td, dd, figcaption):not(.toc *, .summary *, nav *) a:not([class]):hover,
 header:is(.pg-post, .pg-report) :is(.mast-intro, .mast-meta) p a:not([class]):hover, main:is(.pg-post, .pg-report) sup.cite a:hover {
   text-decoration-color: currentColor; }
-/* a finding's takeaway is a plain lead sentence, not a card (user, 4 Dec: a reader found the highlight boxes looked
-   machine-made) */
-main.pg-report .f-body > p:first-child:has(> strong:only-child) { margin: 0 0 18px; font-size: 1.08em; line-height: 1.55; color: var(--ink); }
 /* more air between paragraphs */
 main:is(.pg-post, .pg-report) :is(section, .f-body, details) > p:not([class]) { max-width: 40em; margin-bottom: 1.2em; }
 /* captions: small and quiet under the figure */
@@ -2732,6 +2730,12 @@ main:is(.pg-post, .pg-report) figcaption.cap { font-size: 0.84rem; line-height: 
    label over it) */
 .fig-take { grid-column: 1 / -1; order: -1; margin: 0 0 14px; font: 400 0.95rem/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
 .fig-take::before { counter-increment: fig; content: "Figure " counter(fig) ". "; font-weight: 600; }
+/* a margin note is a plain aside in the text's column, never a tinted box (user, 4 Dec) */
+:is(.pg-post, .pg-report) .note { position: static; width: auto; margin: 0 0 1.2em; padding: 0; background: none; border: 0; border-radius: 0; }
+/* a toggle is a plain line of text with its marker, never a pill; a check's verdict is coloured text, never a tag */
+main:is(.pg-post, .pg-report) details.setup > summary { background: none; padding: 4px 0; border-radius: 0; font-weight: 400; color: var(--ink-2); }
+main:is(.pg-post, .pg-report) details.setup > summary:hover { color: var(--ink); }
+main:is(.pg-post, .pg-report) .ck-m { background: none; padding: 0; font-weight: 500; }
 .fig-take a { color: inherit; text-decoration: none; }
 .fig-take a:hover { text-decoration: underline; text-decoration-color: var(--head-line); }
 figure:has(> .fig-take) figcaption.cap::before { content: none; counter-increment: none; }
