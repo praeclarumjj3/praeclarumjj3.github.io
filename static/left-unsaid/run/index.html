@@ -78,13 +78,13 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --fx-magenta: #b0458f;
   /* each harness keeps one colour everywhere, from its own maker (user, 22 Oct): Claude's mark, Codex's
      own accent (codex-rs/tui/src/style.rs at the pinned 0.156.1: one blue for light grounds, ChatGPT
-     Blue 200 for dark), letta.com's ink in each mode, the amber of pi's mark. Every pair is at least
-     ΔE2000 22 apart in normal vision; claude-code and pi come within 8 under deuteranopia, so a logo or
-     name labels every series */
+     Blue 200 for dark), letta.com's ink in each mode; pi in plum, as the paper's figures draw it (user, 4 Dec, via the
+     figure review: the amber of pi's mark read as "dirty yellow", and the paper and the blog match). A logo or name
+     labels every series */
   --h-claude-code: #d97757;
   --h-codex: #1c64c8;
   --h-letta-code: #202020;
-  --h-pi-coding-agent: #b5830f;
+  --h-pi-coding-agent: #b5338a;
   /* the authors' own blog's type (user, 4 Dec: "look at substack style ... we shud try and imitate that here", option A):
      the reader's system sans for every line, and Roboto Mono, bold, for the title and the headings */
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -153,7 +153,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
     --h-claude-code: #e5937a;
     --h-codex: #63a8f8;
     --h-letta-code: #c9cdd1;
-    --h-pi-coding-agent: #f1be58;
+    --h-pi-coding-agent: #de7cc0;
   }
 }
 :root[data-theme="dark"] {
@@ -206,7 +206,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --h-claude-code: #e5937a;
   --h-codex: #63a8f8;
   --h-letta-code: #c9cdd1;
-  --h-pi-coding-agent: #f1be58;
+  --h-pi-coding-agent: #de7cc0;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

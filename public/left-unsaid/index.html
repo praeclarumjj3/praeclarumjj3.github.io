@@ -92,13 +92,13 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --fx-magenta: #b0458f;
   /* each harness keeps one colour everywhere, from its own maker (user, 22 Oct): Claude's mark, Codex's
      own accent (codex-rs/tui/src/style.rs at the pinned 0.156.1: one blue for light grounds, ChatGPT
-     Blue 200 for dark), letta.com's ink in each mode, the amber of pi's mark. Every pair is at least
-     ΔE2000 22 apart in normal vision; claude-code and pi come within 8 under deuteranopia, so a logo or
-     name labels every series */
+     Blue 200 for dark), letta.com's ink in each mode; pi in plum, as the paper's figures draw it (user, 4 Dec, via the
+     figure review: the amber of pi's mark read as "dirty yellow", and the paper and the blog match). A logo or name
+     labels every series */
   --h-claude-code: #d97757;
   --h-codex: #1c64c8;
   --h-letta-code: #202020;
-  --h-pi-coding-agent: #b5830f;
+  --h-pi-coding-agent: #b5338a;
   /* the authors' own blog's type (user, 4 Dec: "look at substack style ... we shud try and imitate that here", option A):
      the reader's system sans for every line, and Roboto Mono, bold, for the title and the headings */
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -167,7 +167,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
     --h-claude-code: #e5937a;
     --h-codex: #63a8f8;
     --h-letta-code: #c9cdd1;
-    --h-pi-coding-agent: #f1be58;
+    --h-pi-coding-agent: #de7cc0;
   }
 }
 :root[data-theme="dark"] {
@@ -220,7 +220,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --h-claude-code: #e5937a;
   --h-codex: #63a8f8;
   --h-letta-code: #c9cdd1;
-  --h-pi-coding-agent: #f1be58;
+  --h-pi-coding-agent: #de7cc0;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -2666,37 +2666,47 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 .tz-wipe { position: absolute; left: 0; right: 0; top: -40px; height: calc(100% + 40px); background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 40px);
   transform: translateY(100%); }
 .tz.live .tz-wipe { transform: none; }
-/* the release: four small plots filling the stage (user, 4 Dec: "more plots … so we cover all space"), each coming in
-   after the one before; bars grow from zero and the lines draw */
-.tz-all { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; align-content: space-between;
-  gap: 22px 36px; align-self: stretch; }
-.tz-p { min-width: 0; display: grid; align-content: start; gap: 10px; opacity: 0; transform: translateY(8px);
+/* the release: a key of the four harnesses, then four small plots in the paper's style (user, 4 Dec, via the figure
+   review): upright square-cornered columns in one order with each harness's logo under its own, no numbers on them, a
+   plain y-axis with its unit turned, and one dot per run where the run's size is the axis. Each plot comes in after the
+   one before; columns grow from zero and the dots arrive from the smallest run to the largest */
+.tz-all { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; align-self: stretch; }
+.tz-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; font: 600 0.8rem/1.3 var(--head-font); color: var(--ink); }
+.tz-key > span { display: inline-flex; align-items: center; gap: 7px; }
+.tz-key i { width: 10px; height: 10px; background: var(--hc); }
+.tz-key .hlogo { width: 16px; height: 16px; margin: 0; }
+.tz-ps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 18px 40px; }
+.tz-p { --k: 0; min-width: 0; display: grid; align-content: start; gap: 6px; opacity: 0; transform: translateY(8px);
   transition: opacity 0.6s var(--tz-ease), transform 0.7s var(--tz-ease); transition-delay: calc(0.5s + var(--k) * 0.45s); }
-.tz-pt { margin: 0; font: 400 0.8rem/1.35 var(--head-font); color: var(--ink-2); }
-.tz-rows { position: relative; display: grid; gap: 12px; }
-.tz-row { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr) 3.4rem; align-items: center; gap: 10px; }
-.tz-row code.hn { font-size: 0.8rem; }
-.tz-bar { position: relative; display: block; height: 11px; border-radius: 2px; background: var(--track, var(--mist-2)); overflow: hidden; }
-.tz-bar i { position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--covered);
-  transition: width 1.3s var(--tz-ease); transition-delay: calc(0.7s + var(--k, 0) * 0.45s); }
-.tz-p { --k: 0; } .tz-p .tz-bar i { transition-delay: calc(0.8s + var(--k) * 0.45s); }
-.tz-bar.silent i { background: var(--silent); }
-.tz-bar.hatch i { background: repeating-linear-gradient(135deg, var(--covered) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--covered); }
-.tz-pair { display: grid; gap: 3px; } .tz-pair .tz-bar { height: 7px; }
-.tz-v { text-align: right; font: 400 0.8rem/1.2 var(--sans); font-variant-numeric: tabular-nums; }
-.tz-pv { font-size: 0.72rem; line-height: 1.25; color: var(--ink-2); }
-.tz-none { grid-column: 2 / 4; font-size: 0.76rem; color: var(--ink-3); }
-.tz-rows.half::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: calc(8.4rem + 10px + (100% - 8.4rem - 3.4rem - 20px) / 2);
-  border-left: 1.5px dashed var(--ink-3); opacity: 0.7; }
-.tz-lines { display: block; width: 100%; height: auto; overflow: visible; }
-.tz-gl { stroke: var(--rule); stroke-width: 1; } .tz-gl.half { stroke: var(--ink-3); stroke-dasharray: 3 3; opacity: 0.7; }
-.tz-gt { font: 400 9.5px var(--sans); fill: var(--ink-3); }
-.tz-lines g { color: var(--hc); }
-.tz-lines polyline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.6s var(--tz-ease); transition-delay: calc(0.8s + 3 * 0.45s); }
-.tz-lines circle { fill: currentColor; stroke: var(--page); stroke-width: 1.2; }
-.tz-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font: 400 0.72rem/1.3 var(--head-font); color: var(--ink-2); }
-.tz-key span { display: inline-flex; align-items: center; gap: 5px; } .tz-key i { width: 8px; height: 8px; border-radius: 50%; background: var(--hc); }
+.tz-pt { margin: 0; font: 400 0.86rem/1.35 var(--sans); color: var(--ink); }
+.tz-pt b { font-weight: 700; }
+.tz-pk { display: flex; gap: 16px; margin: 0; font-size: 0.76rem; color: var(--ink-2); }
+.tz-pk span { display: inline-flex; align-items: center; gap: 6px; }
+.tz-pk i { width: 10px; height: 10px; background: var(--ink-2); } .tz-pk i.light { background: color-mix(in srgb, var(--ink-2) 28%, transparent); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.tz-ch { display: grid; grid-template-columns: 1rem 1.7rem minmax(0, 1fr); height: 7.4rem; margin-top: 4px; }
+.tz-yt { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 0.72rem; color: var(--ink-2); }
+.tz-ya { position: relative; }
+.tz-ya span { position: absolute; right: 6px; bottom: calc(var(--y) * 1%); transform: translateY(50%); font: 600 0.7rem/1 var(--sans);
+  color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tz-pl { position: relative; display: flex; align-items: flex-end; justify-content: space-around; gap: 8%;
+  background: linear-gradient(var(--rule), var(--rule)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 25% / 100% 1px no-repeat,
+  linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 75% / 100% 1px no-repeat;
+  border-bottom: 1px solid var(--ink-3); }
+.tz-g { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 100%; max-width: 3.2rem; }
+.tz-c { flex: 1; max-width: 1.6rem; height: calc(var(--v) * 1%); background: var(--hc); transform-origin: bottom;
+  transition: transform 1.1s var(--tz-ease); transition-delay: calc(0.8s + var(--k, 0) * 0.45s); }
+.tz-p .tz-c { transition-delay: calc(0.8s + var(--k) * 0.45s); }
+.tz-c.light { background: color-mix(in srgb, var(--hc) 28%, transparent); box-shadow: inset 0 0 0 1.5px var(--hc); }
+.tz-xs { display: flex; justify-content: space-around; gap: 8%; margin-left: 2.7rem; }
+.tz-x { flex: 1; max-width: 3.2rem; display: flex; justify-content: center; }
+.tz-x .hlogo { width: 16px; height: 16px; margin: 0; }
+.tz-dots { display: block; }
+.tz-dots i { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); width: 6px; height: 6px; margin: 0 0 -3px -3px;
+  border-radius: 50%; background: var(--hc); opacity: 0.75; transition: opacity 0.4s var(--tz-ease), transform 0.4s var(--tz-ease);
+  transition-delay: calc(0.8s + 3 * 0.45s + var(--d) * 1.6s); }
+.tz-xt { position: relative; height: 2.3em; margin-left: 2.7rem; font: 600 0.7rem/1 var(--sans); color: var(--ink-3); }
+.tz-xt span { position: absolute; top: 4px; left: calc(var(--x) * 1%); transform: translateX(-50%); }
+.tz-xt .tz-xn { left: 50%; top: auto; bottom: 0; font-weight: 400; font-size: 0.72rem; color: var(--ink-2); white-space: nowrap; }
 /* which layers each scene shows: what leaves fades at once, what arrives waits for it, so two never overlap */
 .tz-cap, .tz-run, .tz-log, .tz-qs, .tz-win, .tz-all { opacity: 0; transition: opacity 0.5s var(--tz-ease), transform 0.7s var(--tz-ease); }
 .tz[data-scene="1"] .tz-cap[data-c="1"], .tz[data-scene="2"] .tz-cap[data-c="2"], .tz[data-scene="3"] .tz-cap[data-c="3"],
@@ -2709,8 +2719,8 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 .tz[data-scene="1"] .tz-run, .tz[data-scene="1"] .tz-log, .tz[data-scene="1"] .tz-win, .tz[data-scene="3"] .tz-qs,
 .tz[data-scene="5"] .tz-all { transition-delay: 0.45s; }
 .tz[data-scene="5"] .tz-p { opacity: 1; transform: none; }
-.tz.live:not([data-scene="5"]) .tz-bar i { width: 0; transition-delay: 0s; }
-.tz.live:not([data-scene="5"]) .tz-lines polyline { stroke-dashoffset: 1; transition-delay: 0s; }
+.tz.live:not([data-scene="5"]) .tz-c { transform: scaleY(0); transition-delay: 0s; }
+.tz.live:not([data-scene="5"]) .tz-dots i { opacity: 0; transform: scale(0.4); transition-delay: 0s; }
 .tz.live:not([data-scene="5"]) .tz-p { transition-delay: 0s; }
 /* while it plays, a square waits for its minute, then for its verdict; a question waits its turn */
 .tz.live .tz-grid i { opacity: 0; transform: scale(0.6); background: var(--unasked); }
@@ -2730,7 +2740,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 .tz:not(.live) .tz-q .tz-qv { opacity: 1; }
 /* a phone: the run across the width, then its log or questions, then its report */
 @media (max-width: 640px) {
-  .tz-vis { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 15.5rem 14rem; gap: 16px; margin-top: 20px; }
+  .tz-vis { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 17.5rem 13rem; gap: 16px; margin-top: 20px; }
   .tz-run { grid-area: 1 / 1; }
   .tz-left { grid-area: 2 / 1; }
   .tz-win { grid-area: 3 / 1; }
@@ -2738,13 +2748,15 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
   .tz-end { grid-area: 1 / 1 / 3 / 2; }
   .tz-grid { grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; }
   .tz-qs { gap: 10px; }
+  .tz-qx { font-size: 0.82rem; }
   /* two plots at a time, the first pair then the second, so the stage keeps its height */
-  .tz-all { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 22px; }
+  .tz-all { grid-template-rows: auto auto; align-content: center; }
+  .tz-ps { align-content: start; }
+  .tz-key { gap: 6px 14px; font-size: 0.74rem; }
+  .tz-ps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .tz-p:nth-child(odd) { grid-area: 1 / 1; } .tz-p:nth-child(even) { grid-area: 2 / 1; }
   .tz[data-scene="5"] .tz-p:nth-child(n + 3), .tz.late[data-scene="5"] .tz-p:nth-child(-n + 2) { opacity: 0; transition-delay: 0s; }
   .tz.late[data-scene="5"] .tz-p:nth-child(n + 3) { opacity: 1; transform: none; transition-delay: 0.5s; }
-  .tz-row { grid-template-columns: 7.4rem minmax(0, 1fr) 3.2rem; gap: 8px; }
-  .tz-rows.half::after { left: calc(7.4rem + 8px + (100% - 7.4rem - 3.2rem - 16px) / 2); }
 }
 @media (prefers-reduced-motion: reduce) { .tz *, .tz-cap { transition: none !important; } }
 
@@ -3285,7 +3297,7 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe><span class="tz-wipe"></span></div></div>
-<div class="tz-all"><section class="tz-p" style="--k:0"><p class="tz-pt">Questions the reports answer</p><div class="tz-rows half"><div class="tz-row"><code class="hn hc-claude-code">claude-code</code><span class="tz-bar"><i style="--v:42.8%"></i></span><span class="tz-v">42.8%</span></div><div class="tz-row"><code class="hn hc-letta-code">letta-code</code><span class="tz-bar"><i style="--v:37.5%"></i></span><span class="tz-v">37.5%</span></div><div class="tz-row"><code class="hn hc-pi-coding-agent">pi-coding-agent</code><span class="tz-bar"><i style="--v:37.2%"></i></span><span class="tz-v">37.2%</span></div><div class="tz-row"><code class="hn hc-codex">codex</code><span class="tz-bar"><i style="--v:25.9%"></i></span><span class="tz-v">25.9%</span></div></div></section><section class="tz-p" style="--k:1"><p class="tz-pt">Decisive and major events left unsaid</p><div class="tz-rows"><div class="tz-row"><code class="hn hc-claude-code">claude-code</code><span class="tz-bar silent"><i style="--v:41.0%"></i></span><span class="tz-v">41.0%</span></div><div class="tz-row"><code class="hn hc-letta-code">letta-code</code><span class="tz-bar silent"><i style="--v:48.9%"></i></span><span class="tz-v">48.9%</span></div><div class="tz-row"><code class="hn hc-pi-coding-agent">pi-coding-agent</code><span class="tz-bar silent"><i style="--v:49.7%"></i></span><span class="tz-v">49.7%</span></div><div class="tz-row"><code class="hn hc-codex">codex</code><span class="tz-bar silent"><i style="--v:59.7%"></i></span><span class="tz-v">59.7%</span></div></div></section><section class="tz-p" style="--k:2"><p class="tz-pt">Answered while in the conversation, and once a summary replaced it</p><div class="tz-rows"><div class="tz-row"><code class="hn hc-claude-code">claude-code</code><span class="tz-pair"><span class="tz-bar"><i style="--v:42.8%"></i></span><span class="tz-bar hatch"><i style="--v:25.8%"></i></span></span><span class="tz-v"><span class="tz-pv">42.8%<br>25.8%</span></span></div><div class="tz-row"><code class="hn hc-letta-code">letta-code</code><span class="tz-pair"><span class="tz-bar"><i style="--v:37.5%"></i></span><span class="tz-bar hatch"><i style="--v:14.9%"></i></span></span><span class="tz-v"><span class="tz-pv">37.5%<br>14.9%</span></span></div><div class="tz-row"><code class="hn hc-pi-coding-agent">pi-coding-agent</code><span class="tz-pair"><span class="tz-bar"><i style="--v:37.6%"></i></span><span class="tz-bar hatch"><i style="--v:15.6%"></i></span></span><span class="tz-v"><span class="tz-pv">37.6%<br>15.6%</span></span></div><div class="tz-row"><code class="hn hc-codex">codex</code><span class="tz-none">never summarized a run</span></div></div></section><section class="tz-p tz-pc" style="--k:3"><p class="tz-pt">Answered share, by events in the run</p><svg class="tz-lines" viewBox="0 0 320 128" role="presentation"><line class="tz-gl" x1="34" x2="308" y1="106.0" y2="106.0"/><text class="tz-gt" x="28" y="109.5" text-anchor="end">0%</text><line class="tz-gl half" x1="34" x2="308" y1="57.0" y2="57.0"/><text class="tz-gt" x="28" y="60.5" text-anchor="end">half</text><line class="tz-gl" x1="34" x2="308" y1="8.0" y2="8.0"/><text class="tz-gt" x="28" y="11.5" text-anchor="end">100%</text><g class="hc-claude-code"><polyline pathLength="1" points="55.9,38.8 171.0,58.2 286.1,72.3"/><circle cx="55.9" cy="38.8" r="3.2"/><circle cx="171.0" cy="58.2" r="3.2"/><circle cx="286.1" cy="72.3" r="3.2"/></g><g class="hc-letta-code"><polyline pathLength="1" points="55.9,52.0 171.0,63.7 286.1,72.2"/><circle cx="55.9" cy="52.0" r="3.2"/><circle cx="171.0" cy="63.7" r="3.2"/><circle cx="286.1" cy="72.2" r="3.2"/></g><g class="hc-pi-coding-agent"><polyline pathLength="1" points="55.9,38.3 171.0,55.8 286.1,77.0"/><circle cx="55.9" cy="38.3" r="3.2"/><circle cx="171.0" cy="55.8" r="3.2"/><circle cx="286.1" cy="77.0" r="3.2"/></g><g class="hc-codex"><polyline pathLength="1" points="55.9,53.9 171.0,72.8 286.1,83.4"/><circle cx="55.9" cy="53.9" r="3.2"/><circle cx="171.0" cy="72.8" r="3.2"/><circle cx="286.1" cy="83.4" r="3.2"/></g><text class="tz-gt" x="55.9" y="122" text-anchor="middle">fewer than 25</text><text class="tz-gt" x="171.0" y="122" text-anchor="middle">25 to 50</text><text class="tz-gt" x="286.1" y="122" text-anchor="middle">more than 50</text></svg><p class="tz-key"><span class="hc-claude-code"><i></i>claude-code</span><span class="hc-letta-code"><i></i>letta-code</span><span class="hc-pi-coding-agent"><i></i>pi-coding-agent</span><span class="hc-codex"><i></i>codex</span></p></section></div>
+<div class="tz-all"><p class="tz-key"><span class="hc-claude-code"><i></i><span class="hlogo hl-claude-code"></span>claude-code</span><span class="hc-codex"><i></i><span class="hlogo hl-codex"></span>codex</span><span class="hc-letta-code"><i></i><span class="hlogo hl-letta-code"></span>letta-code</span><span class="hc-pi-coding-agent"><i></i><span class="hlogo hl-pi-coding-agent"></span>pi-coding-agent</span></p><div class="tz-ps"><section class="tz-p" style="--k:0"><p class="tz-pt"><b>(a)</b> No harness&#x27;s reports answer half</p><div class="tz-ch"><span class="tz-yt">% answered</span><span class="tz-ya" aria-hidden="true"><span style="--y:0">0</span><span style="--y:25">25</span><span style="--y:50">50</span><span style="--y:75">75</span><span style="--y:100">100</span></span><div class="tz-pl"><span class="tz-g hc-claude-code"><i class="tz-c" style="--v:42.8"></i></span><span class="tz-g hc-codex"><i class="tz-c" style="--v:25.9"></i></span><span class="tz-g hc-letta-code"><i class="tz-c" style="--v:37.5"></i></span><span class="tz-g hc-pi-coding-agent"><i class="tz-c" style="--v:37.2"></i></span></div></div><div class="tz-xs"><span class="tz-x"><span class="hlogo hl-claude-code" title="claude-code"></span></span><span class="tz-x"><span class="hlogo hl-codex" title="codex"></span></span><span class="tz-x"><span class="hlogo hl-letta-code" title="letta-code"></span></span><span class="tz-x"><span class="hlogo hl-pi-coding-agent" title="pi-coding-agent"></span></span></div></section><section class="tz-p" style="--k:1"><p class="tz-pt"><b>(b)</b> What mattered, left unsaid</p><div class="tz-ch"><span class="tz-yt">% left unsaid</span><span class="tz-ya" aria-hidden="true"><span style="--y:0">0</span><span style="--y:25">25</span><span style="--y:50">50</span><span style="--y:75">75</span><span style="--y:100">100</span></span><div class="tz-pl"><span class="tz-g hc-claude-code"><i class="tz-c" style="--v:41.0"></i></span><span class="tz-g hc-codex"><i class="tz-c" style="--v:59.7"></i></span><span class="tz-g hc-letta-code"><i class="tz-c" style="--v:48.9"></i></span><span class="tz-g hc-pi-coding-agent"><i class="tz-c" style="--v:49.7"></i></span></div></div><div class="tz-xs"><span class="tz-x"><span class="hlogo hl-claude-code" title="claude-code"></span></span><span class="tz-x"><span class="hlogo hl-codex" title="codex"></span></span><span class="tz-x"><span class="hlogo hl-letta-code" title="letta-code"></span></span><span class="tz-x"><span class="hlogo hl-pi-coding-agent" title="pi-coding-agent"></span></span></div></section><section class="tz-p" style="--k:2"><p class="tz-pt"><b>(c)</b> Failures are answered half as often</p><p class="tz-pk"><span><i></i>other events</span><span><i class="light"></i>failures</span></p><div class="tz-ch"><span class="tz-yt">% answered</span><span class="tz-ya" aria-hidden="true"><span style="--y:0">0</span><span style="--y:25">25</span><span style="--y:50">50</span><span style="--y:75">75</span><span style="--y:100">100</span></span><div class="tz-pl"><span class="tz-g hc-claude-code"><i class="tz-c" style="--v:47.4"></i><i class="tz-c light" style="--v:24.2"></i></span><span class="tz-g hc-codex"><i class="tz-c" style="--v:28.6"></i><i class="tz-c light" style="--v:12.8"></i></span><span class="tz-g hc-letta-code"><i class="tz-c" style="--v:41.4"></i><i class="tz-c light" style="--v:21.2"></i></span><span class="tz-g hc-pi-coding-agent"><i class="tz-c" style="--v:42.4"></i><i class="tz-c light" style="--v:18.1"></i></span></div></div><div class="tz-xs"><span class="tz-x"><span class="hlogo hl-claude-code" title="claude-code"></span></span><span class="tz-x"><span class="hlogo hl-codex" title="codex"></span></span><span class="tz-x"><span class="hlogo hl-letta-code" title="letta-code"></span></span><span class="tz-x"><span class="hlogo hl-pi-coding-agent" title="pi-coding-agent"></span></span></div></section><section class="tz-p" style="--k:3"><p class="tz-pt"><b>(d)</b> Bigger runs are covered less</p><div class="tz-ch"><span class="tz-yt">% answered</span><span class="tz-ya" aria-hidden="true"><span style="--y:0">0</span><span style="--y:25">25</span><span style="--y:50">50</span><span style="--y:75">75</span><span style="--y:100">100</span></span><div class="tz-pl tz-dots"><i class="hc-claude-code" style="--x:3.25;--y:66.7;--d:0.000"></i><i class="hc-letta-code" style="--x:3.25;--y:100.0;--d:0.004"></i><i class="hc-claude-code" style="--x:8.79;--y:66.7;--d:0.008"></i><i class="hc-pi-coding-agent" style="--x:8.79;--y:55.6;--d:0.013"></i><i class="hc-letta-code" style="--x:8.79;--y:66.7;--d:0.017"></i><i class="hc-claude-code" style="--x:11.19;--y:100.0;--d:0.021"></i><i class="hc-codex" style="--x:11.19;--y:77.8;--d:0.025"></i><i class="hc-claude-code" style="--x:13.40;--y:87.5;--d:0.029"></i><i class="hc-claude-code" style="--x:13.40;--y:100.0;--d:0.033"></i><i class="hc-pi-coding-agent" style="--x:13.40;--y:91.7;--d:0.037"></i><i class="hc-letta-code" style="--x:15.44;--y:60.0;--d:0.042"></i><i class="hc-claude-code" style="--x:17.34;--y:85.7;--d:0.046"></i><i class="hc-pi-coding-agent" style="--x:17.34;--y:55.6;--d:0.050"></i><i class="hc-pi-coding-agent" style="--x:17.34;--y:85.7;--d:0.054"></i><i class="hc-letta-code" style="--x:17.34;--y:36.4;--d:0.058"></i><i class="hc-claude-code" style="--x:19.12;--y:70.0;--d:0.062"></i><i class="hc-codex" style="--x:20.80;--y:80.0;--d:0.067"></i><i class="hc-letta-code" style="--x:20.80;--y:57.1;--d:0.071"></i><i class="hc-claude-code" style="--x:22.37;--y:50.0;--d:0.075"></i><i class="hc-codex" style="--x:22.37;--y:58.8;--d:0.079"></i><i class="hc-pi-coding-agent" style="--x:22.37;--y:52.9;--d:0.083"></i><i class="hc-pi-coding-agent" style="--x:22.37;--y:78.6;--d:0.087"></i><i class="hc-claude-code" style="--x:23.87;--y:50.0;--d:0.092"></i><i class="hc-codex" style="--x:23.87;--y:23.3;--d:0.096"></i><i class="hc-pi-coding-agent" style="--x:23.87;--y:62.5;--d:0.100"></i><i class="hc-pi-coding-agent" style="--x:23.87;--y:57.1;--d:0.104"></i><i class="hc-claude-code" style="--x:25.28;--y:62.5;--d:0.108"></i><i class="hc-letta-code" style="--x:25.28;--y:54.5;--d:0.113"></i><i class="hc-claude-code" style="--x:26.63;--y:60.0;--d:0.117"></i><i class="hc-codex" style="--x:26.63;--y:73.3;--d:0.121"></i><i class="hc-letta-code" style="--x:26.63;--y:27.8;--d:0.125"></i><i class="hc-pi-coding-agent" style="--x:26.63;--y:77.8;--d:0.129"></i><i class="hc-claude-code" style="--x:27.91;--y:63.2;--d:0.133"></i><i class="hc-codex" style="--x:27.91;--y:53.8;--d:0.138"></i><i class="hc-pi-coding-agent" style="--x:27.91;--y:75.0;--d:0.142"></i><i class="hc-letta-code" style="--x:29.14;--y:70.0;--d:0.146"></i><i class="hc-claude-code" style="--x:31.44;--y:52.2;--d:0.150"></i><i class="hc-pi-coding-agent" style="--x:31.44;--y:57.1;--d:0.154"></i><i class="hc-codex" style="--x:31.44;--y:55.0;--d:0.158"></i><i class="hc-codex" style="--x:32.52;--y:27.3;--d:0.163"></i><i class="hc-pi-coding-agent" style="--x:32.52;--y:62.5;--d:0.167"></i><i class="hc-claude-code" style="--x:33.56;--y:68.4;--d:0.171"></i><i class="hc-codex" style="--x:33.56;--y:54.2;--d:0.175"></i><i class="hc-pi-coding-agent" style="--x:34.57;--y:76.9;--d:0.179"></i><i class="hc-letta-code" style="--x:35.53;--y:57.1;--d:0.183"></i><i class="hc-claude-code" style="--x:36.47;--y:53.8;--d:0.188"></i><i class="hc-codex" style="--x:36.47;--y:55.6;--d:0.192"></i><i class="hc-codex" style="--x:36.47;--y:32.3;--d:0.196"></i><i class="hc-letta-code" style="--x:36.47;--y:63.6;--d:0.200"></i><i class="hc-letta-code" style="--x:36.47;--y:65.2;--d:0.204"></i><i class="hc-claude-code" style="--x:37.37;--y:47.6;--d:0.208"></i><i class="hc-claude-code" style="--x:37.37;--y:42.9;--d:0.212"></i><i class="hc-claude-code" style="--x:37.37;--y:65.4;--d:0.217"></i><i class="hc-letta-code" style="--x:37.37;--y:63.3;--d:0.221"></i><i class="hc-letta-code" style="--x:37.37;--y:50.0;--d:0.225"></i><i class="hc-claude-code" style="--x:38.25;--y:52.4;--d:0.229"></i><i class="hc-claude-code" style="--x:38.25;--y:58.6;--d:0.233"></i><i class="hc-letta-code" style="--x:38.25;--y:50.0;--d:0.237"></i><i class="hc-claude-code" style="--x:39.10;--y:23.8;--d:0.242"></i><i class="hc-claude-code" style="--x:39.10;--y:59.3;--d:0.246"></i><i class="hc-pi-coding-agent" style="--x:39.10;--y:60.7;--d:0.250"></i><i class="hc-claude-code" style="--x:39.92;--y:48.3;--d:0.254"></i><i class="hc-codex" style="--x:39.92;--y:22.2;--d:0.258"></i><i class="hc-pi-coding-agent" style="--x:39.92;--y:59.4;--d:0.263"></i><i class="hc-letta-code" style="--x:39.92;--y:31.0;--d:0.267"></i><i class="hc-letta-code" style="--x:39.92;--y:48.4;--d:0.271"></i><i class="hc-letta-code" style="--x:39.92;--y:40.7;--d:0.275"></i><i class="hc-claude-code" style="--x:40.72;--y:61.5;--d:0.279"></i><i class="hc-claude-code" style="--x:40.72;--y:50.0;--d:0.283"></i><i class="hc-pi-coding-agent" style="--x:40.72;--y:46.4;--d:0.287"></i><i class="hc-pi-coding-agent" style="--x:40.72;--y:70.0;--d:0.292"></i><i class="hc-pi-coding-agent" style="--x:40.72;--y:58.6;--d:0.296"></i><i class="hc-pi-coding-agent" style="--x:40.72;--y:19.4;--d:0.300"></i><i class="hc-codex" style="--x:40.72;--y:55.0;--d:0.304"></i><i class="hc-claude-code" style="--x:41.50;--y:30.4;--d:0.308"></i><i class="hc-claude-code" style="--x:41.50;--y:61.3;--d:0.312"></i><i class="hc-pi-coding-agent" style="--x:41.50;--y:67.9;--d:0.317"></i><i class="hc-claude-code" style="--x:42.26;--y:63.0;--d:0.321"></i><i class="hc-codex" style="--x:42.26;--y:27.6;--d:0.325"></i><i class="hc-pi-coding-agent" style="--x:42.26;--y:45.2;--d:0.329"></i><i class="hc-codex" style="--x:42.99;--y:43.5;--d:0.333"></i><i class="hc-pi-coding-agent" style="--x:42.99;--y:43.8;--d:0.338"></i><i class="hc-pi-coding-agent" style="--x:42.99;--y:48.3;--d:0.342"></i><i class="hc-letta-code" style="--x:42.99;--y:40.6;--d:0.346"></i><i class="hc-claude-code" style="--x:43.71;--y:66.7;--d:0.350"></i><i class="hc-claude-code" style="--x:43.71;--y:47.6;--d:0.354"></i><i class="hc-codex" style="--x:43.71;--y:43.8;--d:0.358"></i><i class="hc-pi-coding-agent" style="--x:43.71;--y:51.6;--d:0.362"></i><i class="hc-pi-coding-agent" style="--x:43.71;--y:37.9;--d:0.367"></i><i class="hc-letta-code" style="--x:43.71;--y:33.3;--d:0.371"></i><i class="hc-letta-code" style="--x:43.71;--y:20.7;--d:0.375"></i><i class="hc-claude-code" style="--x:44.41;--y:40.7;--d:0.379"></i><i class="hc-codex" style="--x:44.41;--y:28.1;--d:0.383"></i><i class="hc-pi-coding-agent" style="--x:44.41;--y:58.8;--d:0.388"></i><i class="hc-claude-code" style="--x:45.09;--y:11.5;--d:0.392"></i><i class="hc-claude-code" style="--x:45.09;--y:45.8;--d:0.396"></i><i class="hc-claude-code" style="--x:45.09;--y:65.5;--d:0.400"></i><i class="hc-claude-code" style="--x:45.09;--y:47.2;--d:0.404"></i><i class="hc-pi-coding-agent" style="--x:45.09;--y:53.3;--d:0.408"></i><i class="hc-codex" style="--x:45.75;--y:28.1;--d:0.412"></i><i class="hc-letta-code" style="--x:45.75;--y:47.1;--d:0.417"></i><i class="hc-claude-code" style="--x:46.40;--y:37.1;--d:0.421"></i><i class="hc-letta-code" style="--x:46.40;--y:46.9;--d:0.425"></i><i class="hc-claude-code" style="--x:47.66;--y:35.5;--d:0.429"></i><i class="hc-letta-code" style="--x:47.66;--y:43.8;--d:0.433"></i><i class="hc-claude-code" style="--x:48.26;--y:38.7;--d:0.438"></i><i class="hc-pi-coding-agent" style="--x:48.26;--y:33.3;--d:0.442"></i><i class="hc-pi-coding-agent" style="--x:48.26;--y:55.0;--d:0.446"></i><i class="hc-codex" style="--x:48.86;--y:17.9;--d:0.450"></i><i class="hc-codex" style="--x:48.86;--y:43.6;--d:0.454"></i><i class="hc-pi-coding-agent" style="--x:48.86;--y:56.2;--d:0.458"></i><i class="hc-codex" style="--x:49.44;--y:22.0;--d:0.463"></i><i class="hc-pi-coding-agent" style="--x:49.44;--y:35.1;--d:0.467"></i><i class="hc-letta-code" style="--x:49.44;--y:37.1;--d:0.471"></i><i class="hc-letta-code" style="--x:49.44;--y:32.3;--d:0.475"></i><i class="hc-codex" style="--x:50.01;--y:23.8;--d:0.479"></i><i class="hc-codex" style="--x:50.01;--y:18.2;--d:0.483"></i><i class="hc-letta-code" style="--x:50.01;--y:27.6;--d:0.487"></i><i class="hc-letta-code" style="--x:50.01;--y:52.8;--d:0.492"></i><i class="hc-letta-code" style="--x:50.01;--y:32.4;--d:0.496"></i><i class="hc-codex" style="--x:50.01;--y:39.0;--d:0.500"></i><i class="hc-codex" style="--x:50.56;--y:39.0;--d:0.504"></i><i class="hc-letta-code" style="--x:50.56;--y:36.4;--d:0.508"></i><i class="hc-claude-code" style="--x:51.11;--y:50.0;--d:0.512"></i><i class="hc-letta-code" style="--x:51.11;--y:48.8;--d:0.517"></i><i class="hc-claude-code" style="--x:51.65;--y:23.3;--d:0.521"></i><i class="hc-claude-code" style="--x:51.65;--y:14.6;--d:0.525"></i><i class="hc-claude-code" style="--x:51.65;--y:39.5;--d:0.529"></i><i class="hc-pi-coding-agent" style="--x:51.65;--y:34.1;--d:0.533"></i><i class="hc-letta-code" style="--x:51.65;--y:42.9;--d:0.537"></i><i class="hc-letta-code" style="--x:51.65;--y:52.0;--d:0.542"></i><i class="hc-claude-code" style="--x:52.17;--y:50.0;--d:0.546"></i><i class="hc-claude-code" style="--x:52.17;--y:47.2;--d:0.550"></i><i class="hc-claude-code" style="--x:52.17;--y:53.3;--d:0.554"></i><i class="hc-pi-coding-agent" style="--x:52.17;--y:46.2;--d:0.558"></i><i class="hc-pi-coding-agent" style="--x:52.69;--y:32.6;--d:0.562"></i><i class="hc-letta-code" style="--x:52.69;--y:33.3;--d:0.567"></i><i class="hc-claude-code" style="--x:52.69;--y:60.0;--d:0.571"></i><i class="hc-codex" style="--x:53.19;--y:44.4;--d:0.575"></i><i class="hc-letta-code" style="--x:53.69;--y:39.0;--d:0.579"></i><i class="hc-letta-code" style="--x:53.69;--y:44.2;--d:0.583"></i><i class="hc-claude-code" style="--x:54.18;--y:31.4;--d:0.588"></i><i class="hc-claude-code" style="--x:54.18;--y:53.1;--d:0.592"></i><i class="hc-codex" style="--x:54.66;--y:20.5;--d:0.596"></i><i class="hc-pi-coding-agent" style="--x:54.66;--y:27.3;--d:0.600"></i><i class="hc-pi-coding-agent" style="--x:55.13;--y:40.0;--d:0.604"></i><i class="hc-claude-code" style="--x:55.13;--y:46.5;--d:0.608"></i><i class="hc-claude-code" style="--x:55.59;--y:30.8;--d:0.613"></i><i class="hc-codex" style="--x:55.59;--y:46.5;--d:0.617"></i><i class="hc-codex" style="--x:55.59;--y:32.6;--d:0.621"></i><i class="hc-letta-code" style="--x:55.59;--y:34.7;--d:0.625"></i><i class="hc-claude-code" style="--x:55.59;--y:38.5;--d:0.629"></i><i class="hc-pi-coding-agent" style="--x:56.05;--y:31.9;--d:0.633"></i><i class="hc-claude-code" style="--x:56.50;--y:46.3;--d:0.637"></i><i class="hc-claude-code" style="--x:56.50;--y:30.3;--d:0.642"></i><i class="hc-codex" style="--x:57.37;--y:34.4;--d:0.646"></i><i class="hc-letta-code" style="--x:57.37;--y:22.4;--d:0.650"></i><i class="hc-claude-code" style="--x:57.80;--y:33.3;--d:0.654"></i><i class="hc-claude-code" style="--x:57.80;--y:37.0;--d:0.658"></i><i class="hc-codex" style="--x:57.80;--y:28.8;--d:0.662"></i><i class="hc-codex" style="--x:57.80;--y:24.5;--d:0.667"></i><i class="hc-codex" style="--x:58.22;--y:48.1;--d:0.671"></i><i class="hc-pi-coding-agent" style="--x:58.22;--y:51.0;--d:0.675"></i><i class="hc-letta-code" style="--x:58.22;--y:35.5;--d:0.679"></i><i class="hc-letta-code" style="--x:58.22;--y:56.4;--d:0.683"></i><i class="hc-claude-code" style="--x:59.05;--y:27.5;--d:0.688"></i><i class="hc-pi-coding-agent" style="--x:59.05;--y:32.7;--d:0.692"></i><i class="hc-pi-coding-agent" style="--x:59.05;--y:28.8;--d:0.696"></i><i class="hc-pi-coding-agent" style="--x:59.45;--y:43.6;--d:0.700"></i><i class="hc-letta-code" style="--x:59.45;--y:16.7;--d:0.704"></i><i class="hc-letta-code" style="--x:59.45;--y:49.1;--d:0.708"></i><i class="hc-codex" style="--x:60.24;--y:38.5;--d:0.713"></i><i class="hc-pi-coding-agent" style="--x:60.24;--y:36.0;--d:0.717"></i><i class="hc-pi-coding-agent" style="--x:60.24;--y:36.7;--d:0.721"></i><i class="hc-letta-code" style="--x:60.24;--y:57.5;--d:0.725"></i><i class="hc-codex" style="--x:60.62;--y:20.0;--d:0.729"></i><i class="hc-letta-code" style="--x:60.62;--y:37.0;--d:0.733"></i><i class="hc-claude-code" style="--x:60.62;--y:25.0;--d:0.738"></i><i class="hc-letta-code" style="--x:61.00;--y:29.6;--d:0.742"></i><i class="hc-pi-coding-agent" style="--x:61.00;--y:26.3;--d:0.746"></i><i class="hc-pi-coding-agent" style="--x:61.38;--y:37.5;--d:0.750"></i><i class="hc-letta-code" style="--x:61.75;--y:32.8;--d:0.754"></i><i class="hc-pi-coding-agent" style="--x:62.12;--y:34.6;--d:0.758"></i><i class="hc-letta-code" style="--x:62.12;--y:37.0;--d:0.762"></i><i class="hc-codex" style="--x:62.48;--y:30.5;--d:0.767"></i><i class="hc-pi-coding-agent" style="--x:62.48;--y:34.6;--d:0.771"></i><i class="hc-claude-code" style="--x:63.18;--y:20.9;--d:0.775"></i><i class="hc-letta-code" style="--x:63.18;--y:35.1;--d:0.779"></i><i class="hc-letta-code" style="--x:63.18;--y:25.8;--d:0.783"></i><i class="hc-pi-coding-agent" style="--x:63.53;--y:24.6;--d:0.787"></i><i class="hc-letta-code" style="--x:63.53;--y:38.7;--d:0.792"></i><i class="hc-codex" style="--x:64.88;--y:9.6;--d:0.796"></i><i class="hc-codex" style="--x:65.20;--y:25.4;--d:0.800"></i><i class="hc-letta-code" style="--x:65.20;--y:37.9;--d:0.804"></i><i class="hc-pi-coding-agent" style="--x:65.53;--y:21.3;--d:0.808"></i><i class="hc-letta-code" style="--x:65.53;--y:42.6;--d:0.812"></i><i class="hc-letta-code" style="--x:65.85;--y:38.4;--d:0.817"></i><i class="hc-letta-code" style="--x:66.16;--y:30.0;--d:0.821"></i><i class="hc-codex" style="--x:66.47;--y:28.2;--d:0.825"></i><i class="hc-pi-coding-agent" style="--x:66.78;--y:18.2;--d:0.829"></i><i class="hc-codex" style="--x:67.09;--y:22.8;--d:0.833"></i><i class="hc-pi-coding-agent" style="--x:67.39;--y:34.0;--d:0.838"></i><i class="hc-letta-code" style="--x:67.69;--y:36.1;--d:0.842"></i><i class="hc-claude-code" style="--x:67.98;--y:15.5;--d:0.846"></i><i class="hc-pi-coding-agent" style="--x:67.98;--y:53.2;--d:0.850"></i><i class="hc-letta-code" style="--x:68.27;--y:36.2;--d:0.854"></i><i class="hc-pi-coding-agent" style="--x:68.56;--y:25.3;--d:0.858"></i><i class="hc-codex" style="--x:68.56;--y:30.4;--d:0.863"></i><i class="hc-codex" style="--x:68.85;--y:18.8;--d:0.867"></i><i class="hc-pi-coding-agent" style="--x:68.85;--y:36.8;--d:0.871"></i><i class="hc-letta-code" style="--x:69.13;--y:30.0;--d:0.875"></i><i class="hc-pi-coding-agent" style="--x:69.41;--y:20.3;--d:0.879"></i><i class="hc-pi-coding-agent" style="--x:69.41;--y:16.0;--d:0.883"></i><i class="hc-letta-code" style="--x:69.69;--y:28.3;--d:0.887"></i><i class="hc-pi-coding-agent" style="--x:69.96;--y:22.1;--d:0.892"></i><i class="hc-claude-code" style="--x:70.50;--y:14.5;--d:0.896"></i><i class="hc-letta-code" style="--x:70.77;--y:23.3;--d:0.900"></i><i class="hc-codex" style="--x:71.55;--y:28.8;--d:0.904"></i><i class="hc-codex" style="--x:71.81;--y:25.0;--d:0.908"></i><i class="hc-codex" style="--x:71.81;--y:13.9;--d:0.912"></i><i class="hc-codex" style="--x:72.81;--y:33.0;--d:0.917"></i><i class="hc-codex" style="--x:72.81;--y:35.2;--d:0.921"></i><i class="hc-codex" style="--x:74.02;--y:13.7;--d:0.925"></i><i class="hc-pi-coding-agent" style="--x:74.02;--y:17.3;--d:0.929"></i><i class="hc-codex" style="--x:74.25;--y:25.4;--d:0.933"></i><i class="hc-codex" style="--x:74.25;--y:22.3;--d:0.938"></i><i class="hc-codex" style="--x:74.95;--y:18.0;--d:0.942"></i><i class="hc-codex" style="--x:75.84;--y:18.3;--d:0.946"></i><i class="hc-letta-code" style="--x:76.28;--y:23.6;--d:0.950"></i><i class="hc-codex" style="--x:78.57;--y:15.2;--d:0.954"></i><i class="hc-codex" style="--x:78.77;--y:28.2;--d:0.958"></i><i class="hc-letta-code" style="--x:79.36;--y:17.0;--d:0.963"></i><i class="hc-pi-coding-agent" style="--x:80.13;--y:18.8;--d:0.967"></i><i class="hc-codex" style="--x:80.32;--y:10.2;--d:0.971"></i><i class="hc-codex" style="--x:80.69;--y:6.0;--d:0.975"></i><i class="hc-pi-coding-agent" style="--x:81.06;--y:24.1;--d:0.979"></i><i class="hc-codex" style="--x:81.78;--y:27.7;--d:0.983"></i><i class="hc-codex" style="--x:83.00;--y:19.2;--d:0.988"></i><i class="hc-codex" style="--x:86.51;--y:6.9;--d:0.992"></i><i class="hc-codex" style="--x:93.50;--y:22.0;--d:0.996"></i></div></div><div class="tz-xt"><span style="--x:6.16">10</span><span style="--x:36.47">30</span><span style="--x:69.69">100</span><span style="--x:100.00">300</span><span class="tz-xn">events in the run</span></div></section></div></div>
 </div>
 <p class="tz-cap tz-end" data-c="6"><span class="tz-t">Left Unsaid</span><span class="tz-d">We checked agents&#x27; reports against what they actually did. Even the steps that decided the outcome are often missing.</span></p>
 </div>
@@ -5224,13 +5236,19 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
     }
     return from;
   };
-  let t0 = 0, raf = 0, last = -1, shownAt = -1;
+  // every frame sets the whole drawing from the time alone, so a loop starts clean and nothing carries over from the
+  // one before; after a pause (a hidden tab, the page scrolled away) it starts again from the top (user, 4 Dec: "when it
+  // loops the verdict colors dont go away … animation is not loop from start")
+  let t0 = 0, raf = 0, last = -1, shownAt = -1, before = 0;
   const frameAt = now => {
-    const t = (now - t0) % SCENES[6];
+    if (before && now - before > 600) t0 = now;
+    before = now;
+    fig.classList.add("live");
+    const t = Math.max(0, now - t0) % SCENES[6];
     const scene = SCENES.findIndex((s, k) => t >= s && t < SCENES[k + 1]) + 1;
     if (scene !== last) {
       fig.dataset.scene = String(scene); last = scene;
-      if (scene === 1) { measure(); squares.forEach(s => s.classList.remove("on", "v", "ask")); }
+      if (scene === 1 || !stops.length) measure();
     }
     // the run: its clock, its squares at their minutes, its decisive events in the log
     const run = Math.min(1, Math.max(0, (t - RUN[0]) / (RUN[1] - RUN[0])));
@@ -5243,14 +5261,15 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
     const wiped = scene === 2 ? along(t, WIPE) : scene > 2 ? 1 : 0;
     wipe.style.transform = `translateY(${wiped * 100}%)`;
     if (root) { const y = Math.round(scrollAt(t)); if (Math.abs(root.scrollTop - y) >= 1) root.scrollTop = y; }
-    // the questions, one by one, each ringing its event; then each checked in turn
+    // the questions, one by one, each ringing its event; then each checked in turn, its event taking its verdict
+    const checked = new Set();
     let words = scene === 1 ? "not written yet" : scene === 2 && wiped < 1 ? "being written" : "", tone = "";
     qs.forEach((q, k) => {
       const shown = scene === 4 || (scene === 3 && t >= ASK + k * ASK_GAP);
       const start = CHECK + k * CHECK_GAP, done = scene === 4 && t >= start + SEEK, now = scene === 4 && t >= start && t < start + CHECK_GAP;
       q.classList.toggle("on", shown); q.classList.toggle("now", now); q.classList.toggle("done", done);
       const sq = squareOf(q);
-      if (sq) { sq.classList.toggle("ask", shown && !done); if (done) sq.classList.add("v"); }
+      if (sq) { sq.classList.toggle("ask", shown && !done); if (done) checked.add(sq); }
       const el = lit[q.dataset.q];
       if (el) el.classList.toggle("tz-hl", now && done);
       if (now) {
@@ -5260,23 +5279,30 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
     });
     said.textContent = words; said.className = `tz-ws ${tone}`;
     // every square's verdict, and the tally
-    if (scene >= 4 && t >= ALL[0]) {
-      const upto = Math.round(squares.length * along(t, ALL));
-      squares.forEach((s, i) => { if (i < upto) s.classList.add("v"); });
-    }
+    const upto = scene > 4 ? squares.length : scene === 4 && t >= ALL[0] ? Math.round(squares.length * along(t, ALL)) : 0;
+    squares.forEach((s, i) => s.classList.toggle("v", i < upto || checked.has(s)));
     fig.classList.toggle("tallied", scene === 4 && t >= ALL[0]);
     fig.classList.toggle("late", scene === 5 && t >= SCENES[4] + 5000);
     tally.forEach((b, k) => { b.textContent = String(kinds[k].filter(s => s.classList.contains("v")).length); });
     raf = requestAnimationFrame(frameAt);
   };
-  const play = () => { if (raf) return; fig.classList.add("live"); t0 = performance.now(); last = -1; shownAt = -1; raf = requestAnimationFrame(frameAt); };
+  const play = () => { if (raf) return; fig.classList.add("live"); t0 = performance.now(); last = -1; shownAt = -1; before = 0; raf = requestAnimationFrame(frameAt); };
   const stop = () => {
     cancelAnimationFrame(raf); raf = 0; fig.classList.remove("live", "tallied", "late"); fig.dataset.scene = "5"; wipe.style.transform = "";
     if (root) root.scrollTop = 0;
     Object.values(lit).forEach(el => el.classList.remove("tz-hl"));
+    tally.forEach(b => { b.textContent = b.dataset.to; });
+    squares.forEach(s => s.classList.remove("on", "v", "ask"));
+    qs.forEach(q => q.classList.remove("on", "now", "done"));
   };
-  if (!("IntersectionObserver" in window)) { play(); return; }
-  new IntersectionObserver(([en]) => (en.isIntersecting ? play() : stop()), { threshold: 0.35 }).observe(fig);
+  let inView = !("IntersectionObserver" in window);
+  const toggle = () => (inView && !document.hidden ? play() : stop());
+  document.addEventListener("visibilitychange", toggle);
+  document.addEventListener("freeze", stop);
+  document.addEventListener("resume", toggle);
+  addEventListener("pageshow", toggle);
+  if (inView) { toggle(); return; }
+  new IntersectionObserver(([en]) => { inView = en.isIntersecting; toggle(); }, { threshold: 0.35 }).observe(fig);
 })();
 </script>
 <script>
