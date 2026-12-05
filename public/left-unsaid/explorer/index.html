@@ -3088,7 +3088,9 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       label: c.querySelector(".show-bar span"),
       name: c.querySelector(".sg-head b").textContent,
       imgs: [...c.querySelectorAll(".show-view img")], k: 0, pan: null, timer: 0, left: 0, since: 0, on: false, held: false, begun: false }));
-    const each = c => TURN / c.imgs.length;
+    // a window of one tall page goes round in eight seconds, scrolling down it in under six (user, 5 Dec: "their
+    // scrolling can be bit faster"); a deck or a folder shares the twelve among its pictures
+    const each = c => c.imgs.length > 1 ? TURN / c.imgs.length : 8000;
     const show = (c, k) => {
       const img = c.imgs[k], old = c.pan;
       c.k = k; c.imgs.forEach(m => m.classList.toggle("on", m === img));
