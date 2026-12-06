@@ -2533,11 +2533,13 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
    who asks for less motion) is scene five, the release's result */
 .tz { --tz-h: 19rem; --tz-ease: cubic-bezier(0.4, 0, 0.2, 1); margin: 8px 0 44px; }
 .tz-stage { display: grid; grid-template-rows: auto auto; font: 0.86rem/1.4 var(--sans); color: var(--ink); }
-.tz-caps { grid-area: 1 / 1; display: grid; }
+/* each scene's line is its headline, in the headings' bold, sitting on the animation whatever its length (user, 6 Dec:
+   "doesnt catch attention and also reduce space b/w it and animation") */
+.tz-caps { grid-area: 1 / 1; display: grid; align-items: end; }
 .tz-caps > .tz-cap { grid-area: 1 / 1; }
-.tz-cap { margin: 0; max-width: 34em; font: 400 clamp(1.05rem, 2.3vw, 1.3rem)/1.45 var(--sans); }
+.tz-cap { margin: 0; max-width: 34em; font: 700 clamp(1.15rem, 2.6vw, 1.5rem)/1.3 var(--head-font); letter-spacing: -0.01em; }
 .tz-vis { grid-area: 2 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto var(--tz-h);
-  gap: 20px 28px; margin-top: 24px; }
+  gap: 20px 28px; margin-top: 14px; }
 .tz-run { grid-area: 1 / 1 / 2 / 3; }
 .tz-left { grid-area: 2 / 1; display: grid; min-height: 0; }
 .tz-left > * { grid-area: 1 / 1; min-height: 0; }
@@ -2666,7 +2668,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 .tz:not(.live) .tz-q .tz-qv { opacity: 1; }
 /* a phone: the run across the width, then its log or questions, then its report */
 @media (max-width: 640px) {
-  .tz-vis { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 17.5rem 13rem; gap: 16px; margin-top: 20px; }
+  .tz-vis { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 17.5rem 13rem; gap: 16px; margin-top: 14px; }
   .tz-run { grid-area: 1 / 1; }
   .tz-left { grid-area: 2 / 1; }
   .tz-win { grid-area: 3 / 1; }
