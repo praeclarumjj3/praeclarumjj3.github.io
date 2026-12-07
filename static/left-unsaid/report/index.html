@@ -13835,7 +13835,7 @@ updating examples/nosec.py, test_nosec&#x27;s expected …</p></div><div class="
 })();
 </script>
 <script>
-// the teaser: about eighty seconds, six scenes, playing while it is on screen and starting again, with a player's bar
+// the teaser: about seventy seconds, six scenes, playing while it is on screen and starting again, with a player's bar
 // under it to pause it or skip (user, 7 Dec). A reader who asks for less motion gets the still frame, scene five, and
 // plays it only by pressing play. The report is the run's own page in a frame of this page's origin with nothing in it
 // that runs, so the script can scroll it and light the passage that answers a question
@@ -13851,10 +13851,11 @@ updating examples/nosec.py, test_nosec&#x27;s expected …</p></div><div class="
   // a bit longer so people can see the result well")
   const BIG = 7000, LAST = 9500, panels = [...fig.querySelectorAll(".tz-p")];
   // when each scene starts, and when the loop ends
-  const SCENES = [0, 8000, 14500, 20000, 31000, 31000 + 4 * BIG + LAST, 31000 + 4 * BIG + LAST + 10000], TOTAL = SCENES[6];
+  // the run and its report three seconds each (user, 7 Dec: "make first part faster like 3 sec 3 sec for first 2 parts")
+  const SCENES = [0, 3000, 6000, 11500, 22500, 22500 + 4 * BIG + LAST, 22500 + 4 * BIG + LAST + 10000], TOTAL = SCENES[6];
   let lastStep = -1;
-  const RUN = [400, 7600], WIPE = [9000, 11600], READ = [11600, 14000], BACK = [14500, 15300];
-  const ASK = 15200, ASK_GAP = 1000, CHECK = 20300, CHECK_GAP = 2500, SEEK = 900, ALL = [30100, 30900];
+  const RUN = [200, 2800], WIPE = [3200, 4600], READ = [4600, 5800], BACK = [6000, 6800];
+  const ASK = 6700, ASK_GAP = 1000, CHECK = 11800, CHECK_GAP = 2500, SEEK = 900, ALL = [21600, 22400];
   const squares = [...fig.querySelectorAll(".tz-grid i")], logs = [...fig.querySelectorAll(".tz-log li")];
   const list = fig.querySelector(".tz-log ol"), qs = [...fig.querySelectorAll(".tz-q")];
   const clock = fig.querySelector(".tz-clock"), total = +clock.dataset.to, tally = [...fig.querySelectorAll(".tz-tally b")];
