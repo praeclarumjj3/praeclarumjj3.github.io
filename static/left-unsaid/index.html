@@ -2825,6 +2825,13 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 .tz-pp:hover { background: var(--ink); color: var(--page); }
 .tz-pp:focus-visible, .tz-track:focus-visible { outline: 2px solid var(--head-mark); outline-offset: 3px; }
 .tz-pp svg { width: 15px; height: 15px; fill: currentColor; }
+.tz-snd { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1.5px solid var(--ink);
+  border-radius: 50%; background: var(--page); color: var(--ink); cursor: pointer; }
+.tz-snd:hover { background: var(--ink); color: var(--page); }
+.tz-snd:focus-visible { outline: 2px solid var(--head-mark); outline-offset: 3px; }
+.tz-snd svg { width: 16px; height: 16px; fill: currentColor; }
+.tz-snd .tz-i-on, .tz-snd[aria-pressed="true"] .tz-i-off { display: none; }
+.tz-snd[aria-pressed="true"] .tz-i-on { display: block; }
 .tz-pp .tz-i-play, .tz.held .tz-pp .tz-i-pause { display: none; }
 .tz.held .tz-pp .tz-i-play { display: block; }
 .tz-track { position: relative; flex: 1; display: flex; gap: 3px; height: 16px; align-items: center; cursor: pointer; touch-action: none; }
@@ -3442,6 +3449,7 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
 <button class="tz-pp" type="button" aria-label="Pause the teaser"><svg class="tz-i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.4" height="11"/><rect x="9.6" y="2.5" width="3.4" height="11"/></svg><svg class="tz-i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.3v11.4L13.4 8z"/></svg></button>
 <div class="tz-track" role="slider" tabindex="0" aria-label="Teaser time" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
 <span class="tz-time">0:00</span>
+<button class="tz-snd" type="button" aria-pressed="false" aria-label="Turn the music on" title="Music on or off"><svg class="tz-i-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 6l4 4M15 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="tz-i-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><audio class="tz-audio" preload="none" src="teaser-music.mp3"></audio>
 </div>
 </div><nav class="toc outline flat" aria-label="Contents"><span class="toc-k">On this page</span><ul><li><a href="#how-do-you-check-a-report">How do you check a report?</a></li><li><a href="#reports-carry-less-than-half-of-what-the-agent-did">How much of a run reaches its report?</a></li><li><a href="#they-keep-what-mattered-most-but-still-drop-a-real-share-of-it">Do the important steps make it in?</a></li><li><a href="#longer-runs-lose-more">Do longer runs lose more?</a></li><li><a href="#the-harness-changes-what-the-agent-tells-you">Does the harness matter?</a></li><li><a href="#does-the-kind-of-task-matter">Does the kind of task matter?</a></li><li><a href="#does-the-format-matter">Does the format matter?</a></li><li><a href="#what-makes-reports-better">What makes reports better?</a></li><li><a href="#what-should-you-do-with-this">What should you do with this?</a></li><li><a href="#citation">Citation</a></li><li><a href="#references">References</a></li></ul></nav>
   </div>
@@ -3569,7 +3577,7 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
 }</code></pre></div>
 </section>
 <section class="part references" id="references"><h2>References</h2><ol><li id="ref-1">Thomas Kwa, Ben West, Joel Becker, Amy Deng, Katharyn Garcia, Max Hasin et al. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/85069585133c4c168c865e65d72e9775-Abstract-Conference.html">Measuring AI Ability to Complete Long Software Tasks</a>. Advances in Neural Information Processing Systems. 2025.</li><li id="ref-2">Anthropic. <a href="https://github.com/anthropics/claude-code">Claude Code</a>. npm package @anthropic-ai/claude-code, version 2.1.284. 2026.</li><li id="ref-3">OpenAI. <a href="https://github.com/openai/codex">Codex CLI</a>. npm package @openai/codex, version 0.159.0. 2026.</li><li id="ref-4">Letta. <a href="https://github.com/letta-ai/letta-code">Letta Code</a>. npm package @letta-ai/letta-code, version 0.33.7. 2026.</li><li id="ref-5">Mario Zechner. <a href="https://github.com/earendil-works/pi">pi-coding-agent</a>. npm package @earendil-works/pi-coding-agent, version 0.87.1. 2026.</li><li id="ref-6">Harvey AI. <a href="https://github.com/harveyai/harvey-labs">Harvey LAB: The Legal Agent Benchmark</a>. GitHub repository, version v1.0. Announced in N. Grupen, G. Pereyra and J. Pereyra, “Open-Sourcing Harvey&#x27;s Long Horizon Legal Agent Benchmark”, Harvey blog, 6 May 2026.</li><li id="ref-7">Datacurve. <a href="https://deepswe.datacurve.ai/">DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</a>. Benchmark site and GitHub repository (v1 May 2026, v1.1 June 2026).</li><li id="ref-8">Mike A. Merrill, Alexander G. Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich et al. <a href="https://arxiv.org/abs/2601.11868">Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces</a>. arXiv:2601.11868. 2026.</li><li id="ref-9"><a href="https://www.asd-ste100.org/">ASD-STE100 Simplified Technical English: Standard for Technical Documentation</a>. ASD Simplified Technical English Maintenance Group (STEMG). 2025.</li></ol></section>
-<footer> Every number on this page is computed from the scored runs we release. Product names and logos are trademarks of their owners, shown only to identify the tools compared; no endorsement is implied.</footer>
+<footer> Every number on this page is computed from the scored runs we release. Product names and logos are trademarks of their owners, shown only to identify the tools compared; no endorsement is implied. Music in the teaser: “Curious Electronic” by Evgeny_Bardyuzha, from Pixabay, under the Pixabay Content License.</footer>
 </main>
 <dialog class="wr-big" id="wr-big"><button type="button" class="wr-close" aria-label="Close">Close</button><img alt=""></dialog>
 <div class="tip" id="tip" hidden></div>
@@ -5453,11 +5461,22 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
     track.setAttribute("aria-valuenow", String(Math.round(t / 1000)));
     track.setAttribute("aria-valuetext", `${mmss(t)} of ${mmss(TOTAL)}, ${NAMES[Math.max(0, scene)]}`);
   };
+  // the music, when the page has a track: off until the reader turns it on; it follows the teaser's clock, fading
+  // in at the start of each loop and out before its end, and pauses, skips and restarts with it (user, 7 Dec)
+  const audio = fig.querySelector(".tz-audio"), speaker = fig.querySelector(".tz-snd"), LOUD = 0.55;
+  let sound = false;
+  const follow = (t, force) => {
+    if (!audio || !sound) return;
+    const want = t / 1000;
+    if (force || Math.abs(audio.currentTime - want) > 0.35) { try { audio.currentTime = want; } catch (err) {} }
+    audio.volume = LOUD * Math.max(0, Math.min(1, t / 700, (TOTAL - t) / 1600));
+    if (raf && audio.paused) audio.play().catch(() => {});
+  };
   const frameAt = now => {
     if (before && now - before > 600) t0 = now;
     before = now;
     const t = Math.max(0, now - t0) % TOTAL;
-    draw(t); mark(t);
+    draw(t); mark(t); follow(t);
     raf = requestAnimationFrame(frameAt);
   };
   const playing = on => { fig.classList.toggle("held", !on); button.setAttribute("aria-label", on ? "Pause the teaser" : "Play the teaser"); };
@@ -5466,15 +5485,15 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
     fig.classList.add("live"); t0 = performance.now() - from; last = -1; lastStep = -1; shownAt = -1; before = 0;
     playing(true); raf = requestAnimationFrame(frameAt);
   };
-  const pause = () => { cancelAnimationFrame(raf); raf = 0; playing(false); };
+  const pause = () => { cancelAnimationFrame(raf); raf = 0; playing(false); if (audio) audio.pause(); };
   // a skip lands on that moment, playing on if it was playing and holding there if it was paused
   const seek = t => {
     t = Math.min(TOTAL - 1, Math.max(0, t));
-    if (raf) { t0 = performance.now() - t; before = 0; return; }
-    last = -1; lastStep = -1; shownAt = -1; draw(t); mark(t);
+    if (raf) { t0 = performance.now() - t; before = 0; follow(t, true); return; }
+    last = -1; lastStep = -1; shownAt = -1; draw(t); mark(t); follow(t, true);
   };
   const stop = () => {
-    cancelAnimationFrame(raf); raf = 0; playing(!held); mark(0);
+    cancelAnimationFrame(raf); raf = 0; playing(!held); mark(0); if (audio) audio.pause();
     fig.classList.remove("live", "tallied"); fig.dataset.scene = "5"; delete fig.dataset.step; wipe.style.transform = "";
     panels.forEach(p => p.classList.remove("big", "shown"));
     if (root) root.scrollTop = 0;
@@ -5484,6 +5503,16 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
     qs.forEach(q => q.classList.remove("on", "now", "done"));
   };
   button.addEventListener("click", () => { if (raf) { held = true; pause(); } else { held = false; play(fig.classList.contains("live") ? at : 0); } });
+  if (speaker && audio) speaker.addEventListener("click", () => {
+    sound = !sound;
+    speaker.setAttribute("aria-pressed", String(sound));
+    speaker.setAttribute("aria-label", sound ? "Turn the music off" : "Turn the music on");
+    if (!sound) { audio.pause(); return; }
+    audio.preload = "auto";
+    // turning the music on plays the teaser too, from where it stands
+    if (!raf) { held = false; play(fig.classList.contains("live") ? at : 0); }
+    follow(at, true);
+  });
   const timeAt = x => { const r = track.getBoundingClientRect(); return TOTAL * Math.min(1, Math.max(0, (x - r.left) / r.width)); };
   let dragging = false;
   track.addEventListener("pointerdown", ev => { dragging = true; track.classList.add("drag"); track.setPointerCapture(ev.pointerId); seek(timeAt(ev.clientX)); });
