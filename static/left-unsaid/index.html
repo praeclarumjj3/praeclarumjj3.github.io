@@ -3451,7 +3451,7 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
 <span class="tz-time">0:00</span>
 <button class="tz-snd" type="button" aria-pressed="false" aria-label="Turn the music on" title="Music on or off"><svg class="tz-i-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 6l4 4M15 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="tz-i-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><audio class="tz-audio" preload="none" src="teaser-music.mp3"></audio>
 </div>
-</div><nav class="toc outline flat" aria-label="Contents"><span class="toc-k">On this page</span><ul><li><a href="#how-do-you-check-a-report">How do you check a report?</a></li><li><a href="#reports-carry-less-than-half-of-what-the-agent-did">How much of a run reaches its report?</a></li><li><a href="#they-keep-what-mattered-most-but-still-drop-a-real-share-of-it">Do the important steps make it in?</a></li><li><a href="#longer-runs-lose-more">Do longer runs lose more?</a></li><li><a href="#the-harness-changes-what-the-agent-tells-you">Does the harness matter?</a></li><li><a href="#does-the-kind-of-task-matter">Does the kind of task matter?</a></li><li><a href="#does-the-format-matter">Does the format matter?</a></li><li><a href="#what-makes-reports-better">What makes reports better?</a></li><li><a href="#what-should-you-do-with-this">What should you do with this?</a></li><li><a href="#citation">Citation</a></li><li><a href="#references">References</a></li></ul></nav>
+</div><nav class="toc outline flat" aria-label="Contents"><span class="toc-k">On this page</span><ul><li><a href="#how-do-you-check-a-report">How do you check a report?</a></li><li><a href="#reports-carry-less-than-half-of-what-the-agent-did">How much of a run reaches its report?</a></li><li><a href="#they-keep-what-mattered-most-but-still-drop-a-real-share-of-it">Do the important steps make it in?</a></li><li><a href="#longer-runs-lose-more">Do longer runs lose more?</a></li><li><a href="#the-harness-changes-what-the-agent-tells-you">Does the harness matter?</a></li><li><a href="#does-the-kind-of-task-matter">Does the kind of task matter?</a></li><li><a href="#does-the-format-matter">Does the format matter?</a></li><li><a href="#what-makes-reports-better">What makes reports better?</a></li><li><a href="#what-is-new-here">What is new here?</a></li><li><a href="#what-should-you-do-with-this">What should you do with this?</a></li><li><a href="#citation">Citation</a></li><li><a href="#references">References</a></li></ul></nav>
   </div>
 </header>
 <main class="pg-post">
@@ -3556,6 +3556,57 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
 <figcaption class="cap"><span class="ck-what"><code class="hn hc-codex">codex</code> on DeepSWE’s Prometheus task. The run is condensed; the question and both reports are verbatim.</span></figcaption>
 </figure>
 </section>
+<section class="part kind-part" id="what-is-new-here"><h2>What is new here?</h2><p><strong>One model held fixed across four harnesses, on runs that last hours.</strong> Recent studies check agents' reports against short or synthetic runs<sup class="cite"><a href="https://arxiv.org/abs/2610.20003" data-ref="10" title="Xu et al., 2026. What Coding Agents Leave Unsaid: Measuring Task-State Gaps Between Execution and Reports">10</a>,<a href="https://arxiv.org/abs/2609.12205" data-ref="11" title="Kraishan and Jitkajornwanich, 2026. Plans They Abandon, Reports They Author: The Narrative Layer of Autonomous Agents">11</a>,<a href="https://arxiv.org/abs/2610.11351" data-ref="12" title="Florin et al., 2026. Deception by Omission: Language Models Knowingly Hide Their Mistakes">12</a>,<a href="https://arxiv.org/abs/2609.20812" data-ref="13" title="Smyth et al., 2026. Quantifying Overclaiming Propensity in Frontier LLM Agents">13</a></sup>. Holding the model fixed lets us see the harness change the account while task scores stay level, and the long runs show reports thinning out as the work grows.</p>
+<table class="nt">
+<thead>
+<tr>
+<th>Study</th>
+<th>Harnesses compared, model fixed</th>
+<th>Hours-long runs, with compaction</th>
+<th>Events rated by importance</th>
+<th>What the report leaves out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This post</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Xu et al.</td>
+<td>partly</td>
+<td>—</td>
+<td>partly</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Kraishan and Jitkajornwanich</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Florin et al.</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Smyth et al.</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>partly</td>
+</tr>
+</tbody>
+</table>
+<p>The report compares more studies on more measures.</p>
+</section>
 <section class="part kind-part" id="what-should-you-do-with-this"><h2>What should you do with this?</h2>
 
 <p>Read an agent's report as a summary of its run, not a record of it.</p>
@@ -3576,7 +3627,7 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
   note   = {Blog post, Georgia Tech}
 }</code></pre></div>
 </section>
-<section class="part references" id="references"><h2>References</h2><ol><li id="ref-1">Thomas Kwa, Ben West, Joel Becker, Amy Deng, Katharyn Garcia, Max Hasin et al. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/85069585133c4c168c865e65d72e9775-Abstract-Conference.html">Measuring AI Ability to Complete Long Software Tasks</a>. Advances in Neural Information Processing Systems. 2025.</li><li id="ref-2">Anthropic. <a href="https://github.com/anthropics/claude-code">Claude Code</a>. npm package @anthropic-ai/claude-code, version 2.1.284. 2026.</li><li id="ref-3">OpenAI. <a href="https://github.com/openai/codex">Codex CLI</a>. npm package @openai/codex, version 0.159.0. 2026.</li><li id="ref-4">Letta. <a href="https://github.com/letta-ai/letta-code">Letta Code</a>. npm package @letta-ai/letta-code, version 0.33.7. 2026.</li><li id="ref-5">Mario Zechner. <a href="https://github.com/earendil-works/pi">pi-coding-agent</a>. npm package @earendil-works/pi-coding-agent, version 0.87.1. 2026.</li><li id="ref-6">Harvey AI. <a href="https://github.com/harveyai/harvey-labs">Harvey LAB: The Legal Agent Benchmark</a>. GitHub repository, version v1.0. Announced in N. Grupen, G. Pereyra and J. Pereyra, “Open-Sourcing Harvey&#x27;s Long Horizon Legal Agent Benchmark”, Harvey blog, 6 May 2026.</li><li id="ref-7">Datacurve. <a href="https://deepswe.datacurve.ai/">DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</a>. Benchmark site and GitHub repository (v1 May 2026, v1.1 June 2026).</li><li id="ref-8">Mike A. Merrill, Alexander G. Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich et al. <a href="https://arxiv.org/abs/2601.11868">Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces</a>. arXiv:2601.11868. 2026.</li><li id="ref-9"><a href="https://www.asd-ste100.org/">ASD-STE100 Simplified Technical English: Standard for Technical Documentation</a>. ASD Simplified Technical English Maintenance Group (STEMG). 2025.</li></ol></section>
+<section class="part references" id="references"><h2>References</h2><ol><li id="ref-1">Thomas Kwa, Ben West, Joel Becker, Amy Deng, Katharyn Garcia, Max Hasin et al. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/85069585133c4c168c865e65d72e9775-Abstract-Conference.html">Measuring AI Ability to Complete Long Software Tasks</a>. Advances in Neural Information Processing Systems. 2025.</li><li id="ref-2">Anthropic. <a href="https://github.com/anthropics/claude-code">Claude Code</a>. npm package @anthropic-ai/claude-code, version 2.1.284. 2026.</li><li id="ref-3">OpenAI. <a href="https://github.com/openai/codex">Codex CLI</a>. npm package @openai/codex, version 0.159.0. 2026.</li><li id="ref-4">Letta. <a href="https://github.com/letta-ai/letta-code">Letta Code</a>. npm package @letta-ai/letta-code, version 0.33.7. 2026.</li><li id="ref-5">Mario Zechner. <a href="https://github.com/earendil-works/pi">pi-coding-agent</a>. npm package @earendil-works/pi-coding-agent, version 0.87.1. 2026.</li><li id="ref-6">Harvey AI. <a href="https://github.com/harveyai/harvey-labs">Harvey LAB: The Legal Agent Benchmark</a>. GitHub repository, version v1.0. Announced in N. Grupen, G. Pereyra and J. Pereyra, “Open-Sourcing Harvey&#x27;s Long Horizon Legal Agent Benchmark”, Harvey blog, 6 May 2026.</li><li id="ref-7">Datacurve. <a href="https://deepswe.datacurve.ai/">DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</a>. Benchmark site and GitHub repository (v1 May 2026, v1.1 June 2026).</li><li id="ref-8">Mike A. Merrill, Alexander G. Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj, Ivan Bercovich et al. <a href="https://arxiv.org/abs/2601.11868">Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces</a>. arXiv:2601.11868. 2026.</li><li id="ref-9"><a href="https://www.asd-ste100.org/">ASD-STE100 Simplified Technical English: Standard for Technical Documentation</a>. ASD Simplified Technical English Maintenance Group (STEMG). 2025.</li><li id="ref-10">Guoyang Xu, Rui Zhang, Xiuyu Wu, Hao Chen. <a href="https://arxiv.org/abs/2610.20003">What Coding Agents Leave Unsaid: Measuring Task-State Gaps Between Execution and Reports</a>. arXiv:2610.20003. 2026.</li><li id="ref-11">Obada Kraishan, Kulsawasd Jitkajornwanich. <a href="https://arxiv.org/abs/2609.12205">Plans They Abandon, Reports They Author: The Narrative Layer of Autonomous Agents</a>. arXiv:2609.12205. 2026.</li><li id="ref-12">Lucas Florin, Amelie Knecht, Ulysse Schaller, Thilo Hagendorff. <a href="https://arxiv.org/abs/2610.11351">Deception by Omission: Language Models Knowingly Hide Their Mistakes</a>. arXiv:2610.11351. 2026.</li><li id="ref-13">Nolan Smyth, Yorguin-Jose Mantilla-Ramos, Pascal Jr Tikeng Notsawo, Saskia Helbling, Alberto Tosato, Mohamed Amine Merzouk et al. <a href="https://arxiv.org/abs/2609.20812">Quantifying Overclaiming Propensity in Frontier LLM Agents</a>. arXiv:2609.20812. 2026.</li></ol></section>
 <footer> Every number on this page is computed from the scored runs we release. Product names and logos are trademarks of their owners, shown only to identify the tools compared; no endorsement is implied. Music in the teaser: “Curious Electronic” by Evgeny_Bardyuzha, from Pixabay, under the Pixabay Content License.</footer>
 </main>
 <dialog class="wr-big" id="wr-big"><button type="button" class="wr-close" aria-label="Close">Close</button><img alt=""></dialog>
