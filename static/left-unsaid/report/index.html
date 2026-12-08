@@ -12908,6 +12908,7 @@ updating examples/nosec.py, test_nosec&#x27;s expected …</p></div><div class="
       c.pan?.cancel(); glide(c, c.imgs[c.k], Math.max(0, at));
     };
     const tick = c => { clearTimeout(c.timer); c.since = performance.now();
+      if (c.big && c.imgs.length === 1) return;
       c.timer = setTimeout(() => { show(c, (c.k + 1) % c.imgs.length); tick(c); }, c.left); };
     const play = c => { if (c.on) return; c.on = true;
       if (!c.begun) { c.begun = true; show(c, 0); } else c.pan?.play();
@@ -12916,8 +12917,8 @@ updating examples/nosec.py, test_nosec&#x27;s expected …</p></div><div class="
       c.left = Math.max(0, c.left - (performance.now() - c.since)); c.pan?.pause(); };
     cells.forEach(c => {
       // a window opened bigger, or put back, plays on where it was
-      c.el.addEventListener("sg-open", () => refit(c));
-      c.el.addEventListener("sg-close", () => refit(c));
+      c.el.addEventListener("sg-open", () => { c.big = true; refit(c); if (c.on) tick(c); });
+      c.el.addEventListener("sg-close", () => { c.big = false; refit(c); if (c.on) tick(c); });
     });
     fig.classList.add("live");
     whileSeen(fig, () => cells.forEach(play), () => cells.forEach(pause));

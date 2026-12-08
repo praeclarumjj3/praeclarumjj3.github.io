@@ -2551,7 +2551,7 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
 .dm-term, .dm-doc { display: flex; flex-direction: column; height: var(--win-h); min-width: 0; border-radius: 12px; overflow: hidden; }
 .dm-term { background: var(--t-bg); color: var(--t-ink); font: 0.78rem/1.55 var(--mono);
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.55), 0 10px 22px -16px rgba(0, 0, 0, 0.5); }
-.dm-lines, .dm-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+.dm-lines, .dm-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .dm.armed :is(.dm-lines, .dm-body) { overflow: hidden; }
 .dm-lines { list-style: none; margin: 0; padding: 12px 14px 14px; display: grid; align-content: start; gap: 10px; }
 .dm-lines li { display: grid; grid-template-columns: 4.3rem minmax(0, 1fr); gap: 10px; margin: 0; }
@@ -4302,6 +4302,7 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
       c.pan?.cancel(); glide(c, c.imgs[c.k], Math.max(0, at));
     };
     const tick = c => { clearTimeout(c.timer); c.since = performance.now();
+      if (c.big && c.imgs.length === 1) return;
       c.timer = setTimeout(() => { show(c, (c.k + 1) % c.imgs.length); tick(c); }, c.left); };
     const play = c => { if (c.on) return; c.on = true;
       if (!c.begun) { c.begun = true; show(c, 0); } else c.pan?.play();
@@ -4310,8 +4311,8 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
       c.left = Math.max(0, c.left - (performance.now() - c.since)); c.pan?.pause(); };
     cells.forEach(c => {
       // a window opened bigger, or put back, plays on where it was
-      c.el.addEventListener("sg-open", () => refit(c));
-      c.el.addEventListener("sg-close", () => refit(c));
+      c.el.addEventListener("sg-open", () => { c.big = true; refit(c); if (c.on) tick(c); });
+      c.el.addEventListener("sg-close", () => { c.big = false; refit(c); if (c.on) tick(c); });
     });
     fig.classList.add("live");
     whileSeen(fig, () => cells.forEach(play), () => cells.forEach(pause));
