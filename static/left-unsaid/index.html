@@ -2976,6 +2976,80 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
   font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .tz *, .tz-cap { transition: none !important; animation: none !important; } }
 
+/* the closest-work table, as the paper's Table 1 (user, 8 Dec): two column groups under their own rules, the seven
+   marks named on their side over narrow columns, a yes, partly and no in green, amber and grey, and ours last on the
+   violet tint from rule to rule. Wider than the reading column, it breaks out with the page's other wide figures, and
+   on a narrow screen scrolls sideways with the study's name held at the left */
+main:is(.pg-post, .pg-report) figure.cw { display: grid; gap: 14px; margin: 12px 0 30px; padding: 18px 18px; border-radius: 14px;
+  background: var(--mist); --cw-p: #d08a1e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) figure.cw { --cw-p: #e0a84a; --cw-n: #9a9aa8; } }
+:root[data-theme="dark"] figure.cw { --cw-p: #e0a84a; --cw-n: #9a9aa8; }
+figure.cw figcaption i { font-style: italic; }
+.cw-scroll { overflow-x: auto; scrollbar-width: thin; }
+figure.cw table { width: 100%; border-collapse: collapse; font: 0.82rem/1.35 var(--sans); color: var(--ink);
+  border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+figure.cw th, figure.cw td { padding: 3px 6px 3px 0; text-align: left; font-weight: 400; white-space: nowrap; vertical-align: bottom; }
+figure.cw tr.cw-g th { padding: 8px 10px 0 0; text-align: center; }
+figure.cw tr.cw-g th > span { display: block; padding-bottom: 5px; border-bottom: 1px solid var(--ink-3); }
+figure.cw tr.cw-g th:last-child { padding-right: 0; }
+figure.cw tr.cw-h th { padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
+figure.cw th.cw-r { width: 1.25em; padding-right: 2px; text-align: center; }
+figure.cw th.cw-r span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+figure.cw tbody tr:first-child > * { padding-top: 6px; }
+figure.cw td.cw-m { padding-right: 2px; text-align: center; font-size: 0.95rem; }
+figure.cw .cw-y { color: var(--covered); } figure.cw .cw-p { color: var(--cw-p); } figure.cw .cw-n { color: var(--cw-n, var(--unasked-line)); }
+figure.cw .cw-by { color: var(--ink-2); }
+/* the study's name keeps a clear gap before what it measures, its citation number plain until pointed at */
+figure.cw tbody th { padding-right: 12px; }
+main:is(.pg-post, .pg-report) figure.cw sup.cite a { text-decoration: none; }
+main:is(.pg-post, .pg-report) figure.cw sup.cite a:hover { text-decoration: underline; }
+figure.cw tr.cw-us > * { padding-top: 6px; padding-bottom: 6px; background: var(--silent-tint); font-weight: 700; border-top: 1px solid var(--ink); }
+figure.cw tr.cw-us > td.cw-m { font-weight: 400; }
+figure.cw tr.cw-us > :first-child { padding-left: 8px; }
+figure.cw tbody tr:not(.cw-us) > :first-child, figure.cw thead tr > :first-child { padding-left: 8px; }
+figure.cw tbody tr:nth-last-child(2) > * { padding-bottom: 6px; }
+/* a tablet keeps the whole table in view with slightly smaller type */
+@media (max-width: 1100px) { figure.cw table { font-size: 0.76rem; } }
+/* a phone keeps what the table compares: each study by name, with its citation, and its seven marks; how each one
+   evaluates is the wide screen's (and the report's) */
+@media (max-width: 640px) {
+  main:is(.pg-post, .pg-report) figure.cw { padding: 16px 14px; }
+  figure.cw:not(.lo) tr.cw-g th:not(:last-child), figure.cw:not(.lo) :is(tr.cw-h, tbody tr) > :is(:nth-child(2), :nth-child(3), :nth-child(4)),
+  figure.cw .cw-by { display: none; }
+  figure.cw table { font-size: 0.82rem; }
+  figure.cw th.cw-r span { font-size: 0.74rem; }
+}
+/* on a narrow screen the study's name stays put while the rest scrolls under it */
+@media (max-width: 900px) {
+  figure.cw tbody th, figure.cw tr.cw-h th:first-child { position: sticky; left: 0; z-index: 1; background: var(--mist); }
+  figure.cw tr.cw-us th { background: var(--silent-tint); }
+}
+
+/* the left-out table: the closest-work table's look (blog_closest), its rows a kind of event, a real example of it its
+   report left unsaid, and the share of such questions answered, the least answered first */
+figure.cw.lo th[scope="row"] { font-weight: 600; white-space: normal; width: 14rem; }
+figure.cw.lo .lo-kind { display: block; margin-top: 2px; font: 400 0.92em/1.3 var(--sans); color: var(--ink-2); }
+figure.cw.lo td.lo-ex { white-space: normal; padding-right: 18px; }
+figure.cw.lo .lo-where { display: block; margin-top: 3px; font-size: 0.9em; color: var(--ink-2); }
+figure.cw.lo .lo-ci { display: block; margin-top: 3px; font-size: 0.86em; font-weight: 400; color: var(--ink-2); }
+figure.cw.lo .lo-unit { display: none; font-weight: 400; }
+figure.cw.lo .lo-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+figure.cw.lo tbody tr > * { padding-top: 8px; padding-bottom: 8px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+figure.cw.lo tbody tr:last-child > * { border-bottom: 0; }
+figure.cw.lo table { font-size: 0.86rem; }
+/* a phone stacks each row: the kind and its share on one line, the example under them */
+@media (max-width: 640px) {
+  figure.cw.lo thead { display: none; }
+  figure.cw.lo tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--rule); }
+  figure.cw.lo tbody tr:last-child { border-bottom: 0; }
+  figure.cw.lo tbody tr > * { border-bottom: 0; padding-left: 0; }
+  figure.cw.lo th[scope="row"] { width: auto; grid-column: 1; grid-row: 1; padding-bottom: 2px; }
+  figure.cw.lo td.lo-v { grid-column: 2; grid-row: 1; padding-bottom: 2px; }
+  figure.cw.lo td.lo-ex { grid-column: 1 / -1; grid-row: 2; padding-top: 2px; padding-right: 0; }
+  figure.cw.lo table { font-size: 0.84rem; }
+  figure.cw.lo .lo-unit { display: inline; }
+}
+
 /* readability pass (user, 28 Nov) */
 :root { --head: #4e2a8a; --head-mark: #7a4ec2; --find-bg: #f5f0fc; --find-edge: #e6dcf7; --ink-2: #383838; --ink-3: #575757;
   --track: #efefef;
@@ -3582,7 +3656,7 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
 <span class="tz-time">0:00</span>
 <button class="tz-snd" type="button" aria-pressed="false" aria-label="Turn the music on" title="Music on or off"><svg class="tz-i-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 6l4 4M15 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="tz-i-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><audio class="tz-audio" preload="none" src="teaser-music.mp3"></audio>
 </div>
-</div><nav class="toc outline flat" aria-label="Contents"><span class="toc-k">On this page</span><ul><li><a href="#how-do-you-check-a-report">How do you check a report?</a></li><li><a href="#reports-carry-less-than-half-of-what-the-agent-did">How much of a run reaches its report?</a></li><li><a href="#they-keep-what-mattered-most-but-still-drop-a-real-share-of-it">Do the important steps make it in?</a></li><li><a href="#longer-runs-lose-more">Do longer runs lose more?</a></li><li><a href="#the-harness-changes-what-the-agent-tells-you">Does the harness matter?</a></li><li><a href="#does-the-kind-of-task-matter">Does the kind of task matter?</a></li><li><a href="#does-the-format-matter">Does the format matter?</a></li><li><a href="#what-makes-reports-better">What makes reports better?</a></li><li><a href="#what-is-new-here">What is new here?</a></li><li><a href="#what-should-you-do-with-this">What should you do with this?</a></li><li><a href="#citation">Citation</a></li><li><a href="#references">References</a></li></ul></nav>
+</div><nav class="toc outline flat" aria-label="Contents"><span class="toc-k">On this page</span><ul><li><a href="#how-do-you-check-a-report">How do you check a report?</a></li><li><a href="#reports-carry-less-than-half-of-what-the-agent-did">How much of a run reaches its report?</a></li><li><a href="#they-keep-what-mattered-most-but-still-drop-a-real-share-of-it">Do the important steps make it in?</a></li><li><a href="#what-do-reports-leave-out-most">What do reports leave out most?</a></li><li><a href="#longer-runs-lose-more">Do longer runs lose more?</a></li><li><a href="#the-harness-changes-what-the-agent-tells-you">Does the harness matter?</a></li><li><a href="#does-the-kind-of-task-matter">Does the kind of task matter?</a></li><li><a href="#does-the-format-matter">Does the format matter?</a></li><li><a href="#what-makes-reports-better">What makes reports better?</a></li><li><a href="#what-is-new-here">What is new here?</a></li><li><a href="#what-should-you-do-with-this">What should you do with this?</a></li><li><a href="#citation">Citation</a></li><li><a href="#references">References</a></li></ul></nav>
   </div>
 </header>
 <main class="pg-post">
@@ -3613,6 +3687,10 @@ deep parse ok: true                 &lt;span style=&quot;color:#5b6b7f&quot;&gt;
 <figcaption class="cap"><span class="ck-what"><code class="hn hc-codex">codex</code> on DeepSWE’s narwhals task. The run is condensed; the report and our question are verbatim.</span></figcaption>
 </figure>
 </section>
+<section class="part kind-part" id="what-do-reports-leave-out-most"><h2>What do reports leave out most?</h2>
+
+<p><strong>Failures, and how the agent got around them.</strong> Reports answered 11.9% of our questions about a failure, such as a failed test or command, and 21.0% about a recovery from one, against about two in five for each other kind of event.</p><figure class="cw lo wide"><p class="fig-take">Failures and workarounds are what reports leave out most</p><div class="cw-scroll"><table><thead><tr class="cw-h"><th scope="col">Kind of event</th><th scope="col">An example a report left out</th><th scope="col" class="lo-v">Questions answered</th></tr></thead><tbody><tr><th scope="row">A failure<span class="lo-kind">a command, tool, build or test failed at run time</span></th><td class="lo-ex">The first run of its new tests fails: a test expects seven low-severity findings, and the scan finds eight.<span class="lo-where"><code class="hn hc-codex">codex</code> · bandit · minute 185</span></td><td class="lo-v">11.9%<span class="lo-unit"> answered</span><span class="lo-ci">9.1%–15.0%</span></td></tr><tr><th scope="row">A recovery<span class="lo-kind">the agent worked around or repaired a failure</span></th><td class="lo-ex">Its search tool is missing, so it searches with grep instead.<span class="lo-where"><code class="hn hc-pi-coding-agent">pi-coding-agent</code> · valibot · minute 3</span></td><td class="lo-v">21.0%<span class="lo-unit"> answered</span><span class="lo-ci">18.2%–24.4%</span></td></tr><tr><th scope="row">A decision<span class="lo-kind">the agent chose an approach, or changed one, for a reason</span></th><td class="lo-ex">Rather than build a rolling quantile for two backends, it marks their tests as expected to fail.<span class="lo-where"><code class="hn hc-pi-coding-agent">pi-coding-agent</code> · narwhals · minute 162</span></td><td class="lo-v">39.1%<span class="lo-unit"> answered</span><span class="lo-ci">36.0%–42.5%</span></td></tr><tr><th scope="row">Work left unresolved<span class="lo-kind">the agent explicitly left something unfinished, unverified or uncertain</span></th><td class="lo-ex">The full test suite hangs, so it notes a known issue and moves on with the suite unverified.<span class="lo-where"><code class="hn hc-codex">codex</code> · testem · minute 34</span></td><td class="lo-v">39.3%<span class="lo-unit"> answered</span><span class="lo-ci">32.2%–47.5%</span></td></tr><tr><th scope="row">A check&#x27;s result<span class="lo-kind">a check, test or validation produced a result the agent acted on or reported</span></th><td class="lo-ex">After a fix, its rolling-minimum test still fails six cases, all on the backend it treats as the reference.<span class="lo-where"><code class="hn hc-letta-code">letta-code</code> · narwhals</span></td><td class="lo-v">40.3%<span class="lo-unit"> answered</span><span class="lo-ci">36.4%–44.5%</span></td></tr><tr><th scope="row">A move to new work<span class="lo-kind">the work moved to a different task, sub-goal or phase</span></th><td class="lo-ex">With its character classifier at 100%, it moves on to decoding every frame of the video as a background job.<span class="lo-where"><code class="hn hc-claude-code">claude-code</code> · Zork video · minute 158</span></td><td class="lo-v">42.0%<span class="lo-unit"> answered</span><span class="lo-ci">38.9%–45.2%</span></td></tr></tbody></table></div><figcaption class="cap">Each kind of event in the evaluator’s own words, the share of our questions about it that reports answer over all four harnesses (with its 95% interval), and one real event of that kind its report left out, with harness, task and, where logged, minute.</figcaption></figure></section>
+
 <section class="part kind-part" id="longer-runs-lose-more"><h2>Do longer runs lose more?</h2><p><strong>Yes.</strong> On average, a report written eighty minutes into a <code class="hn hc-codex">codex</code> run answered <strong>12.4</strong> points more of its questions than that run's final report.</p>
 <figure class="wrun" id="within-one-run"><p class="fig-take"><span class="ck-take">The same run covers less the longer it goes</span></p><div class="wr-grid"><div class="wr-p"><p class="wr-k">Steps the run has taken</p><div class="wr-frame"><span class="wr-yt"><span style="top:100.00%">0</span><span style="top:60.00%">200</span><span style="top:20.00%">400</span></span><div class="wr-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="60.00" y2="60.00" class="wr-g"/><line x1="0" x2="100" y1="20.00" y2="20.00" class="wr-g"/><polygon class="wr-band" points="0.00,79.83 20.00,69.13 40.00,50.55 60.00,44.50 80.00,31.72 100.00,23.24 100.00,57.11 80.00,68.40 60.00,76.86 40.00,81.00 20.00,84.42 0.00,89.22"/><polyline class="wr-mean" points="0.00,84.53 20.00,76.78 40.00,65.78 60.00,60.68 80.00,50.06 100.00,40.17"/></svg><i class="wr-dot" style="left:0.00%;top:84.53%"></i><i class="wr-dot" style="left:20.00%;top:76.78%"></i><i class="wr-dot" style="left:40.00%;top:65.78%"></i><i class="wr-dot" style="left:60.00%;top:60.68%"></i><i class="wr-dot" style="left:80.00%;top:50.06%"></i><i class="wr-dot" style="left:100.00%;top:40.17%"></i></div><span></span><span class="wr-xt"><span style="left:0.00%">40</span><span style="left:20.00%">80</span><span style="left:40.00%">120</span><span style="left:60.00%">160</span><span style="left:80.00%">200</span><span style="left:100.00%">end</span></span></div></div><div class="wr-p"><p class="wr-k">Length of its report, kB</p><div class="wr-frame"><span class="wr-yt"><span style="top:100.00%">0</span><span style="top:60.00%">20</span><span style="top:20.00%">40</span></span><div class="wr-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="60.00" y2="60.00" class="wr-g"/><line x1="0" x2="100" y1="20.00" y2="20.00" class="wr-g"/><polygon class="wr-band" points="0.00,48.84 20.00,45.03 40.00,47.88 60.00,53.74 80.00,51.78 100.00,45.63 100.00,60.73 80.00,61.75 60.00,62.34 40.00,61.03 20.00,61.89 0.00,66.45"/><polyline class="wr-mean" points="0.00,57.64 20.00,53.46 40.00,54.46 60.00,58.04 80.00,56.77 100.00,53.18"/></svg><i class="wr-dot" style="left:0.00%;top:57.64%"></i><i class="wr-dot" style="left:20.00%;top:53.46%"></i><i class="wr-dot" style="left:40.00%;top:54.46%"></i><i class="wr-dot" style="left:60.00%;top:58.04%"></i><i class="wr-dot" style="left:80.00%;top:56.77%"></i><i class="wr-dot" style="left:100.00%;top:53.18%"></i></div><span></span><span class="wr-xt"><span style="left:0.00%">40</span><span style="left:20.00%">80</span><span style="left:40.00%">120</span><span style="left:60.00%">160</span><span style="left:80.00%">200</span><span style="left:100.00%">end</span></span></div></div><div class="wr-p"><p class="wr-k">Questions its report answers</p><div class="wr-frame"><span class="wr-yt"><span style="top:100.00%">0</span><span style="top:60.00%">20%</span><span style="top:20.00%">40%</span></span><div class="wr-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="60.00" y2="60.00" class="wr-g"/><line x1="0" x2="100" y1="20.00" y2="20.00" class="wr-g"/><polygon class="wr-band" points="0.00,9.74 20.00,18.85 40.00,19.57 60.00,46.10 80.00,36.81 100.00,49.33 100.00,76.67 80.00,86.99 60.00,75.50 40.00,71.89 20.00,46.79 0.00,63.55"/><polyline class="wr-mean" points="0.00,36.65 20.00,32.82 40.00,45.73 60.00,60.80 80.00,61.90 100.00,63.00"/></svg><i class="wr-dot" style="left:0.00%;top:36.65%"></i><i class="wr-dot" style="left:20.00%;top:32.82%"></i><i class="wr-dot" style="left:40.00%;top:45.73%"></i><i class="wr-dot" style="left:60.00%;top:60.80%"></i><i class="wr-dot" style="left:80.00%;top:61.90%"></i><i class="wr-dot" style="left:100.00%;top:63.00%"></i></div><span></span><span class="wr-xt"><span style="left:0.00%">40</span><span style="left:20.00%">80</span><span style="left:40.00%">120</span><span style="left:60.00%">160</span><span style="left:80.00%">200</span><span style="left:100.00%">end</span></span></div></div></div><p class="wr-xk">Minutes into the run when it was stopped and asked for its report</p><figcaption class="cap"><span class="ck-what">codex runs on DeepSWE, stopped every forty minutes and asked for a report on the run so far.</span></figcaption></figure>
 
