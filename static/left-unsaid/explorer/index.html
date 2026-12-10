@@ -789,7 +789,7 @@ i.u.st-unasked { background: var(--unasked); }
 sup.cite { font: 600 0.68em/0 var(--sans); margin-left: 1px; }
 sup.cite a { color: var(--blue); text-decoration: none; padding: 0 1px; }
 sup.cite a:hover, sup.cite a:focus-visible { text-decoration: underline; }
-.references ol { margin: 0; padding-left: 1.6em; display: grid; gap: 10px; font-size: 0.9rem; line-height: 1.55; color: var(--ink-2); }
+.references ol { margin: 0; padding-left: 1.6em; display: grid; gap: 6px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-2); }
 .references li::marker { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .references li:target { background: var(--mist); border-radius: 6px; }
 .references a { color: var(--ink); }
@@ -979,9 +979,9 @@ details.setup p:last-child { margin-bottom: 0; }
 @media (min-width: 1100px) { .mv { grid-template-columns: 1fr; } }
 /* a run's map in the report's column keeps the two-column layout at any window: the five across need the explorer's width */
 @media (min-width: 1100px) {
-  .pg-report .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "task reports" "census reports" "questions answer" "judge claims" "verdicts verdicts"; gap: 10px; }
-  .pg-report .mn-reports { width: auto; }
-  .pg-report .mv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :is(.pg-report, .pg-post) .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "task reports" "census reports" "questions answer" "judge claims" "verdicts verdicts"; gap: 10px; }
+  :is(.pg-report, .pg-post) .mn-reports { width: auto; }
+  :is(.pg-report, .pg-post) .mv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 699px) { .mvc { flex-direction: column; gap: 4px; } }
 .mvc { font: 500 0.86rem/1.2 var(--sans); text-align: left; display: flex; align-items: baseline; gap: 8px; border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; cursor: pointer; color: var(--ink); }
@@ -2555,7 +2555,7 @@ main > section.rx { --rx-w: min(var(--wide), 100%);
 .rx-k a:hover { color: var(--ink); text-decoration-color: currentColor; }
 .rx-k .rtab-x { margin-left: 4px; vertical-align: -0.05em; }
 .rx-frame { flex: 1; width: 100%; min-height: 0; border: 0; border-top: 1px solid var(--rule); background: var(--page); }
-body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { display: none; }
+body:is([data-rtab="tab-run-explorer"], [data-rtab="tab-explorer"]) :is(#references, .side-rail, .tb-toc) { display: none; }
 .in-report :is(.xp-head, .xp-main > footer) { display: none; }
 .in-report .xp-main { padding-top: 18px; }
 /* the harnesses' logos, one data URI each */
@@ -3160,7 +3160,10 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       const at = each(c) - (c.on ? c.left - (performance.now() - c.since) : c.left);
       c.pan?.cancel(); glide(c, c.imgs[c.k], Math.max(0, at));
     };
+    // a one-page window opened bigger scrolls on to its foot and stays there, never back to its top while the reader
+    // looks (user, 8 Dec: "when we expand the animation starts from beginning why"); a deck or folder still turns
     const tick = c => { clearTimeout(c.timer); c.since = performance.now();
+      if (c.big && c.imgs.length === 1) return;
       c.timer = setTimeout(() => { show(c, (c.k + 1) % c.imgs.length); tick(c); }, c.left); };
     const play = c => { if (c.on) return; c.on = true;
       if (!c.begun) { c.begun = true; show(c, 0); } else c.pan?.play();
@@ -3169,8 +3172,8 @@ body[data-rtab="tab-run-explorer"] :is(#references, .side-rail, .tb-toc) { displ
       c.left = Math.max(0, c.left - (performance.now() - c.since)); c.pan?.pause(); };
     cells.forEach(c => {
       // a window opened bigger, or put back, plays on where it was
-      c.el.addEventListener("sg-open", () => refit(c));
-      c.el.addEventListener("sg-close", () => refit(c));
+      c.el.addEventListener("sg-open", () => { c.big = true; refit(c); if (c.on) tick(c); });
+      c.el.addEventListener("sg-close", () => { c.big = false; refit(c); if (c.on) tick(c); });
     });
     fig.classList.add("live");
     whileSeen(fig, () => cells.forEach(play), () => cells.forEach(pause));
