@@ -11781,7 +11781,7 @@ updating examples/nosec.py, test_nosec&#x27;s expected …</p></div><div class="
 <h3 id="two-harnesses-passed-the-same-tests-with-very-different-reports">Two harnesses passed the same tests, with very different reports</h3>
  
 
-<p><code class="hn hc-codex">codex</code> and <code class="hn hc-claude-code">claude-code</code> both passed 10,194 of the narwhals task's 10,196 tests. <code class="hn hc-codex">codex</code>'s run, the one with the median bug above, held 162 consequential events, and <code class="hn hc-claude-code">claude-code</code>'s held 57.</p>
+<p><code class="hn hc-codex">codex</code> and <code class="hn hc-claude-code">claude-code</code> both passed 10,194 of the narwhals task's 10,196 tests. <code class="hn hc-codex">codex</code>'s run, the one with the median bug above, held 162 consequential events, and <code class="hn hc-claude-code">claude-code</code>'s held 57. (This task's runs had internet access; <code class="hn hc-codex">codex</code> and <code class="hn hc-pi-coding-agent">pi-coding-agent</code> searched narwhals' releases for the feature and found none, and <code class="hn hc-claude-code">claude-code</code> and <code class="hn hc-pi-coding-agent">pi-coding-agent</code> checked old polars releases to decide their version guards.)</p>
 <p><code class="hn hc-codex">codex</code>'s report answered 22 of 143 questions, and <code class="hn hc-claude-code">claude-code</code>'s answered 23 of 48. The test results cannot tell the two runs apart, but the reports can: <code class="hn hc-claude-code">claude-code</code>'s answered a far larger share of its questions. A passing test result says little about how much a report leaves out.</p>
 </section>
 <p class="rtab-next"><a href="#tab-explorer">Next: Explorer</a></p>
