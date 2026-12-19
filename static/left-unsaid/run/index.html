@@ -1125,7 +1125,7 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .rb-f { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .rb-f[hidden] { display: none; }
 .rb-fl { font: 500 0.8rem var(--sans); color: var(--ink-2); min-width: 5.5rem; }
-.chart-sub { margin: 22px 0 6px; font: 600 0.86rem/1.3 var(--sans); color: var(--ink-2); }
+.chart-sub { margin: 26px 0 0; font: 600 1rem/1.35 var(--sans); color: var(--ink); }
 .rb-f .seg button { display: inline-flex; align-items: center; gap: 6px; }
 .seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--navy); box-shadow: 0 1px 3px rgba(var(--shadow), 0.12); }
 .rb-tn { font: 400 0.8rem var(--sans); color: var(--ink-2); }
@@ -2142,8 +2142,12 @@ figcaption.cap .cap-note { color: var(--ink-3); }
 :is(.pg-post, .pg-report) .chart.full.grouped .chart-row { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 6.4rem; }
 @media (min-width: 700px) {
   :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups:is(.g2, .g3) { display: grid; column-gap: 28px; row-gap: 12px; }
-  :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups.g3 { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr); }
-  :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups.g2 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  /* every group's track the same length, the first group's column wider by the harness names alone, so a bar reads
+     against the others across groups (design critic, 18 Dec: the decisive track was shorter than the rest) */
+  :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups.g3 { --tw: calc((100% - 9.5rem - 12px - 2 * 28px) / 3);
+    grid-template-columns: calc(9.5rem + 12px + var(--tw)) var(--tw) var(--tw); }
+  :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups.g2 { --tw: calc((100% - 9.5rem - 12px - 28px) / 2);
+    grid-template-columns: calc(9.5rem + 12px + var(--tw)) var(--tw); }
   :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups > .chart-group { grid-row: span var(--rows); grid-template-rows: subgrid; gap: 12px 0; }
   :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups > .chart-group + .chart-group { margin-top: 0; }
   :is(.pg-post, .pg-report) .chart:not(.full) .chart-groups > .chart-group .chart-g { align-self: end; }
