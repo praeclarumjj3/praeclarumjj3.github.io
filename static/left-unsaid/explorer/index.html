@@ -122,7 +122,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
      labels every series */
   --h-claude-code: #d97757;
   --h-codex: #1c64c8;
-  --h-letta-code: #202020;
+  --h-letta-code: #56708c;
   --h-pi-coding-agent: #b5338a;
   /* World Labs' type (user, 8 Dec: "Apply E", after their Atlas post): Gilda Display for the title, Recursive Sans for the
      words and headings, Recursive Mono for code, harness names and labels */
@@ -193,7 +193,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
     --fx-magenta: #e07fc2;
     --h-claude-code: #e5937a;
     --h-codex: #63a8f8;
-    --h-letta-code: #c9cdd1;
+    --h-letta-code: #9db3c9;
     --h-pi-coding-agent: #de7cc0;
   }
 }
@@ -247,7 +247,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --fx-magenta: #e07fc2;
   --h-claude-code: #e5937a;
   --h-codex: #63a8f8;
-  --h-letta-code: #c9cdd1;
+  --h-letta-code: #9db3c9;
   --h-pi-coding-agent: #de7cc0;
 }
 * { box-sizing: border-box; }
@@ -1182,13 +1182,21 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .ps-ch { display: grid; grid-template-columns: var(--ya, 1.9rem) minmax(0, 1fr); height: 8.5rem; }
 /* every plot keeps the y labels' room, so all four are one width; only the first shows them */
 .ps-c:not(:first-child) .ps-ya { visibility: hidden; }
-.ps-pl { position: relative; overflow: hidden; border-left: 1px solid var(--ink-3); border-bottom: 1px solid var(--ink-3); }
+.ps-pl { position: relative; border-left: 1px solid var(--ink-3); border-bottom: 1px solid var(--ink-3); }
 .ps-gy, .ps-gx { position: absolute; background: var(--rule); }
 .ps-gy { left: 0; right: 0; height: 1px; bottom: calc(var(--y) * 1%); } .ps-gx { top: 0; bottom: 0; width: 1px; left: calc(var(--x) * 1%); }
 .ps-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ps-d { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); width: 4px; height: 4px; margin: 0 0 -2px -2px;
   border-radius: 50%; background: var(--ps-o); }
 .ps-d[class*="hc-"] { width: 5px; height: 5px; margin: 0 0 -2.5px -2.5px; background: var(--hc); opacity: 0.85; }
+/* each of the harness's own reports shows its task and values on hover, opening away from the nearer side; the grey
+   reports of the others take no hover (user, 20 Dec: "every fig shud have hover") */
+.ps-d:not([data-v]) { pointer-events: none; }
+.ps-d[data-v]::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
+.ps-d[data-v]:hover { z-index: 3; opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+.ps-d[data-v]:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 7px); left: 0; width: max-content; max-width: 15rem;
+  padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1.3 var(--sans); pointer-events: none; }
+.ps-d.r[data-v]:hover::after { left: auto; right: 0; }
 /* the slope sits in the plots' empty lower right, clear of every report (design critic: at top left it touched one) */
 .ps-s { position: absolute; bottom: 5px; right: 6px; font: 500 0.74rem/1 var(--sans); color: var(--ink); }
 .ps-xt { position: relative; display: block; height: 1.2rem; margin-left: var(--ya, 1.9rem); font: 400 0.76rem/1 var(--sans); color: var(--ink); }
@@ -1242,6 +1250,12 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
   background: color-mix(in srgb, var(--hi) var(--f), var(--lo)); padding: 16px 0; text-align: center;
   font: 600 1.3rem/1 var(--sans); font-variant-numeric: tabular-nums; color: #1d1d1b; }
 .hm-c.deep { color: #fff; }
+/* whose cell it is and over how many questions, on hover */
+.hm-c { position: relative; }
+.hm-c:hover { z-index: 3; outline: 2px solid var(--ink); outline-offset: 1px; }
+.hm-c:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: max-content;
+  max-width: 16rem; padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1.3 var(--sans);
+  text-align: left; pointer-events: none; }
 .hm-x { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 8px; } .hm-x .hlogo { width: 22px; height: 22px; margin: 0; }
 .hm-x .hn { font: 500 0.78rem/1 var(--mono); color: var(--hc); white-space: nowrap; }
 /* beside the heatmap, why the judges part; under both, real cases with the reader's answer and each judge's reason
