@@ -1126,6 +1126,40 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .rb-f[hidden] { display: none; }
 .rb-fl { font: 500 0.8rem var(--sans); color: var(--ink-2); min-width: 5.5rem; }
 .chart-sub { margin: 26px 0 0; font: 600 1rem/1.35 var(--sans); color: var(--ink); }
+/* the post's figures in the paper's form (user, 19 Dec: "Redraw post charts in paper style", "no value but hovering
+   show value"): upright columns on a plain axis, logos or words under them, a column's value on hover */
+.pg { display: grid; gap: 16px; }
+.pp { min-width: 0; }
+.pp-t { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; margin: 0 0 10px;
+  font: 600 0.98rem/1.3 var(--sans); color: var(--ink); }
+.pp-t em { font: 500 0.82rem/1.3 var(--sans); font-style: normal; color: var(--ink); }
+.pp-k { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 0; font: 400 0.8rem/1.3 var(--sans); color: var(--ink); }
+.pp-k span { display: inline-flex; align-items: center; gap: 5px; }
+.pp-k i { width: 10px; height: 10px; background: color-mix(in srgb, var(--ink) 66%, var(--white)); }
+.pp-k i.t2 { background: color-mix(in srgb, var(--ink) 38%, var(--white)); } .pp-k i.t3 { background: color-mix(in srgb, var(--ink) 20%, var(--white)); }
+.pp-hk { margin: -2px 0 12px; } .pp-hk i { background: var(--hc); } .pp-hk .hlogo { width: 15px; height: 15px; margin: 0; }
+.pp-ch { display: grid; grid-template-columns: 1.15rem 1.9rem minmax(0, 1fr); height: var(--h); }
+.pp-yt { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font: 400 0.8rem/1 var(--sans); color: var(--ink); }
+.pp-ya { position: relative; }
+.pp-ya span { position: absolute; right: 7px; bottom: calc(var(--y) * 1%); transform: translateY(50%); font: 400 0.78rem/1 var(--sans);
+  font-variant-numeric: tabular-nums; color: var(--ink); }
+.pp-ya span::after { content: ""; position: absolute; right: -7px; top: 50%; width: 5px; height: 1px; background: var(--ink-3); }
+.pp-pl { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: end;
+  border-left: 1px solid var(--ink-3); border-bottom: 1px solid var(--ink-3);
+  background: repeating-linear-gradient(to top, transparent 0, transparent calc(var(--step) - 1px), var(--rule) calc(var(--step) - 1px), var(--rule) var(--step)); }
+.pp-g { display: flex; justify-content: center; align-items: flex-end; gap: 2px; height: 100%; padding: 0 9%; }
+.pp-g.shade { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.pp-band { position: absolute; top: 6px; left: var(--l); width: var(--w); text-align: center; font: 600 0.74rem/1 var(--sans); color: var(--ink); pointer-events: none; }
+.pp-c { position: relative; flex: 1; max-width: 30px; height: var(--v); background: var(--hc); }
+.pp-c.t2 { background: color-mix(in srgb, var(--hc) 58%, var(--white)); } .pp-c.t3 { background: color-mix(in srgb, var(--hc) 30%, var(--white)); }
+.pp-c:hover { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 2; }
+.pp-c:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1 var(--sans); white-space: nowrap; }
+.pp-sub { margin: 16px 0 8px calc(1.15rem + 1.9rem + 6px); font: 600 0.8rem/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
+.pp-xs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 6px 0 0 calc(1.15rem + 1.9rem);
+  text-align: center; font: 400 0.8rem/1.25 var(--sans); color: var(--ink); }
+.pp-xs .hlogo { width: 20px; height: 20px; margin: 0 auto; }
+.pp-top { justify-content: center; gap: 4px 18px; margin: 0 0 4px; }
 /* the paper's heatmap (its Fig. 3 (c)): a row per item, a cell per harness on that harness's ramp, pale to deep, the value
    in the cell and the logo under its column (user, 19 Dec: "Yes, heatmap like Fig. 3 (c)") */
 .hm-k { grid-column: 2 / -1; margin: 0 0 4px; text-align: center; font: 500 0.86rem/1.3 var(--sans); color: var(--ink); text-wrap: balance; }
