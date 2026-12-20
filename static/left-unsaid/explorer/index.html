@@ -1159,7 +1159,79 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .pp-xs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 6px 0 0 calc(1.15rem + 1.9rem);
   text-align: center; font: 400 0.8rem/1.25 var(--sans); color: var(--ink); }
 .pp-xs .hlogo { width: 20px; height: 20px; margin: 0 auto; }
+.pp-bk { margin: 0 0 6px; } .pp-bk em { font-style: normal; font-size: 0.76rem; }
+/* the claim rests on the palest column, so here it stays clear of the card in both themes */
+.chart.benchmarks .pp-c.t2 { background: color-mix(in srgb, var(--hc) 66%, var(--white)); }
+.chart.benchmarks .pp-c.t3 { background: color-mix(in srgb, var(--hc) 42%, var(--white)); }
+.chart.benchmarks .pp-k i.t2 { background: color-mix(in srgb, var(--ink) 44%, var(--white)); }
+.chart.benchmarks .pp-k i.t3 { background: color-mix(in srgb, var(--ink) 28%, var(--white)); }
 .pp-top { justify-content: center; gap: 4px 18px; margin: 0 0 4px; }
+/* the paper's appendix scaling (b): a plot per harness, its reports over the others' in grey, on log axes */
+.ps-k { justify-content: flex-end; gap: 3px 16px; margin: -8px 0 4px; }
+.ps-kl { width: 18px; height: 2px; overflow: visible; } .ps-kl line, .ps-l line { stroke: var(--ink-2); stroke-width: 1.25; stroke-dasharray: 4 3; }
+.ps { --ps-o: color-mix(in srgb, var(--ink) 20%, var(--page)); } :root[data-theme="dark"] :is(.ps, .ps-k) { --ps-o: color-mix(in srgb, var(--ink) 34%, var(--page)); }
+.ps-k { --ps-o: color-mix(in srgb, var(--ink) 20%, var(--page)); }
+.ps-ko { width: 7px !important; height: 7px !important; border-radius: 50%; background: var(--ps-o) !important; }
+.ps-w { display: grid; grid-template-columns: 1.15rem minmax(0, 1fr); grid-template-rows: auto auto; }
+.ps-w > .pp-yt { grid-row: 1; padding-top: 1.5rem; }
+.ps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; }
+.ps-xn { grid-column: 2; text-align: center; margin-top: 4px; font: 400 0.8rem/1.2 var(--sans); color: var(--ink); }
+.ps-c { min-width: 0; }
+.ps-h { display: flex; align-items: center; gap: 5px; margin: 0 0 6px var(--ya, 1.9rem); font: 500 0.8rem/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
+.ps-h .hlogo { width: 14px; height: 14px; margin: 0; }
+.ps-ch { display: grid; grid-template-columns: var(--ya, 1.9rem) minmax(0, 1fr); height: 8.5rem; }
+/* every plot keeps the y labels' room, so all four are one width; only the first shows them */
+.ps-c:not(:first-child) .ps-ya { visibility: hidden; }
+.ps-pl { position: relative; overflow: hidden; border-left: 1px solid var(--ink-3); border-bottom: 1px solid var(--ink-3); }
+.ps-gy, .ps-gx { position: absolute; background: var(--rule); }
+.ps-gy { left: 0; right: 0; height: 1px; bottom: calc(var(--y) * 1%); } .ps-gx { top: 0; bottom: 0; width: 1px; left: calc(var(--x) * 1%); }
+.ps-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ps-d { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); width: 4px; height: 4px; margin: 0 0 -2px -2px;
+  border-radius: 50%; background: var(--ps-o); }
+.ps-d[class*="hc-"] { width: 5px; height: 5px; margin: 0 0 -2.5px -2.5px; background: var(--hc); opacity: 0.85; }
+/* the slope sits in the plots' empty lower right, clear of every report (design critic: at top left it touched one) */
+.ps-s { position: absolute; bottom: 5px; right: 6px; font: 500 0.74rem/1 var(--sans); color: var(--ink); }
+.ps-xt { position: relative; display: block; height: 1.2rem; margin-left: var(--ya, 1.9rem); font: 400 0.76rem/1 var(--sans); color: var(--ink); }
+.ps-xt span { position: absolute; top: 7px; left: calc(var(--x) * 1%); transform: translateX(-50%); }
+.ps-xt span::before { content: ""; position: absolute; top: -7px; left: 50%; width: 1px; height: 5px; background: var(--ink-3); }
+/* the paper's Fig. 3 (a-c): a square panel per benchmark, a dot per harness, the same window across and up */
+.hx-w { display: grid; grid-template-columns: 1.15rem minmax(0, 1fr); }
+.hx-w > .pp-yt { padding: 1.4rem 0 2.8rem; }
+.hx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; }
+.hx-c { min-width: 0; }
+.hx-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0 0 6px 1.9rem; font: 600 0.8rem/1.2 var(--sans); color: var(--ink); }
+.hx-h span { font-weight: 400; font-size: 0.76rem; }
+.chart.harness .pp-top { margin: -6px 0 0; }
+.hx-ch { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); }
+.hx-pl { position: relative; aspect-ratio: 1; border-left: 1px solid var(--ink-3); border-bottom: 1px solid var(--ink-3); }
+.hx-gy, .hx-gx { position: absolute; background: var(--rule); }
+.hx-gy { left: 0; right: 0; height: 1px; bottom: calc(var(--y) * 1%); } .hx-gx { top: 0; bottom: 0; width: 1px; left: calc(var(--x) * 1%); }
+/* a ring over a pale fill, so two harnesses a fraction of a point apart both show (DeepSWE: claude-code under letta-code) */
+.hx-d { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); width: 13px; height: 13px; margin: 0 0 -6.5px -6.5px;
+  box-sizing: border-box; border-radius: 50%; border: 2.5px solid var(--hc); background: color-mix(in srgb, var(--hc) 22%, transparent); cursor: default; }
+.chart.harness .pp-hk i { width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; border: 2.5px solid var(--hc);
+  background: color-mix(in srgb, var(--hc) 22%, transparent); }
+.hx-d:is(:hover, :focus-visible) { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 3; }
+.hx-d:is(:hover, :focus-visible)::after { content: attr(data-v); position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1 var(--sans); white-space: nowrap; }
+.hx-xt { position: relative; display: block; height: 1.2rem; margin-left: 1.9rem; font: 400 0.76rem/1 var(--sans); color: var(--ink); }
+.hx-xt span { position: absolute; top: 7px; left: calc(var(--x) * 1%); transform: translateX(-50%); }
+.hx-xt span::before { content: ""; position: absolute; top: -7px; left: 50%; width: 1px; height: 5px; background: var(--ink-3); }
+.hx-xn { margin: 2px 0 0 1.9rem; text-align: center; font: 400 0.8rem/1.2 var(--sans); color: var(--ink); }
+/* the four's range on each axis: a dark stretch over the axis line, its width in points beside it, inside the plot */
+.hx-rx, .hx-ry { position: absolute; background: var(--ink); }
+.hx-rx { bottom: -2px; height: 3px; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); }
+.hx-ry { left: -2px; width: 3px; bottom: calc(var(--a) * 1%); height: calc((var(--b) - var(--a)) * 1%); }
+.hx-rx::after, .hx-ry::after { content: attr(data-w); position: absolute; font: 600 0.72rem/1 var(--sans); color: var(--ink); white-space: nowrap; }
+.hx-rx::after { right: calc(100% + 5px); bottom: 5px; }
+.hx-ry::after { left: 8px; top: 50%; transform: translateY(-50%); }
+.hx-c:not(:first-child) .hx-ya { visibility: hidden; }
+.hx-sw { display: none; font: 600 0.72rem/1.2 var(--sans); font-style: normal; }
+@media (max-width: 600px) { .hx { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hx-c:nth-child(3) .hx-ya { visibility: visible; }
+  .hx-sw { display: block; } .hx-rx::after, .hx-ry::after { content: none; } }
+/* two by two on a narrow page, the left column carrying the y labels */
+@media (max-width: 600px) { .ps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ps-c:nth-child(3) .ps-ya { visibility: visible; }
+  .ps-s { bottom: 3px; right: 3px; font-size: 0.66rem; } }
 /* the paper's heatmap (its Fig. 3 (c)): a row per item, a cell per harness on that harness's ramp, pale to deep, the value
    in the cell and the logo under its column (user, 19 Dec: "Yes, heatmap like Fig. 3 (c)") */
 .hm-k { grid-column: 2 / -1; margin: 0 0 4px; text-align: center; font: 500 0.86rem/1.3 var(--sans); color: var(--ink); text-wrap: balance; }
@@ -1780,6 +1852,17 @@ main .scale-band { margin: 40px 0 8px; }
 .re-why { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
 .re-whyk { font-weight: 600; color: var(--ink); margin-right: 6px; }
 .re-x { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+.qx { display: grid; grid-template-columns: 5.2rem repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0.6rem 0 0.5rem; }
+.qx-h { font: 600 0.86rem/1.3 var(--sans); color: var(--ink); } .qx-h span { display: block; font-weight: 400; font-size: 0.78rem; }
+.qx-t { align-self: start; margin-top: 10px; justify-self: start; }
+.qx-c { display: flex; flex-direction: column; gap: 6px; padding: 9px 11px; border-radius: 8px; background: var(--mist);
+  color: var(--ink); text-decoration: none; font: 400 0.86rem/1.45 var(--sans); }
+.qx-c:hover { outline: 1.5px solid var(--ink-3); }
+.qx-m { display: none; font-weight: 600; font-size: 0.76rem; }
+.qx-f { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: auto; font-size: 0.76rem; }
+.qx-f code { white-space: nowrap; } .qx-s { white-space: nowrap; margin-left: auto; }
+.qx-h span { margin-bottom: 4px; }
+@media (max-width: 600px) { .qx { grid-template-columns: minmax(0, 1fr); } .qx-h, .qx-t { display: none; } .qx-m { display: block; } }
 @media (max-width: 560px) { .re-ev { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 /* the report's bundle figures at the size they were drawn for: out of the column on a wide screen,
    scrolled sideways on a narrow one rather than shrunk until the labels cannot be read */
