@@ -1160,11 +1160,12 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
   text-align: center; font: 400 0.8rem/1.25 var(--sans); color: var(--ink); }
 .pp-xs .hlogo { width: 20px; height: 20px; margin: 0 auto; }
 .pp-bk { margin: 0 0 6px; } .pp-bk em { font-style: normal; font-size: 0.76rem; }
+.pp-bk .pp-lr { margin-right: -6px; }
 /* the claim rests on the palest column, so here it stays clear of the card in both themes */
-.chart.benchmarks .pp-c.t2 { background: color-mix(in srgb, var(--hc) 66%, var(--white)); }
-.chart.benchmarks .pp-c.t3 { background: color-mix(in srgb, var(--hc) 42%, var(--white)); }
-.chart.benchmarks .pp-k i.t2 { background: color-mix(in srgb, var(--ink) 44%, var(--white)); }
-.chart.benchmarks .pp-k i.t3 { background: color-mix(in srgb, var(--ink) 28%, var(--white)); }
+.chart:is(.benchmarks, .humancheck) .pp-c.t2 { background: color-mix(in srgb, var(--hc) 66%, var(--white)); }
+.chart:is(.benchmarks, .humancheck) .pp-c.t3 { background: color-mix(in srgb, var(--hc) 42%, var(--white)); }
+.chart:is(.benchmarks, .humancheck) .pp-k i.t2 { background: color-mix(in srgb, var(--ink) 44%, var(--white)); }
+.chart:is(.benchmarks, .humancheck) .pp-k i.t3 { background: color-mix(in srgb, var(--ink) 28%, var(--white)); }
 .pp-top { justify-content: center; gap: 4px 18px; margin: 0 0 4px; }
 /* the paper's appendix scaling (b): a plot per harness, its reports over the others' in grey, on log axes */
 .ps-k { justify-content: flex-end; gap: 3px 16px; margin: -8px 0 4px; }
