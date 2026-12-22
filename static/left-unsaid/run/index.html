@@ -1339,6 +1339,13 @@ a.rb-cell:hover { background: var(--mist-2); color: var(--ink); }
 .rb-sets { display: grid; margin: 4px 0 0; }
 .sg { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: 14px 32px; padding: 26px 0; border-top: 1px solid var(--rule); }
 .sg:first-child { border-top: 0; padding-top: 0; }
+/* the explorer's groups, of sets and of a set's runs, alternate as the other tabs' sections do (user, 22 Dec) */
+.rb-sets > .sg { border-top: 0; padding-block: 40px; }
+.rb-sets > .sg:first-child { padding-top: 12px; }
+#rb-list > .rb-group { margin-top: 0; padding-block: 40px; }
+:is(.rb-sets > .sg, #rb-list > .rb-group):nth-of-type(even) { position: relative; isolation: isolate; }
+:is(.rb-sets > .sg, #rb-list > .rb-group):nth-of-type(even)::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: var(--band-page); }
+:is(.rb-sets > .sg, #rb-list > .rb-group):nth-of-type(even) > * { --mist: var(--page); }
 .sg-h h2 { font: 500 1.25rem/1.25 var(--display); color: var(--navy); margin: 0 0 6px; }
 .sg-h p { font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); margin: 0; }
 .sg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
@@ -2177,13 +2184,18 @@ main.pg-post > section.part.part > :is(h2, h3):has(+ p.lead) { font: 500 1.05rem
 main.pg-post > section.part.part > h3:has(+ p.lead) { margin-top: 52px; }
 .pg-post p.lead { font: 600 clamp(1.4rem, 2.6vw, 1.7rem)/1.28 var(--sans); letter-spacing: -0.014em; color: var(--ink); text-wrap: balance; margin: 0 0 16px; }
 .pg-post p.lead strong { font-weight: inherit; }
-.pg-post section.part.band { isolation: isolate; }
-.pg-post section.part.band::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: var(--band-page); }
-.pg-post section.part.band > * { --mist: var(--page); }
+/* the other tabs alternate too (user, 22 Dec: "alternate sec color for other tabs too"); a section with small headings of its
+   own is a stripe per heading there (`striped`) */
+.slice { position: relative; }
+.pg-post :is(section.part, .slice).band { isolation: isolate; }
+.pg-post :is(section.part, .slice).band::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: var(--band-page); }
+.pg-post :is(section.part, .slice).band > * { --mist: var(--page); }
 /* `.part.part`: the post's compact spacing (build_blog.py) comes after this sheet */
-main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band)) { padding-block: 52px 56px; margin-block: 0; }
-.pg-post section.part:is(.band, .band + *, :has(+ .band)) > :last-child { margin-bottom: 0; }
-.pg-post section.part > p:not(.lead) { text-wrap: pretty; }
+main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), main.pg-post > section.split > .slice { padding-block: 52px 56px; margin-block: 0; }
+main.pg-post > section.part.part.split { padding-block: 0; margin-block: 0; }
+.pg-post :is(section.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), .slice) > :last-child { margin-bottom: 0; }
+.slice > h3:first-child { margin-top: 0; }
+.pg-post :is(section.part, .slice) > p:not(.lead) { text-wrap: pretty; }
 .steps, .running { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 0.95rem; line-height: 1.5; }
 .steps { counter-reset: step; }
 :is(.steps, .running) li { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--mist); }
@@ -2194,7 +2206,7 @@ main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band)) { padding-b
 .limits { margin: 18px 0 0; padding-left: 1.15em; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
 .limits li { margin: 0 0 6px; } .limits strong { color: var(--ink); }
 @media (max-width: 640px) { .steps, .running { grid-template-columns: minmax(0, 1fr); }
-  main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band)) { padding-block: 40px 44px; }
+  main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), main.pg-post > section.split > .slice { padding-block: 40px 44px; }
   main.pg-post table.nt.nt :is(th, td) { padding: 8px 5px; font-size: 0.84rem; } main.pg-post table.nt.nt :is(th, td):first-child { padding-left: 0; } }
 .show-tabs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; }
 .show-tab { position: relative; display: grid; gap: 3px; align-content: start; text-align: left; padding: 11px 13px 13px;
@@ -2781,7 +2793,7 @@ body:has(.xp-main) .pop .tip-k { text-transform: none; letter-spacing: 0.005em; 
   .crit-why { padding: 0 8px 14px; }
 }
 /* the report's run explorer tab (user, 23 Nov: "show the explorer as a tab inside the report too"): a line naming it
-   with the way to its own page, then the explorer in a hairline frame across the page's width, filling the window under
+   with the way to its own page, then the explorer in a hairline frame across the window, filling the window under
    the menu bar under a hairline (the explorer's own cards are its figures); the references and the contents rail,
    which are the report's, step aside while it shows. Inside the frame the explorer leaves its head and footer to the
    report */
@@ -2794,12 +2806,15 @@ main > section.rx { --rx-w: min(var(--wide), 100%);
 .rx-k a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
 .rx-k a:hover { color: var(--ink); text-decoration-color: currentColor; }
 .rx-k .rtab-x { margin-left: 4px; vertical-align: -0.05em; }
-.rx-frame { flex: 1; width: 100%; min-height: 0; border: 0; border-top: 1px solid var(--rule); background: var(--page); }
+/* the frame spans the window, so the explorer's grey bands do as on the other tabs (user, 22 Dec); inside it the runs
+   keep the page's width */
+.rx-frame { flex: 1; width: 100vw; margin-inline: calc(50% - 50vw); min-height: 0; border: 0; border-top: 1px solid var(--rule); background: var(--page); }
 /* the explorer's tab hides the references and the left list, never the contents button (user, 10 Dec: "contents
    disappears from tab when we switch to another tab"), whose menu lists every tab's sections */
 body:is([data-rtab="tab-run-explorer"], [data-rtab="tab-explorer"]) :is(#references, .side-rail) { display: none; }
 .in-report :is(.xp-head, .xp-main > footer) { display: none; }
 .in-report .xp-main { padding-top: 18px; }
+.in-report .xp-main > .rb { max-width: 1160px; }
 /* the paper's method figure (user, 10 Dec), drawn for a white page: it keeps one in both themes, as wide as the
    page's wide figures, and scrolls sideways on a phone rather than shrink its words past reading */
 .flow-paper .fp-card { background: #fff; border-radius: 12px; padding: 10px 12px; overflow-x: auto; }
