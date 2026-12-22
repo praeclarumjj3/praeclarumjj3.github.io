@@ -59,6 +59,13 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --white: #ffffff;
   --mist: #f4f4f4;
   --band-page: #f4f4f4;
+  /* the post's titles and its answer boxes (user, 22 Dec, by interview: "Teal"): no harness and no verdict is teal */
+  --title: #0b6b74;
+  --title-tint: #e4f1f2;
+  /* the contents' own panel, a step darker than the grey sections */
+  --panel: #e3e3e1;
+  --panel-edge: #cfcfcc;
+  --panel-on: #ffffff;
   --mist-2: #ebebeb;
   --hl: #f3f3f3;
   --hl-edge: #dedede;
@@ -151,6 +158,11 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
     --white: #2a2b2f;
     --mist: #26272a;
     --band-page: #2a2b2f;
+    --title: #7fcad2;
+    --title-tint: #20383c;
+    --panel: #18191b;
+    --panel-edge: #37383d;
+    --panel-on: #2c2d31;
     --mist-2: #313236;
     --hl: #2c2d31;
     --hl-edge: #45464c;
@@ -206,6 +218,11 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --white: #2a2b2f;
   --mist: #26272a;
   --band-page: #2a2b2f;
+  --title: #7fcad2;
+  --title-tint: #20383c;
+  --panel: #18191b;
+  --panel-edge: #37383d;
+  --panel-on: #2c2d31;
   --mist-2: #313236;
   --hl: #2c2d31;
   --hl-edge: #45464c;
@@ -1330,7 +1347,7 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .rb-key i { display: block; width: 16px; height: 8px; border-radius: 2px; }
 .rb-key i.k-none { height: 12px; border: 1.5px dashed var(--edge); border-radius: 4px; }
 .rb-group { margin-top: 48px; }
-.rb-gh { font: 500 1.6rem/1.2 var(--display); margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.rb-gh { color: var(--title); font: 500 1.6rem/1.2 var(--display); margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .rb-gh small { font: 400 0.92rem var(--sans); color: var(--ink-2); }
 .rb-head, .rb-row { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(var(--nh, 4), minmax(0, 1fr)); gap: 10px; }
 .rb-head { font: 600 0.7rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding: 10px 0; border-bottom: 1px solid var(--rule); }
@@ -2219,9 +2236,19 @@ footer { margin-top: 96px; border-top: 1px solid var(--rule); padding-top: 24px;
 /* the short look (user, 21 Dec, by interview: "C: colours + short text", after "too much text and bad formatting"): the
    question small, its answer the large line. Every second section sits on a band as wide as the window; grey only, since
    a hue means a harness or a verdict here. What is grey on white (a figure, a pill, a table's head) is page-coloured on it */
-main.pg-post > section.part.part > :is(h2, h3):has(+ p.lead) { font: 500 1.05rem/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); margin: 0 0 8px; }
-main.pg-post > section.part.part > h3:has(+ p.lead) { margin-top: 52px; }
-.pg-post p.lead { font: 600 clamp(1.4rem, 2.6vw, 1.7rem)/1.28 var(--sans); letter-spacing: -0.014em; color: var(--ink); text-wrap: balance; margin: 0 0 16px; }
+/* since 22 Dec the question is the coloured title and its answer stands in a box under it, with the numbers behind it (user:
+   "title colors shud be diff and under each main finding shud have highlight box"; by interview: "A: finding in the box",
+   "Teal"). A box is as wide as a figure's card, so its words start where the title and the text do */
+main.pg-post > section.part.part:not(.references, .kind-citation) > :is(h2, h3), main.pg-post > section.split > .slice > :is(h2, h3) {
+  font: 600 clamp(1.5rem, 2.8vw, 1.95rem)/1.2 var(--sans); letter-spacing: -0.018em; color: var(--title); text-wrap: balance; max-width: none; margin: 0 0 18px; }
+main.pg-post > section.part.part:not(.references, .kind-citation) > h3, main.pg-post > section.split > .slice > h3 { font-size: clamp(1.3rem, 2.4vw, 1.5rem); }
+main.pg-post > section.part.part > h3:has(+ .find) { margin-top: 52px; }
+main.pg-post > :is(.references, .kind-citation) > h2 { color: var(--title); }
+.find { margin: 0 -24px 22px; padding: 20px 24px; border-radius: 14px; background: var(--title-tint); }
+main > section:is(.part, .split) .find.find, main > section > .find.find { max-width: none; }
+.find > p { margin: 0; max-width: none; text-wrap: pretty; }
+.find > p + p { margin-top: 8px; }
+.pg-post p.lead { font: 600 1.22rem/1.38 var(--sans); letter-spacing: -0.008em; color: var(--ink); }
 .pg-post p.lead strong { font-weight: inherit; }
 /* the other tabs alternate too (user, 22 Dec: "alternate sec color for other tabs too"); a section with small headings of its
    own is a stripe per heading there (`striped`) */
@@ -2235,11 +2262,10 @@ body[data-rtab]:not([data-rtab="tab-blog"]) > header.mast.pg-post { display: non
 main.pg-post > .tab-top + section.part.part.part { padding-top: 0; margin-top: 0; }
 main.pg-post > .tab-top + section.part.part.part:not(.split), main.pg-post > .tab-top + section.split > .slice:first-child { padding-top: 40px; }
 main.pg-post > section.kind-method > .slice > .eyebrow { display: none; }
-main.pg-post .slice > :is(h2, h3):has(+ p.lead) { font: 500 1.05rem/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); margin: 0 0 8px; }
 /* the case studies' section carries the tab's name, which stands above it: kept for the contents, not shown twice */
 main.pg-post > #case-studies > .slice:first-child { padding-bottom: 40px; }
 #case-studies > .slice:first-child > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#case-studies > .slice > h3 { font: 600 clamp(1.4rem, 2.6vw, 1.7rem)/1.28 var(--sans); letter-spacing: -0.014em; color: var(--ink); text-wrap: pretty; max-width: none; margin: 0 0 10px; }
+main.pg-post > #case-studies > .slice > h3 { margin-bottom: 10px; text-wrap: pretty; }
 .verdicts { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 0.95rem; line-height: 1.5; }
 .verdicts li { margin: 0; padding: 14px 16px; border-radius: 12px; } .verdicts b { display: block; margin-bottom: 4px; font: 600 1.05rem/1.3 var(--sans); }
 .vd-covered { background: var(--covered-tint); } .vd-covered b { color: var(--covered-ink); } .vd-missed { background: var(--silent-tint); } .vd-missed b { color: var(--silent-ink); }
@@ -2254,14 +2280,14 @@ main.pg-post > #more-on-each-finding > details.setup > summary { display: flex; 
 #more-on-each-finding > details.setup > p { max-width: none; margin: 0 0 18px; font-size: 0.98rem; line-height: 1.6; }
 @media (max-width: 640px) { .tab-top { padding-top: 40px; } .verdicts { grid-template-columns: minmax(0, 1fr); } .facts > div { grid-template-columns: minmax(0, 1fr); } }
 .pg-post :is(section.part, .slice).band { isolation: isolate; }
-.pg-post :is(section.part, .slice).band::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: var(--band-page); }
+.pg-post :is(section.part, .slice).band::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: calc(100vw - var(--panel-w, 0px)); transform: translateX(-50%); background: var(--band-page); }
 .pg-post :is(section.part, .slice).band > * { --mist: var(--page); }
 /* `.part.part`: the post's compact spacing (build_blog.py) comes after this sheet */
 main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), main.pg-post > section.split > .slice { padding-block: 52px 56px; margin-block: 0; }
 main.pg-post > section.part.part.split { padding-block: 0; margin-block: 0; }
 .pg-post :is(section.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), .slice) > :last-child { margin-bottom: 0; }
 .slice > h3:first-child { margin-top: 0; }
-.pg-post :is(section.part, .slice) > p:not(.lead) { text-wrap: pretty; }
+main.pg-post > section.part.part > p, main.pg-post > section.split > .slice > p { max-width: none; text-wrap: pretty; }
 .steps, .running { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 0.95rem; line-height: 1.5; }
 .steps { counter-reset: step; }
 :is(.steps, .running) li { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--mist); }
@@ -2271,6 +2297,7 @@ main.pg-post > section.part.part.split { padding-block: 0; margin-block: 0; }
 .running li { background: none; border: 1.5px dashed var(--edge); }
 .limits { margin: 18px 0 0; padding-left: 1.15em; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
 .limits li { margin: 0 0 6px; } .limits strong { color: var(--ink); }
+@media (max-width: 860px) { .find { margin-inline: 0; padding: 16px 18px; } }
 @media (max-width: 640px) { .steps, .running { grid-template-columns: minmax(0, 1fr); }
   main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), main.pg-post > section.split > .slice { padding-block: 40px 44px; }
   main.pg-post table.nt.nt :is(th, td) { padding: 8px 5px; font-size: 0.84rem; } main.pg-post table.nt.nt :is(th, td):first-child { padding-left: 0; } }
@@ -2656,7 +2683,15 @@ figcaption.cap::before { color: var(--ink); }
 @media (min-width: 1280px) {
   :root { --toc-w: 200px; }
   body:has(> main:is(.pg-post, .pg-report)) { position: relative; }
+  /* a panel of its own, the window's height under the top bar (user, 22 Dec: "navigation on left shud have its own grayed
+     out compnent ... alternating color currently rolls over to it"): the page starts to its right, title block, sections and
+     grey bands alike. The post's explorer tab has no contents, so no panel */
+  body:has(> main.pg-post):not([data-rtab="tab-explorer"]) { --panel-w: 252px; }
+  body:has(> main.pg-post) > :is(header.mast, main) { margin-left: var(--panel-w, 0px); }
+  body:has(> main.pg-post) > .topbar { background: var(--page); }
+  body:has(> main.pg-post) .topbar-in { max-width: none; padding-inline: 32px; }
   .side-rail { display: block; position: absolute; z-index: 1; left: var(--gutter); width: var(--toc-w); bottom: 96px; }
+  body:has(> main.pg-post) > .side-rail { top: 0; bottom: 0; left: 0; width: var(--panel-w); box-sizing: border-box; background: var(--panel); border-right: 1px solid var(--panel-edge); }
   .side-toc { position: sticky; top: 36px; max-height: calc(100vh - 60px); overflow-y: auto; scrollbar-width: thin;
     padding: 2px 8px 8px 0; font: 400 0.8rem/1.4 var(--sans); }
   body:has(.topbar) .side-toc { top: 88px; max-height: calc(100vh - 112px); }
@@ -2672,6 +2707,12 @@ figcaption.cap::before { color: var(--ink); }
   .side-toc a.on { color: var(--ink); font-weight: 500; }
   .side-toc .toc-tab > .toc-k { color: var(--ink); }
   .side-toc .toc-tab:not(.on) { display: none; }
+  body:has(> main.pg-post) .side-toc { top: 59px; max-height: calc(100vh - 59px); box-sizing: border-box; margin-top: 59px; padding: 26px 16px 24px 20px; font-size: 0.84rem; }
+  body:has(> main.pg-post) .side-toc .toc-tab > .toc-k { margin: 0 0 12px 12px; font-size: 0.95rem; font-weight: 600; }
+  body:has(> main.pg-post) .side-toc a { padding: 7px 12px; border-radius: 8px; line-height: 1.35; color: var(--ink-2); }
+  body:has(> main.pg-post) .side-toc .toc-tab:not(:has(a.toc-ch:not([href="#case-studies"]))) ul { margin-left: 0; }
+  body:has(> main.pg-post) .side-toc a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  body:has(> main.pg-post) .side-toc a.on { background: var(--panel-on); color: var(--title); font-weight: 600; }
   header:is(.pg-post) .toc.outline.flat { display: none; }
 }
 /* the explorer in the same taste (user, 23 Nov: "make the explorer match the new style too"): it opens as the post and
@@ -3046,6 +3087,8 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
     mark();
   };
   const place = () => {
+    // the post's is a panel the height of the page, placed by the sheet
+    if (main.classList.contains("pg-post")) return;
     // under the title in view: the post's own, or the open tab's
     const head = top.offsetParent ? top : [...main.querySelectorAll(":scope > .tab-top")].find(el => el.offsetParent) || main;
     rail.style.top = `${(head === main ? main.getBoundingClientRect().top : head.getBoundingClientRect().bottom) + scrollY + 40}px`;
@@ -3189,7 +3232,7 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
   // a harness's own logo, as the cards draw it
   const hmark = h => (DATA.logos || []).includes(h) ? `<span class="hlogo hl-${esc(h)}" aria-hidden="true"></span>` : "";
   const task = r => String(r.task_title || r.task_id || "").replace(/^[\w.-]+\/(?=\S+$)/, "");
-  const BENCH = { "harvey-labs": "Harvey LAB", "deep-swe": "deep-swe", "terminal-bench": "terminal-bench", "posttrainbench": "PostTrainBench" };
+  const BENCH = { "harvey-labs": "Harvey LAB", "deep-swe": "DeepSWE", "terminal-bench": "Terminal-Bench", "posttrainbench": "PostTrainBench" };
   const count = (run, s) => run.events.filter(e => e.status === s).length;
   const SAL_KEYS = ["outcome_critical", "major", "minor"], ST_KEYS = ["covered", "missed", "unasked"];
   // a run shorter than a minute (a frontier agent's, some) reads as under one, never as 0 min
