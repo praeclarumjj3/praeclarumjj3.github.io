@@ -58,6 +58,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --page: #ffffff;
   --white: #ffffff;
   --mist: #f4f4f4;
+  --band-page: #f4f4f4;
   --mist-2: #ebebeb;
   --hl: #f3f3f3;
   --hl-edge: #dedede;
@@ -149,6 +150,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
     --page: #202124;
     --white: #2a2b2f;
     --mist: #26272a;
+    --band-page: #2a2b2f;
     --mist-2: #313236;
     --hl: #2c2d31;
     --hl-edge: #45464c;
@@ -203,6 +205,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --page: #202124;
   --white: #2a2b2f;
   --mist: #26272a;
+  --band-page: #2a2b2f;
   --mist-2: #313236;
   --hl: #2c2d31;
   --hl-edge: #45464c;
@@ -2154,6 +2157,32 @@ footer { margin-top: 96px; border-top: 1px solid var(--rule); padding-top: 24px;
    part and the next */
 .pg-post .finding.card { margin-top: 40px; padding-top: 30px; gap: 14px; }
 .pg-post section.part { padding-top: 60px; }
+/* the short look (user, 21 Dec, by interview: "C: colours + short text", after "too much text and bad formatting"): the
+   question small, its answer the large line. Every second section sits on a band as wide as the window; grey only, since
+   a hue means a harness or a verdict here. What is grey on white (a figure, a pill, a table's head) is page-coloured on it */
+main.pg-post > section.part.part > :is(h2, h3):has(+ p.lead) { font: 500 1.05rem/1.4 var(--sans); letter-spacing: 0; color: var(--ink-2); margin: 0 0 8px; }
+main.pg-post > section.part.part > h3:has(+ p.lead) { margin-top: 52px; }
+.pg-post p.lead { font: 600 clamp(1.4rem, 2.6vw, 1.7rem)/1.28 var(--sans); letter-spacing: -0.014em; color: var(--ink); text-wrap: balance; margin: 0 0 16px; }
+.pg-post p.lead strong { font-weight: inherit; }
+.pg-post section.part.band { isolation: isolate; }
+.pg-post section.part.band::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: var(--band-page); }
+.pg-post section.part.band > * { --mist: var(--page); }
+/* `.part.part`: the post's compact spacing (build_blog.py) comes after this sheet */
+main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band)) { padding-block: 52px 56px; margin-block: 0; }
+.pg-post section.part:is(.band, .band + *, :has(+ .band)) > :last-child { margin-bottom: 0; }
+.pg-post section.part > p:not(.lead) { text-wrap: pretty; }
+.steps, .running { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 0.95rem; line-height: 1.5; }
+.steps { counter-reset: step; }
+:is(.steps, .running) li { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--mist); }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; margin-bottom: 8px; font: 600 0.85rem/1 var(--mono); color: var(--ink-3); }
+.steps li strong { display: block; margin-bottom: 2px; }
+.running li { background: none; border: 1.5px dashed var(--edge); }
+.limits { margin: 18px 0 0; padding-left: 1.15em; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
+.limits li { margin: 0 0 6px; } .limits strong { color: var(--ink); }
+@media (max-width: 640px) { .steps, .running { grid-template-columns: minmax(0, 1fr); }
+  main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band)) { padding-block: 40px 44px; }
+  main.pg-post table.nt.nt :is(th, td) { padding: 8px 5px; font-size: 0.84rem; } main.pg-post table.nt.nt :is(th, td):first-child { padding-left: 0; } }
 .show-tabs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; }
 .show-tab { position: relative; display: grid; gap: 3px; align-content: start; text-align: left; padding: 11px 13px 13px;
   border: 1px solid var(--edge); border-radius: 12px; background: var(--white); color: var(--ink-3);
@@ -2536,7 +2565,7 @@ figcaption.cap::before { color: var(--ink); }
 @media (min-width: 1280px) {
   :root { --toc-w: 200px; }
   body:has(> main:is(.pg-post, .pg-report)) { position: relative; }
-  .side-rail { display: block; position: absolute; left: var(--gutter); width: var(--toc-w); bottom: 96px; }
+  .side-rail { display: block; position: absolute; z-index: 1; left: var(--gutter); width: var(--toc-w); bottom: 96px; }
   .side-toc { position: sticky; top: 36px; max-height: calc(100vh - 60px); overflow-y: auto; scrollbar-width: thin;
     padding: 2px 8px 8px 0; font: 400 0.8rem/1.4 var(--sans); }
   body:has(.topbar) .side-toc { top: 88px; max-height: calc(100vh - 112px); }
