@@ -1265,28 +1265,20 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 @media (max-width: 600px) { .rt { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .ps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ps-c:nth-child(3) .ps-ya { visibility: visible; }
   .ps-s { bottom: 3px; right: 3px; font-size: 0.66rem; } }
-/* the paper's heatmap (its Fig. 3 (c)): a row per item, a cell per harness on that harness's ramp, pale to deep, the value
-   in the cell and the logo under its column (user, 19 Dec: "Yes, heatmap like Fig. 3 (c)") */
-.hm-k { grid-column: 2 / -1; margin: 0 0 4px; text-align: center; font: 500 0.86rem/1.3 var(--sans); color: var(--ink); text-wrap: balance; }
-/* the cells take the block's width, so no empty band sits either side (user, 19 Dec: "too much empy space") */
-.hm { display: grid; grid-template-columns: max-content repeat(var(--nc), minmax(0, 1fr)); gap: 4px; align-items: center; }
-.hm-l { justify-self: end; padding-right: 14px; font: 400 1.02rem/1.2 var(--sans); color: var(--ink); }
-.hm-c { --lo: color-mix(in srgb, var(--hc) 12%, #fff); --hi: color-mix(in srgb, var(--hc) 82%, #000);
-  background: color-mix(in srgb, var(--hi) var(--f), var(--lo)); padding: 16px 0; text-align: center;
-  font: 600 1.3rem/1 var(--sans); font-variant-numeric: tabular-nums; color: #1d1d1b; }
-.hm-c.deep { color: #fff; }
-/* whose cell it is and over how many questions, on hover */
-.hm-c { position: relative; }
-.hm-c:hover { z-index: 3; outline: 2px solid var(--ink); outline-offset: 1px; }
-.hm-c:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: max-content;
-  max-width: 16rem; padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1.3 var(--sans);
-  text-align: left; pointer-events: none; }
-.hm-x { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 8px; } .hm-x .hlogo { width: 22px; height: 22px; margin: 0; }
-.hm-x .hn { font: 500 0.78rem/1 var(--mono); color: var(--hc); white-space: nowrap; }
-/* beside the heatmap, why the judges part; under both, real cases with the reader's answer and each judge's reason
-   (user, 19 Dec: "side b side we cna show cases where disagreements occur", "we shud also show the real answers") */
-.hm-row { display: grid; gap: 22px; }
-@media (min-width: 700px) { .chart.heat.two .hm-row { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 30px; align-items: start; } }
+/* how often each other judge agrees, a thick bar per judge from none to all (user, 22 Dec: one number per judge), and beside
+   it why the judges part; under both, real cases with the reader's answer and each judge's reason (user, 19 Dec: "side b
+   side we cna show cases where disagreements occur", "we shud also show the real answers") */
+.jd-row { display: grid; gap: 22px; }
+@media (min-width: 700px) { .chart.judges.two .jd-row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 34px; align-items: stretch; } }
+.jd { display: flex; flex-direction: column; gap: 16px; } .jd .hd-h { margin: 0; }
+.jd-b { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(20px, 1fr); gap: 5px 10px;
+  align-items: baseline; font: 400 0.95rem/1.2 var(--sans); color: var(--ink); }
+.jd-b b { font: 600 1.15rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.jd-b > i { grid-column: 1 / -1; align-self: stretch; background: color-mix(in srgb, var(--ink) 7%, var(--white)); }
+.jd-b > i i { display: block; height: 100%; background: color-mix(in srgb, var(--ink) 55%, var(--white)); }
+/* over how many questions, on hover (user, 20 Dec: "every fig shud have hover") */
+.jd-b:hover::after { content: attr(data-v); position: absolute; z-index: 3; bottom: 7px; left: 8px; width: max-content; max-width: 100%;
+  padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1.3 var(--sans); pointer-events: none; }
 .hd-h { margin: 0 0 10px; font: 600 0.9rem/1.3 var(--sans); color: var(--ink); } .hd-h span { display: block; font-weight: 400; font-size: 0.84rem; }
 .hd-g { display: grid; grid-template-columns: max-content minmax(0, 1fr) 1.6rem; gap: 8px 10px; align-items: center; font: 400 0.86rem/1.2 var(--sans); color: var(--ink); }
 .hd-b { height: 9px; background: color-mix(in srgb, var(--ink) 7%, var(--white)); }
