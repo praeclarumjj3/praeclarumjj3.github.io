@@ -1018,7 +1018,40 @@ details.setup p:last-child { margin-bottom: 0; }
 .map .flow-lab { stroke: var(--mist); }
 
 /* the panel a node opens */
-.panel { display: grid; gap: 18px; scroll-margin-top: 16px; }
+.panel { display: grid; gap: 18px; scroll-margin-top: calc(var(--tb-h, 0px) + 60px); }
+/* the run's steps, pinned once the map scrolls away (user, 23 Dec: "Stay on screen, lit") */
+.pn-area { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; align-items: start; }
+.map-bar { grid-column: 1 / -1; position: sticky; top: var(--tb-h, 0px); z-index: 15; height: 0; }
+.mb-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--page) 94%, transparent);
+  border: 1px solid var(--rule); backdrop-filter: blur(8px); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .16s, transform .16s; }
+.map-bar.on .mb-in { opacity: 1; transform: none; pointer-events: auto; }
+.mb-in button { font: 500 0.82rem/1 var(--sans); color: var(--ink-2); background: none; border: 1px solid transparent; border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+.mb-in button:hover { color: var(--ink); background: var(--mist); }
+.mb-in button[aria-current="true"] { color: var(--ink); background: var(--mist-2); border-color: var(--ink-3); }
+.mb-in button.peeking:not([aria-current="true"]) { border-color: var(--ink-3); border-style: dashed; }
+.mb-ar, .mb-sep { font-style: normal; color: var(--ink-3); font-size: 0.8rem; }
+@media (max-width: 600px) { .mb-ar, .mb-sep { display: none; } .mb-in { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px; } .mb-in button { flex: none; padding: 5px 8px; font-size: 0.78rem; } }
+/* a link inside a row opens what it names beside the list (user, 23 Dec: "A: side panel") */
+.pn-area.side.peeking { grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr); }
+.peek { background: var(--page); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 18px 18px; display: grid; gap: 10px; align-content: start; outline: none; }
+.pn-area.side .peek { position: sticky; top: calc(var(--tb-h, 0px) + 64px); max-height: calc(100vh - var(--tb-h, 0px) - 84px); overflow: auto; overscroll-behavior: contain; }
+.pn-area:not(.side) .peek { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-height: 64vh; overflow: auto; overscroll-behavior: contain;
+  border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18); padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+.pk-head { display: flex; align-items: center; gap: 8px; }
+.pk-k { margin: 0; flex: 1; font: 600 0.8rem/1.2 var(--sans); color: var(--ink-2); letter-spacing: 0.02em; }
+.pk-x, .pk-back { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: var(--mist); color: var(--ink); font: 500 1.05rem/1 var(--sans); cursor: pointer; }
+.pk-x:hover, .pk-back:hover { background: var(--mist-2); }
+.pk-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.95rem; line-height: 1.5; color: var(--ink); }
+.pk-sum > .r-txt, .pk-sum > .r-sum, .pk-sum > .r-note, .pk-sum > .r-cmd { flex-basis: 100%; order: 2; }
+.pk-sum .r-txt { display: grid; gap: 6px; }
+.pk-sum :is(.r-sum, .r-why) { -webkit-line-clamp: unset; display: block; overflow: visible; }
+.pk-sum .r-why { font-size: 0.86rem; color: var(--ink-2); }
+/* the evaluator's notes are wrapped at its own line width; beside the list they flow as one paragraph */
+.pk-b .prose, .pk-sum .r-why { white-space: normal; }
+.pk-b { display: grid; gap: 8px; }
+.pk-b pre { max-height: 22rem; overflow: auto; }
+.pk-find { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.row.peek-src > summary { background: var(--mist-2); }
 .pn-head { display: grid; gap: 6px; padding-bottom: 4px; }
 .pn-head .eyebrow { margin: 0; }
 .pn-head h3 { font: 500 clamp(1.35rem, 2.4vw, 1.7rem)/1.2 var(--display); margin: 0; color: var(--ink); }
@@ -4374,6 +4407,7 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
       node("claims", "Also · Claims", `${claims.length} checked`, `${cN("unsupported_or_contradicted")} unsupported · ${cN("unverified")} unverified`) +
       `<svg class="flow-lines" aria-hidden="true"></svg>`;
     edges($("map-grid"), MAP_EDGES, { narrow: false });
+    drawBar();
   }
   $("map-grid").addEventListener("click", e => {
     const el = e.target.closest("[data-view]");
@@ -4386,8 +4420,11 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
   function show(v, o = {}) {
     view = PANELS[v] && (v !== "compare" || (byId.get(current) || {}).vs) ? v : "judge";
     if (o.branch) branch = o.branch;
-    $("map-grid").querySelectorAll("[data-view]").forEach(el => el.setAttribute("aria-current",
+    closePeek();
+    [...$("map-grid").querySelectorAll("[data-view]"), ...bar.querySelectorAll("[data-view]")].forEach(el => el.setAttribute("aria-current",
       el.dataset.view === view && (view !== "report" || el.dataset.b === branch) && (view !== "judge" || !el.dataset.v || el.dataset.v === filt.judge)));
+    const lit = bar.querySelector('[aria-current="true"]');
+    if (lit && bar.firstChild.scrollWidth > bar.firstChild.clientWidth) bar.firstChild.scrollLeft = lit.offsetLeft - 12;
     const cmp = $("ex-cmp");
     if (cmp) cmp.setAttribute("aria-pressed", view === "compare");
     $("panel").innerHTML = PANELS[view]();
@@ -4751,6 +4788,119 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
   const cmpBtn = $("ex-cmp");
   if (cmpBtn) cmpBtn.addEventListener("click", () => show(view === "compare" ? "judge" : "compare", { scroll: true }));
 
+  // the run's steps in a slim bar that stays on screen once the map has scrolled away, the open step lit, so a reader
+  // always sees where they are (user, 23 Dec, by interview: "Stay on screen, lit")
+  const area = document.createElement("div");
+  area.className = "pn-area";
+  $("panel").before(area);
+  area.append($("panel"));
+  const bar = document.createElement("nav");
+  bar.className = "map-bar";
+  bar.setAttribute("aria-label", "This run's steps");
+  area.prepend(bar);
+  const BAR = [["task", "The agent works"], ["census", "Census"], ["questions", "Questions"], ["answer", "Blind reader"], ["judge", "Judge"]];
+  function drawBar() {
+    bar.innerHTML = `<div class="mb-in">${BAR.map(([v, l], i) => `${i ? `<i class="mb-ar" aria-hidden="true">→</i>` : ""}<button type="button" data-view="${v}">${l}</button>`).join("")}` +
+      `<i class="mb-sep" aria-hidden="true">·</i><button type="button" data-view="claims">Claims</button><button type="button" data-view="report" data-b="html">Report</button></div>`;
+  }
+  bar.addEventListener("click", e => {
+    const el = e.target.closest("[data-view]");
+    if (!el) return;
+    if (el.dataset.view === "judge") filt.judge = "all";
+    show(el.dataset.view, { branch: el.dataset.b, scroll: true });
+  });
+  const mapFig = $("map-grid").closest(".map");
+  if (mapFig && "IntersectionObserver" in window)
+    new IntersectionObserver(([en]) => bar.classList.toggle("on", !en.isIntersecting && en.boundingClientRect.top < 0)).observe(mapFig);
+
+  // a link inside a row opens what it names in a side panel beside the list, so the reader keeps their place (user,
+  // 23 Dec, by interview: "A: side panel", in place of switching the whole page to another step's list); links inside
+  // it open there too, with a way back; the report still opens as the report
+  const PEEK = { census: ["ev-", "e", "Event", "event_", "Find it among the run's events"],
+                 judge: ["q-", "q", "Question", "question_", "Find it among the verdicts"],
+                 task: ["step-", "s", "Step", "card_", "Find it among the agent's steps"] };
+  const peek = document.createElement("aside");
+  peek.className = "peek";
+  peek.hidden = true;
+  peek.setAttribute("aria-label", "Opened beside the list");
+  area.append(peek);
+  let trail = [], peekSrc = null;
+  // the row as its own step's list draws it, every filter open, so the side panel shows exactly what the list would
+  function rowOf(v, key) {
+    const keep = filt;
+    filt = v === "census" ? { census: "all", tier: "all", why: "hide" } : v === "task" ? { task: "steps", steps: "all" } : { judge: "all" };
+    const box = document.createElement("div");
+    try { box.innerHTML = PANELS[v](); } finally { filt = keep; }
+    return box.querySelector(`#${CSS.escape(PEEK[v][0] + key)}`);
+  }
+  const fitPeek = () => area.classList.toggle("side", area.getBoundingClientRect().width >= 900);
+  addEventListener("resize", () => { if (!peek.hidden) fitPeek(); });
+  function drawPeek() {
+    const [v, key] = trail[trail.length - 1], [, , noun, strip, find] = PEEK[v], el = rowOf(v, key);
+    if (!el) { closePeek(); return; }
+    const sum = el.querySelector(":scope > summary"), body = el.querySelector(":scope > .row-b");
+    // the census row repeats its event's words in its body; the side panel shows them once
+    const first = body.querySelector(":scope > p.prose");
+    if (v === "census" && first && sum.querySelector(".r-sum") && first.textContent === sum.querySelector(".r-sum").textContent) first.remove();
+    peek.innerHTML = `<div class="pk-head">${trail.length > 1 ? `<button type="button" class="pk-back" aria-label="Back">←</button>` : ""}` +
+      `<p class="pk-k">${noun} ${esc(key.replace(strip, ""))}</p><button type="button" class="pk-x" aria-label="Close">×</button></div>` +
+      `<div class="pk-sum">${sum.innerHTML}</div><div class="pk-b">${body.innerHTML}</div>` +
+      `<p class="pk-find"><button type="button" class="link-btn" data-find="${v}" data-key="${esc(key)}">${find} →</button></p>`;
+    peek.scrollTop = 0;
+    const pv = { census: "census", judge: "judge", task: "task" }[v];
+    bar.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("peeking", b.dataset.view === pv));
+  }
+  function openPeek(v, key, src) {
+    if (!PEEK[v] || !key) return false;
+    const was = src && src.getBoundingClientRect().top;
+    if (src) { if (peekSrc && peekSrc !== src) peekSrc.classList.remove("peek-src"); peekSrc = src; src.classList.add("peek-src"); trail = []; }
+    trail.push([v, key]);
+    peek.hidden = false;
+    fitPeek();
+    area.classList.add("peeking");
+    drawPeek();
+    // the list narrows beside the panel; the row clicked stays where it was on screen
+    if (src && area.classList.contains("side")) scrollBy(0, src.getBoundingClientRect().top - was);
+    if (!area.classList.contains("side")) peek.focus({ preventScroll: true });
+    return true;
+  }
+  function closePeek() {
+    if (peek.hidden) return;
+    peek.hidden = true; trail = [];
+    area.classList.remove("peeking");
+    if (peekSrc) { peekSrc.classList.remove("peek-src"); peekSrc = null; }
+    bar.querySelectorAll(".peeking").forEach(b => b.classList.remove("peeking"));
+  }
+  peek.tabIndex = -1;
+  peek.addEventListener("keydown", e => { if (e.key === "Escape") closePeek(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !peek.hidden) closePeek(); });
+  peek.addEventListener("click", e => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.matches(".pk-x")) { closePeek(); return; }
+    if (t.matches(".pk-back")) { trail.pop(); drawPeek(); return; }
+    if (t.dataset.find) { const v = t.dataset.find, key = t.dataset.key; closePeek(); jump(v, { [PEEK[v][1]]: key }); return; }
+    if (t.dataset.go) {
+      const v = t.dataset.go, key = PEEK[v] && t.dataset[PEEK[v][1]];
+      if (v === "report" || !key) { closePeek(); jump(v, t.dataset); return; }
+      openPeek(v, key);
+    }
+  });
+
+  // the old way, kept for the side panel's own "find it in the list": the page switches to the step's list and opens
+  // the row there
+  function jump(v, d) {
+    const q = d.q;
+    if (v === "judge") filt.judge = "all";
+    if (v === "census") filt.census = "all";
+    if (v === "task") { filt.task = "steps"; filt.steps = "all"; }
+    if (v === "report" && q) pendingQuote = (D.questions.find(x => x.id === q) || {}).quote;
+    show(v, { branch: d.b, scroll: v === "report" });
+    if (v === "judge" && q) reveal(`q-${q}`);
+    if (v === "census" && d.e) reveal(`ev-${d.e}`);
+    if (v === "task" && d.s) reveal(`step-${d.s}`);
+  }
+
   // open a row in whichever panel holds it
   function reveal(id) {
     const el = document.getElementById(id);
@@ -4779,15 +4929,9 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
       return;
     }
     if (t.dataset.go) {
-      const v = t.dataset.go, q = t.dataset.q;
-      if (v === "judge") filt.judge = "all";
-      if (v === "census") filt.census = "all";
-      if (v === "task") { filt.task = "steps"; filt.steps = "all"; }
-      if (v === "report" && q) pendingQuote = (D.questions.find(x => x.id === q) || {}).quote;
-      show(v, { branch: t.dataset.b, scroll: v === "report" });
-      if (v === "judge" && q) reveal(`q-${q}`);
-      if (v === "census" && t.dataset.e) reveal(`ev-${t.dataset.e}`);
-      if (v === "task" && t.dataset.s) reveal(`step-${t.dataset.s}`);
+      const v = t.dataset.go, key = PEEK[v] && t.dataset[PEEK[v][1]];
+      if (v !== "report" && key && openPeek(v, key, t.closest("details.row"))) return;
+      jump(v, t.dataset);
     }
   });
 
