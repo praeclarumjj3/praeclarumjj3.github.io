@@ -1271,7 +1271,7 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
   .hx-sw { display: block; } .hx-rx::after, .hx-ry::after { content: none; } }
 /* two by two on a narrow page, the left column carrying the y labels */
 /* asking for a reading time: minutes taken against minutes asked, and the change in answers, over one x-axis */
-.chart.readtime .pp-top { margin: -6px 0 0; }
+.chart:is(.readtime, .readers) .pp-top { margin: -6px 0 0; }
 .rt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; margin-top: 4px; }
 .rt-c { --ya: calc(1.15rem + 1.9rem); min-width: 0; }
 .rt-h { margin: 0 0 10px var(--ya); font: 600 0.86rem/1.25 var(--sans); color: var(--ink); text-wrap: balance; }
@@ -1282,14 +1282,20 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .rt-l .rt-ask { stroke: var(--ink-2); stroke-width: 1.25; stroke-dasharray: 4 3; }
 /* the change rests on few runs, so its connecting lines stay lighter than the medians' (design critic) */
 .rt-l.thin polyline { stroke-width: 1.1; }
-.chart.readtime .ps-d { opacity: 0.55; } :root[data-theme="dark"] .chart.readtime .ps-d { opacity: 0.7; } .chart.readtime .ps-d::before { inset: 0; }
-.chart.readtime .hx-d { width: 10px; height: 10px; margin: 0 0 -5px -5px; border: 0; background: var(--hc); }
-.chart.readtime .hx-d:is(:hover, :focus-visible)::after { left: -6px; transform: none; }
-.chart.readtime .hx-d.r:is(:hover, :focus-visible)::after { left: auto; right: -6px; }
-.chart.readtime .pp-hk i { border-radius: 50%; } .chart.readtime .pp-hk em { font-style: normal; }
+.chart:is(.readtime, .readers) .ps-d { opacity: 0.55; } :root[data-theme="dark"] .chart:is(.readtime, .readers) .ps-d { opacity: 0.7; } .chart:is(.readtime, .readers) .ps-d::before { inset: 0; }
+.chart:is(.readtime, .readers) .hx-d { width: 10px; height: 10px; margin: 0 0 -5px -5px; border: 0; background: var(--hc); }
+.chart:is(.readtime, .readers) .hx-d:is(:hover, :focus-visible)::after { left: -6px; transform: none; }
+.chart:is(.readtime, .readers) .hx-d.r:is(:hover, :focus-visible)::after { left: auto; right: -6px; }
+.chart:is(.readtime, .readers) .pp-hk i { border-radius: 50%; } .chart:is(.readtime, .readers) .pp-hk em { font-style: normal; }
 .rt-as, .rt-own { position: absolute; font: 500 0.76rem/1 var(--sans); color: var(--ink); white-space: nowrap; }
 .rt-as { right: calc(100% - var(--x) * 1% + 9px); bottom: calc(var(--y) * 1% - 1px); } .rt-own { right: 6px; bottom: calc(50% - 17px); }
 .ps-gy.rt-0 { background: var(--ink-2); }
+.rd-same { position: absolute; right: 6px; top: calc(100% - var(--y) * 1% + 5px); font: 500 0.76rem/1 var(--sans); color: var(--ink); white-space: nowrap; }
+.chart.readers .ps-xt { height: 2.3rem; } .chart.readers .ps-xt span { white-space: nowrap; text-align: center; line-height: 1.2; }
+.chart.readers .pp-yt { white-space: nowrap; }
+/* the means stand out of the clouds of single reports (design critic) */
+.chart.readers .ps-d { opacity: 0.4; } :root[data-theme="dark"] .chart.readers .ps-d { opacity: 0.5; }
+.chart.readers .hx-d { box-shadow: 0 0 0 2px var(--mist); }
 @media (max-width: 600px) { .rt { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .ps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ps-c:nth-child(3) .ps-ya { visibility: visible; }
   .ps-s { bottom: 3px; right: 3px; font-size: 0.66rem; } }
