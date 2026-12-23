@@ -1329,6 +1329,15 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 /* the means stand out of the clouds of single reports (design critic) */
 .chart.readers .ps-d { opacity: 0.4; } :root[data-theme="dark"] .chart.readers .ps-d { opacity: 0.5; }
 .chart.readers .hx-d { box-shadow: 0 0 0 2px var(--mist); }
+/* the report in other forms: a column per harness, up or down from its run's own page, beside its length against that page */
+.chart.forms .pp-top { margin: -6px 0 0; }
+.chart.forms .pp-ch { height: 12rem; } .chart.forms .pp-yt { white-space: nowrap; }
+.chart.forms .pp-pl { background: none; border-bottom: 0; }
+.chart.forms .pp-c { bottom: var(--b); max-width: 22px; }
+/* the longest name on two lines, a little past its column if it must */
+.chart.forms .pp-xs { font-size: 0.77rem; } .chart.forms .pp-xs span { display: flex; justify-content: center; white-space: nowrap; }
+.fm-l { position: absolute; left: 0; right: 0; bottom: calc(var(--y) * 1%); height: 0; border-top: 1px solid var(--ink-2); pointer-events: none; }
+.fm-w { position: absolute; right: 4px; bottom: calc(var(--y) * 1% + 10px); font: 500 0.76rem/1 var(--sans); color: var(--ink); white-space: nowrap; }
 @media (max-width: 600px) { .rt { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .ps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ps-c:nth-child(3) .ps-ya { visibility: visible; }
   .ps-s { bottom: 3px; right: 3px; font-size: 0.66rem; } }
@@ -2341,7 +2350,8 @@ main.pg-post > section.part.part > p, main.pg-post > section.split > .slice > p 
 .limits { margin: 18px 0 0; padding-left: 1.15em; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
 .limits li { margin: 0 0 6px; } .limits strong { color: var(--ink); }
 @media (max-width: 860px) { .find { margin-inline: 0; padding: 16px 18px; } }
-@media (max-width: 640px) { .steps, .running { grid-template-columns: minmax(0, 1fr); }
+.running:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .steps, .running, .running:has(> li:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
   main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), main.pg-post > section.split > .slice { padding-block: 40px 44px; }
   main.pg-post table.nt.nt :is(th, td) { padding: 8px 5px; font-size: 0.84rem; } main.pg-post table.nt.nt :is(th, td):first-child { padding-left: 0; } }
 .show-tabs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; }
