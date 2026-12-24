@@ -1253,6 +1253,8 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .ps-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ps-d { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); width: 4px; height: 4px; margin: 0 0 -2px -2px;
   border-radius: 50%; background: var(--ps-o); }
+/* the harness's own reports, or a panel's faint ones, in one layer over the plot */
+.ps-o { position: absolute; inset: 0; pointer-events: none; } .ps-o > * { pointer-events: auto; }
 .ps-d[class*="hc-"] { width: 5px; height: 5px; margin: 0 0 -2.5px -2.5px; background: var(--hc); opacity: 0.85; }
 /* each of the harness's own reports shows its task and values on hover, opening away from the nearer side; the grey
    reports of the others take no hover (user, 20 Dec: "every fig shud have hover") */
@@ -1341,6 +1343,26 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 @media (max-width: 600px) { .rt { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .ps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ps-c:nth-child(3) .ps-ya { visibility: visible; }
   .ps-s { bottom: 3px; right: 3px; font-size: 0.66rem; } }
+/* each plot of the post draws itself once, as the reader reaches it (user, 24 Dec: "can we animate them when we scroll to
+   their section"): its axes, labels and grid stand from the start, columns and bars grow from their baseline, dots and
+   lines arrive left to right. The script arms a plot with .an while it is still below the window, plays it with .in and
+   then takes both off, so with no script, on paper or under reduced motion every plot is simply whole */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .an:not(.in) .pp-c { transform: scaleY(0); }
+  .an .pp-c { transform-origin: 50% 100%; } .an .pp-c.dn { transform-origin: 50% 0; }
+  .an.in .pp-c { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms); }
+  .an:not(.in) :is(.jd-b > i i, .hd-b i) { transform: scaleX(0); }
+  .an :is(.jd-b > i i, .hd-b i) { transform-origin: 0 50%; }
+  .an.in :is(.jd-b > i i, .hd-b i) { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms); }
+  .an:not(.in) .hx-d { transform: scale(0); }
+  .an.in .hx-d { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--x) * 12ms); }
+  /* a cloud of dots or a line is uncovered as one piece: 396 dots fading in one by one held the page up for 0.4 s */
+  .an :is(.ps-o, .rt-l, .ps-l) { clip-path: inset(-5%); }
+  .an:not(.in) :is(.ps-o, .rt-l, .ps-l) { clip-path: inset(-5% 105% -5% -5%); }
+  .an.in :is(.ps-o, .rt-l, .ps-l) { transition: clip-path 1.35s linear; }
+  .an:not(.in) :is(.hx-rx, .hx-ry) { opacity: 0; }
+  .an.in :is(.hx-rx, .hx-ry) { transition: opacity 0.4s ease 1.3s; }
+}
 /* how often each other judge agrees, a thick bar per judge from none to all (user, 22 Dec: one number per judge), and beside
    it why the judges part; under both, real cases with the reader's answer and each judge's reason (user, 19 Dec: "side b
    side we cna show cases where disagreements occur", "we shud also show the real answers") */
@@ -3469,6 +3491,24 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
     if (!("IntersectionObserver" in window)) { go(); return; }
     new IntersectionObserver(([e]) => (e.isIntersecting ? go() : stop()), { threshold: 0.35 }).observe(el);
   };
+
+  // the post's plots draw themselves once, each as it comes into view, two side by side together; one already on screen
+  // or passed when the page opens is left whole, and so is every one with no observer or under reduced motion
+  if ("IntersectionObserver" in window && !still.matches) {
+    const drawn = new IntersectionObserver(seen => seen.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      drawn.unobserve(target);
+      target.classList.add("in");
+      setTimeout(() => target.classList.remove("an", "in"), 2000);
+    }), { threshold: 0.6, rootMargin: "0px 0px -8% 0px" });
+    const plots = [...document.querySelectorAll(".chart :is(.pp-ch, .ps-ch, .rt-ch, .hx-ch, .jd, .hd-g)")];
+    plots.filter(plot => { const box = plot.getBoundingClientRect(); return !box.height || box.top >= innerHeight; }).forEach(plot => {
+      const cols = plot.querySelectorAll(".pp-c, .jd-b > i i, .hd-b i");
+      cols.forEach((col, i) => col.style.setProperty("--d", `${Math.round(650 * i / Math.max(1, cols.length - 1))}ms`));
+      plot.classList.add("an");
+      drawn.observe(plot);
+    });
+  }
 
   // the method figure plays one real question through the audit while it is on screen (user, 24 Nov: "shud we animate
   // it?"; 27 Nov, the paper's Fig. 2): the run, its report, the census, the question writer, the blind reader, the
