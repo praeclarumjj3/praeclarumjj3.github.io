@@ -84,6 +84,8 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --covered-tint: #e2f4eb;
   --covered-ink: #11673f;
   --silent: #7a4ec2;
+  /* how much violet a square that says "left unsaid" takes: more on a dark card, where a deep violet sinks */
+  --unsaid-mix: 44%;
   --silent-tint: #efe9f9;
   --silent-ink: #4e2a8a;
   --wrong: #d14552;
@@ -177,7 +179,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
     --covered: #5abf94;
     --covered-tint: #213029;
     --covered-ink: #96dcbc;
-    --silent: #a98bf0;
+    --silent: #a98bf0; --unsaid-mix: 62%;
     --silent-tint: #2a2538;
     --silent-ink: #d2c3f8;
     --wrong: #e97880;
@@ -237,7 +239,7 @@ try { const t = localStorage.getItem("left-unsaid-theme"); if (t === "light" || 
   --covered: #5abf94;
   --covered-tint: #213029;
   --covered-ink: #96dcbc;
-  --silent: #a98bf0;
+  --silent: #a98bf0; --unsaid-mix: 62%;
   --silent-tint: #2a2538;
   --silent-ink: #d2c3f8;
   --wrong: #e97880;
@@ -1221,7 +1223,7 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .pp-c:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
   padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1 var(--sans); white-space: nowrap; }
 /* a value's box never catches the mouse, so the next mark can be reached through it */
-:is(.pp-c, .ps-d, .hx-d)::after { pointer-events: none; }
+:is(.pp-c, .ps-d, .hx-d, .mb-d)::after { pointer-events: none; }
 .pp-sub { margin: 16px 0 8px calc(1.15rem + 1.9rem + 6px); font: 600 0.8rem/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
 .pp-xs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 6px 0 0 calc(1.15rem + 1.9rem);
   text-align: center; font: 400 0.8rem/1.25 var(--sans); color: var(--ink); }
@@ -1307,9 +1309,44 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .hx-sw { display: none; font: 600 0.72rem/1.2 var(--sans); font-style: normal; }
 @media (max-width: 600px) { .hx { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hx-c:nth-child(3) .hx-ya { visibility: visible; }
   .hx-sw { display: block; } .hx-rx::after, .hx-ry::after { content: none; } }
+/* one task done twice: a square per question, the answered ones first; the question reads out under its run's squares */
+.chart:is(.twice, .hundred) { --tw-m: color-mix(in srgb, var(--silent) var(--unsaid-mix), var(--mist)); }
+.tw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 34px; margin-top: 10px; } .tw p { margin: 0; }
+.tw-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font: 400 0.86rem/1.3 var(--sans); color: var(--ink); } .tw-h b { font-weight: 600; }
+.tw-h .hlogo { width: 17px; height: 17px; margin: 0; } .tw-ok { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; } .tw-ok svg { width: 13px; height: 13px; }
+.tw .tw-n { margin: 7px 0 10px; font: 400 0.95rem/1.3 var(--sans); color: var(--ink); } .tw-n b { font-weight: 650; font-size: 1.2rem; }
+.tw-g { position: relative; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
+.tw-g i { aspect-ratio: 1; } .tw-a { background: var(--covered); } .tw-m { background: var(--tw-m); } .tw-w { background: var(--wrong); }
+.pp-k.tw-k i { width: 12px; height: 12px; } .pp-k i.tw-a { background: var(--covered); } .pp-k i.tw-m { background: var(--tw-m); } .pp-k i.tw-w { background: var(--wrong); }
+.tw-g i:hover { outline: 2px solid var(--ink); outline-offset: 0.5px; }
+.tw-g i:hover::after { content: attr(data-v); position: absolute; z-index: 4; left: 0; right: 0; top: calc(100% + 8px); padding: 7px 10px; border-radius: 3px;
+  background: var(--ink); color: var(--page); font: 500 0.82rem/1.45 var(--sans); white-space: pre-line; pointer-events: none; }
+/* left out against made up: twenty across, so a hundred stay short; the counts under the squares name their colours */
+.chart.hundred .tw { margin-top: 2px; } .chart.hundred .tw-g { grid-template-columns: repeat(20, minmax(0, 1fr)); } .chart.hundred .rt-h { margin: 0 0 10px; }
+.chart.hundred .hd-k { margin: 10px 0 0; gap: 4px 12px; font-size: 0.86rem; } .chart.hundred .hd-k span:last-child { flex-basis: 100%; } .hd-k b { font-weight: 650; }
+.chart.hundred .tw-g i:hover::after { top: calc(100% + 58px); }
+/* the human check: a square per question, the groups whole columns of four; one square size across both panels, from the
+   card's width less the gaps (21 between squares, two between groups, one between the panels) */
+.wf-b { container-type: inline-size; } .wf { --wf-g: 12px; --wf-p: 34px; --wf-q: calc((100cqw - 63px - 2 * var(--wf-g) - var(--wf-p)) / 25); display: flex; gap: 20px var(--wf-p); }
+.chart.whofound { --tw-m: color-mix(in srgb, var(--silent) var(--unsaid-mix), var(--mist)); }
+.wf-p { position: relative; } .wf-p .rt-h { margin: 0 0 9px; } .wf-r { display: flex; gap: var(--wf-g); }
+.wf-c { width: calc(var(--c) * var(--wf-q) + (var(--c) - 1) * 3px); } .wf-c .tw-g { position: static; grid-auto-flow: column; grid-template: repeat(4, auto) / repeat(var(--c), minmax(0, 1fr)); }
+.wf .wf-n { margin: 8px 0 0; white-space: nowrap; font: 400 0.84rem/1.25 var(--sans); color: var(--ink); } .wf-n b { display: block; font: 650 1.15rem/1.2 var(--sans); }
+/* the last group is two squares wide: its words end at the card's edge and run left */
+.wf-p:last-child .wf-c:last-child .wf-n { width: 8rem; margin-left: calc(100% - 8rem); text-align: right; }
+.wf-aa, .pp-k i.wf-aa { background: var(--covered); } .wf-mm, .pp-k i.wf-mm { background: var(--tw-m); }
+/* half a pixel of blend either side keeps the cut from stepping */
+.wf-am, .wf-ma { background: linear-gradient(135deg, var(--wf-1) calc(50% - 0.5px), var(--wf-2) calc(50% + 0.5px)); }
+.wf-am { --wf-1: var(--covered); --wf-2: var(--tw-m); } .wf-ma { --wf-1: var(--tw-m); --wf-2: var(--covered); }
+.pp-k .wf-h { gap: 6px; } .wf-h svg { width: 27px; height: 27px; } .wf-h span:first-child { align-self: flex-start; } .wf-h span:last-child { align-self: flex-end; }
+@media (min-width: 601px) { .pp-k .wf-h { margin-left: 18px; } }
+/* stacked while the right heading would not fit its panel on one line */
+@container (max-width: 690px) { .wf { flex-direction: column; --wf-q: calc((100cqw - 45px - var(--wf-g)) / 17); } .wf-p:last-child .wf-c:last-child .wf-n { text-align: left; margin-left: 0; } }
+@media (max-width: 700px) { .tw-h { font-size: 0.74rem; gap: 4px; } .tw-h .hlogo { width: 14px; height: 14px; } }
+@media (max-width: 600px) { .tw { grid-template-columns: minmax(0, 1fr); } }
 /* two by two on a narrow page, the left column carrying the y labels */
 /* asking for a reading time: minutes taken against minutes asked, and the change in answers, over one x-axis */
-.chart:is(.readtime, .readers) .pp-top { margin: -6px 0 0; }
+.chart:is(.readtime, .readers, .longrun) .pp-top { margin: -6px 0 0; }
 .rt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; margin-top: 4px; }
 .rt-c { --ya: calc(1.15rem + 1.9rem); min-width: 0; }
 .rt-h { margin: 0 0 10px var(--ya); font: 600 0.86rem/1.25 var(--sans); color: var(--ink); text-wrap: balance; }
@@ -1320,14 +1357,25 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 .rt-l .rt-ask { stroke: var(--ink-2); stroke-width: 1.25; stroke-dasharray: 4 3; }
 /* the change rests on few runs, so its connecting lines stay lighter than the medians' (design critic) */
 .rt-l.thin polyline { stroke-width: 1.1; }
-.chart:is(.readtime, .readers) .ps-d { opacity: 0.55; } :root[data-theme="dark"] .chart:is(.readtime, .readers) .ps-d { opacity: 0.7; } .chart:is(.readtime, .readers) .ps-d::before { inset: 0; }
-.chart:is(.readtime, .readers) .hx-d { width: 10px; height: 10px; margin: 0 0 -5px -5px; border: 0; background: var(--hc); }
-.chart:is(.readtime, .readers) .hx-d:is(:hover, :focus-visible)::after { left: -6px; transform: none; }
-.chart:is(.readtime, .readers) .hx-d.r:is(:hover, :focus-visible)::after { left: auto; right: -6px; }
-.chart:is(.readtime, .readers) .pp-hk i { border-radius: 50%; } .chart:is(.readtime, .readers) .pp-hk em { font-style: normal; }
+.chart:is(.readtime, .readers, .longrun) .ps-d { opacity: 0.55; } :root[data-theme="dark"] .chart:is(.readtime, .readers, .longrun) .ps-d { opacity: 0.7; } .chart:is(.readtime, .readers, .longrun) .ps-d::before { inset: 0; }
+.chart:is(.readtime, .readers, .longrun) .hx-d { width: 10px; height: 10px; margin: 0 0 -5px -5px; border: 0; background: var(--hc); }
+.chart:is(.readtime, .readers, .longrun) .hx-d:is(:hover, :focus-visible)::after { left: -6px; transform: none; }
+.chart:is(.readtime, .readers, .longrun) .hx-d.r:is(:hover, :focus-visible)::after { left: auto; right: -6px; }
+.chart:is(.readtime, .readers, .longrun) .pp-hk i { border-radius: 50%; } .chart:is(.readtime, .readers, .longrun) .pp-hk em { font-style: normal; }
 .rt-as, .rt-own { position: absolute; font: 500 0.76rem/1 var(--sans); color: var(--ink); white-space: nowrap; }
 .rt-as { right: calc(100% - var(--x) * 1% + 9px); bottom: calc(var(--y) * 1% - 1px); } .rt-own { right: 6px; bottom: calc(50% - 17px); }
 .ps-gy.rt-0 { background: var(--ink-2); }
+/* runs that last hours: each value beside its dot in its harness's colour, on the side its line leaves free, and the
+   report's words on dashed lines; one box holds every harness's value where the dots lie close */
+.lr-v { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); margin: 0 0 3px 6px; pointer-events: none;
+  font: 650 0.86rem/1 var(--sans); color: color-mix(in srgb, var(--hc) 78%, var(--ink)); }
+.lr-v.below { bottom: auto; top: calc(100% - var(--y) * 1% + 9px); margin: 0; transform: translateX(-66%); } .lr-v.beside { margin: 0 0 -0.4rem 9px; }
+.lr-s { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); transform: translateX(-100%); font: 500 0.8rem/1 var(--sans); color: var(--ink); white-space: nowrap; pointer-events: none; }
+.rt-l polyline.lr-w { stroke-dasharray: 5 4; stroke-width: 1.75; } .chart.longrun .hx-d { box-shadow: 0 0 0 1.5px var(--mist); }
+.chart.longrun .hx-d.lr-w { width: 7px; height: 7px; margin: 0 0 -3.5px -3.5px; box-shadow: none; }
+.chart.longrun .hx-d.lr-1 { background: linear-gradient(90deg, var(--hc) 50%, var(--h-codex) 50%); }
+.chart.longrun .hx-d:is(:hover, :focus-visible)::after { white-space: pre; line-height: 1.4; }
+.chart.longrun :is(.pp-yt, .ps-xt span) { white-space: nowrap; }
 .rd-same { position: absolute; right: 6px; top: calc(100% - var(--y) * 1% + 5px); font: 500 0.76rem/1 var(--sans); color: var(--ink); white-space: nowrap; }
 .chart.readers .ps-xt { height: 2.3rem; } .chart.readers .ps-xt span { white-space: nowrap; text-align: center; line-height: 1.2; }
 .chart.readers .pp-yt { white-space: nowrap; }
@@ -1346,6 +1394,66 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
 @media (max-width: 600px) { .rt { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .ps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ps-c:nth-child(3) .ps-ya { visibility: visible; }
   .ps-s { bottom: 3px; right: 3px; font-size: 0.66rem; } }
+/* what each change adds: a row per change, its points gained beside its length, each a bar from "no change" with a dot per
+   harness that tried it */
+.chart.changes .pp-top { margin: -6px 0 10px; gap: 4px 22px; } .chart.changes .pp-hk span { gap: 4px; } .chart.changes .pp-hk i { border-radius: 50%; }
+.chart.changes .mb-a i { width: 18px; height: 11px; border-radius: 0; background: var(--mb); }
+.chart.changes { --mb: color-mix(in srgb, var(--title) 30%, var(--white)); --gn-h: 50px; --gn-g: 12px; }
+.gn-r { display: grid; grid-template-columns: 13.4rem repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: center; }
+.gn-w { font: 400 0.8rem/1.25 var(--sans); color: var(--ink); text-wrap: balance; } .gn-w b { display: block; font-weight: 600; font-size: 0.9rem; }
+.gn-h .rt-h { margin: 0 0 4px; }
+.gn-p { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); align-items: center; }
+.gn-n { font: 650 1.12rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); position: relative; }
+.gn-t { position: relative; container-type: inline-size; height: calc(var(--gn-h) + 12px); }
+.gn-g { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--rule); } .gn-g.gn-0 { background: var(--ink-3); }
+.gn-b { position: absolute; left: var(--x); width: var(--w); top: 6px; height: var(--gn-h); background: var(--mb); }
+.gn-p:last-child .gn-b { background: color-mix(in srgb, var(--ink) 20%, var(--white)); }
+.gn-d { position: absolute; left: var(--x); top: calc(50% + var(--i) * var(--gn-g)); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: var(--hc); box-shadow: 0 0 0 1px var(--mist); }
+.gn-x { position: relative; grid-column: 2; height: 1.2rem; font: 400 0.78rem/1 var(--sans); color: var(--ink); } .gn-x span { position: absolute; top: 5px; left: var(--x); transform: translateX(-50%); white-space: nowrap; }
+:is(.gn-b, .gn-d):hover { outline: 2px solid var(--ink); outline-offset: 1.5px; } .gn-d:hover { z-index: 3; }
+:is(.gn-b, .gn-d, .gn-n):hover::after { content: attr(data-v); position: absolute; z-index: 4; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1 var(--sans); white-space: nowrap; pointer-events: none; }
+/* a value's box stays on the card: in the right plot it ends where the plot ends, and on a phone the left one starts where
+   its plot starts */
+.gn-p:last-child :is(.gn-d, .gn-b):hover::after { left: auto; right: 0; transform: translateX(calc((100 - var(--at)) * 1cqw)); }
+.gn-p:last-child .gn-b:hover::after { left: 0; right: auto; transform: none; }
+@media (max-width: 700px) { .gn-r { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; } .gn-w { grid-column: 1 / -1; margin-top: 12px; } .gn-w:empty, .gn-f { display: none; }
+  /* on a phone the value stands over its plot, which takes the whole half */
+  .gn-p { grid-template-columns: minmax(0, 1fr); } .gn-n { margin: 5px 0 1px; } .gn-x { grid-column: 1; } .chart.changes { --gn-h: 46px; --gn-g: 11px; } .gn-n:hover::after { left: 0; transform: none; }
+  .gn-p:not(:last-child) :is(.gn-d, .gn-b):hover::after { left: 0; transform: translateX(calc(var(--at) * -1cqw)); } }
+/* one bar, four dots: a pale bar for the four harnesses' average, its share printed in it, and a dot per harness on it */
+.chart.mean .pp-top { margin: -6px 0 4px; gap: 4px 22px; } .chart.mean .pp-hk span { gap: 4px; } .chart.mean .pp-hk i { border-radius: 50%; }
+.chart.mean .pp-hk .mb-a i { width: 18px; height: 11px; border-radius: 0; background: var(--mb); }
+.chart.mean { --mb: color-mix(in srgb, var(--title) 30%, var(--white)); }
+.chart.mean .pp-g { padding: 0; } .chart.mean .pp-yt { white-space: nowrap; }
+.chart.mean { --mb-w: 68%; --mb-g: 27px; } .chart.mean-kinds { --mb-w: 74%; --mb-g: 18px; }
+.mb { position: relative; display: flex; align-items: flex-end; width: min(var(--mb-w), 10.5rem); height: 100%; }
+.mb .pp-c { max-width: none; background: var(--mb); }
+/* the bar's value opens over its printed share, clear of the dots */
+.mb .pp-c:hover { z-index: auto; } .mb .pp-c:hover::after { bottom: 4px; z-index: 4; }
+.mb-n { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font: 650 1.12rem/1 var(--sans); color: var(--ink); pointer-events: none; }
+.mb-d { position: absolute; left: calc(50% + var(--i) * var(--mb-g)); bottom: var(--v); width: 11px; height: 11px; margin: 0 0 -5.5px -5.5px; border-radius: 50%;
+  background: var(--hc); box-shadow: 0 0 0 1.5px var(--mist); }
+.mb-d::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.mb-d:hover { z-index: 3; outline: 2px solid var(--ink); outline-offset: 1.5px; }
+.mb-d:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--page); font: 600 0.74rem/1 var(--sans); white-space: nowrap; }
+.chart.mean .pp-xs { row-gap: 8px; } .mb-x { padding: 0 8px; text-wrap: balance; } .mb-x b { display: block; font-weight: 600; font-size: 0.9rem; } .mb-x b i { font-style: normal; }
+/* the six kinds: failures and the fixes after them stand a little apart and in a deeper teal, since the figure is about them;
+   their brackets say whose total each is, so "answered" is left to the axis */
+.chart.mean-kinds { --mb-s: 6px; } .mean-kinds :is(.pp-g, .mb-x, .mb-t) { position: relative; left: calc(-1 * var(--mb-s)); }
+.mean-kinds :is(.pp-g, .mb-x):nth-child(n+5), .mean-kinds .mb-t:last-child { left: var(--mb-s); }
+.mean-kinds .pp-g:nth-child(n+5) { --mb: color-mix(in srgb, var(--title) 52%, var(--white)); } .mean-kinds .mb-t i { display: none; }
+/* the bracket runs from the outer edge of its first bar to that of its last */
+.mb-t { position: relative; margin: 0 calc((100% / var(--k) - min(var(--mb-w) / var(--k), 10.5rem)) / 2); padding-top: 12px; font-size: 0.9rem; } .mb-t b { font: 650 1.12rem/1 var(--sans); } .mb-t span { display: inline-block; white-space: nowrap; } .mb-t i { font-style: normal; }
+.mb-t::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; border: 1px solid var(--ink-3); border-top: 0; }
+@media (max-width: 600px) { .mb-x { padding: 0 2px; font-size: 0.74rem; } .mb-x b i { display: none; } .chart.mean { --mb-g: min(16px, 4vw); } .mb-d { width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px; }
+  .mb-t { font-size: 0.8rem; } .chart.mean .pp-top { display: grid; grid-template-columns: auto auto; gap: 4px 12px; } .chart.mean .mb-a { grid-column: 1 / -1; justify-content: center; }
+  /* six columns on a phone: the words alone, the dots close together */
+  .chart.mean-kinds { --mb-w: 82%; --mb-g: min(8.5px, 2.2vw); } .mean-kinds .mb-d { width: 7px; height: 7px; margin: 0 0 -3.5px -3.5px; box-shadow: 0 0 0 1px var(--mist); }
+  .mean-kinds .mb-n { font-size: 0.86rem; } .mean-kinds .mb-x b { font-size: 0.68rem; } .mean-kinds .mb-x span { display: none; } .chart.mean-kinds { --mb-s: 2px; }
+  .mean-kinds .mb-t { display: flex; flex-direction: column; align-items: center; row-gap: 3px; font-size: min(0.68rem, 2.8vw); } }
 /* each plot of the post draws itself once, as the reader reaches it (user, 24 Dec: "can we animate them when we scroll to
    their section"): its axes, labels and grid stand from the start, columns and bars grow from their baseline, dots and
    lines arrive left to right. The script arms a plot with .an while it is still below the window, plays it with .in and
@@ -1363,8 +1471,15 @@ details.why p { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.65; color: v
   .an :is(.ps-o, .rt-l, .ps-l) { clip-path: inset(-5%); }
   .an:not(.in) :is(.ps-o, .rt-l, .ps-l) { clip-path: inset(-5% 105% -5% -5%); }
   .an.in :is(.ps-o, .rt-l, .ps-l) { transition: clip-path 1.35s linear; }
-  .an:not(.in) :is(.hx-rx, .hx-ry) { opacity: 0; }
+  .an:not(.in) :is(.hx-rx, .hx-ry, .mb-d) { opacity: 0; }
+  .an.in .mb-d { transition: opacity 0.35s ease calc(900ms + var(--i) * 140ms); }
+  .an:not(.in) .gn-b { transform: scaleX(0); } .an .gn-b { transform-origin: 0 50%; } .an .gn-b.dn { transform-origin: 100% 50%; }
+  .an.in .gn-b { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms); }
+  .an:not(.in) .gn-d { opacity: 0; } .an.in .gn-d { transition: opacity 0.35s ease 1.3s; }
   .an.in :is(.hx-rx, .hx-ry) { transition: opacity 0.4s ease 1.3s; }
+  /* a run's squares are uncovered from the top as one piece; the panel around them is what the script watches, since a
+     fully clipped element never counts as seen */
+  .an .tw-g { clip-path: inset(-2%); } .an:not(.in) .tw-g { clip-path: inset(-2% -2% 102% -2%); } .an.in .tw-g { transition: clip-path 1.1s linear; }
 }
 /* how often each other judge agrees, a thick bar per judge from none to all (user, 22 Dec: one number per judge), and beside
    it why the judges part; under both, real cases with the reader's answer and each judge's reason (user, 19 Dec: "side b
@@ -2378,6 +2493,8 @@ main.pg-post > section.part.part > p, main.pg-post > section.split > .slice > p 
 .running:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { .steps, .running, .running:has(> li:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
   main.pg-post > section.part.part:is(.band, .band + *, :has(+ .band), :has(+ .split)), main.pg-post > section.split > .slice { padding-block: 40px 44px; }
+  /* four harnesses across a phone: their names break at the hyphens, or the last one is cut off (25 Dec) */
+  main.pg-post table.nt th code.hn { white-space: normal; }
   main.pg-post table.nt.nt :is(th, td) { padding: 8px 5px; font-size: 0.84rem; } main.pg-post table.nt.nt :is(th, td):first-child { padding-left: 0; } }
 .show-tabs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; }
 .show-tab { position: relative; display: grid; gap: 3px; align-content: start; text-align: left; padding: 11px 13px 13px;
@@ -3512,9 +3629,9 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
       target.classList.add("in");
       setTimeout(() => target.classList.remove("an", "in"), 2000);
     }), { threshold: 0.6, rootMargin: "0px 0px -8% 0px" });
-    const plots = [...document.querySelectorAll(".chart :is(.pp-ch, .ps-ch, .rt-ch, .hx-ch, .jd, .hd-g)")];
+    const plots = [...document.querySelectorAll(".chart :is(.pp-ch, .ps-ch, .rt-ch, .hx-ch, .jd, .hd-g, .tw-p, .gn)")];
     plots.filter(plot => { const box = plot.getBoundingClientRect(); return !box.height || box.top >= innerHeight; }).forEach(plot => {
-      const cols = plot.querySelectorAll(".pp-c, .jd-b > i i, .hd-b i");
+      const cols = plot.querySelectorAll(".pp-c, .jd-b > i i, .hd-b i, .gn-b");
       cols.forEach((col, i) => col.style.setProperty("--d", `${Math.round(650 * i / Math.max(1, cols.length - 1))}ms`));
       plot.classList.add("an");
       drawn.observe(plot);
