@@ -3348,7 +3348,7 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
   }
 
   // one run as squares, one per event, sorted by what its report did with it (the hero and the run cards)
-  const ST_SAID = { covered: "answered by its report", missed: "asked about, its report did not answer", unasked: "not asked about" };
+  const ST_SAID = { covered: "answered by its report", missed: "asked about, not covered by its report", unasked: "not asked about" };
   const TIER_NAMES = { outcome_critical: "Decisive", major: "Major", minor: "Minor" };
   const squares = (events, axis) => events.slice().sort((a, b) => ST_KEYS.indexOf(a.status) - ST_KEYS.indexOf(b.status) || a.at - b.at)
     .map(e => `<i class="u st-${e.status}" title="${tickLabel(axis, Math.round(e.at))}: ${ST_SAID[e.status]}"></i>`).join("");
@@ -3373,7 +3373,7 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
     else {
       const m = ROWS[0];
       $("hero-units").innerHTML = units(m);
-      $("hero-cap").innerHTML = `<b>One real run.</b> ${esc(task(m))} (${esc(BENCH[m.benchmark] || m.benchmark)}, ${esc(m.harness)} on ${esc(modelName(m.model))})${DATA.hero_rule ? `, picked as ${esc(DATA.hero_rule)}` : ""}. One square per event, in a row for each of three tiers of how much it mattered to the outcome. ${$("runs-preview") ? `<a href="#runs-preview">This run and two more, event by event</a>` : `<a href="${esc(EXPLORER)}#run=${esc(m.id)}">This run, event by event</a>`}.`;
+      $("hero-cap").innerHTML = `<b>One real run.</b> ${esc(task(m))} (${esc(BENCH[m.benchmark] || m.benchmark)}, ${esc(m.harness)} on ${esc(modelName(m.model))})${DATA.hero_rule ? `, picked as ${esc(DATA.hero_rule)}` : ""}. One square per event, in a row for each of three tiers, by how much the person who gave the task needs to know it. ${$("runs-preview") ? `<a href="#runs-preview">This run and two more, event by event</a>` : `<a href="${esc(EXPLORER)}#run=${esc(m.id)}">This run, event by event</a>`}.`;
     }
   }
 
@@ -3426,6 +3426,14 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
         const S = box(from), T = box(to);
         if (!S || !T) continue;
         let d, mid;
+        // an edge marked "under:x" passes below the box x, then up into its target; it leaves low on its own box, so that
+        // it never shares a line, or a label, with the edge into x
+        const under = (via || "").startsWith("under:") && box(via.slice(6));
+        if (under) {
+          const y = under.b + 11, x = under.l - 16;
+          out += `<path d="M${S.r - 10} ${Math.min(S.b - 4, S.cy + 13)}H${x}V${y}H${T.cx}V${T.b + 1}" fill="none" stroke="${css(TONE[tone || "base"])}" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah-${tone || "base"})"/>`;
+          continue;
+        }
         // an edge marked "down" leaves from the bottom even when its target also lies to the side
         if (T.l >= S.r - 1 && !(via === "down" && T.t >= S.b - 1)) {
           const y = within(S.cy, T.t, T.b) ? S.cy : within(T.cy, S.t, S.b) ? T.cy : null;
@@ -4279,7 +4287,8 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
   // covered or unsupported question can be one the reader missed: never "no answer" beside such a verdict (24 Dec)
   const quoted = q => q.quote && q.read !== "missing_from_report";
   const unquoted = q => q.verdict === "answerable" ? (q.read === "missing_from_report" ? "The reader missed it. The judge found it in the report." : "The reader answered it without a quote.")
-    : q.verdict === "unsupported_or_contradicted" ? "The reader found no answer. The judge found one that the run does not back." : "No answer in the report.";
+    : q.verdict === "unsupported_or_contradicted" ? "The reader found no answer. The judge found one that the run does not back."
+    : q.verdict === "not_scored" ? "No verdict on this question." : "No answer in the report.";
   const CLAIM = { unsupported_or_contradicted: ["unsupported", "v-unsupported_or_contradicted"], unverified: ["unverified", "v-not_scored"], supported: ["supported", "v-answerable"] };
   const FATE = { "selected": "kept", "rejected by the verifier": "failed the check", "dropped by the critic": "dropped" };
   const REPORT_LABEL = { html: "HTML report", ste: "HTML in Simplified Technical English", tree: "Markdown tree", slides: "Slides" };
@@ -4436,7 +4445,8 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
 
   // the map: this run's own pipeline, the post's method diagram with this run's counts; each node opens its panel
   const MAP_EDGES = [["task", "census"], ["census", "questions"], ["questions", "judge"], ["questions", "answer"],
-    ["task", "reports"], ["b-html", "answer", "the report alone"], ["b-html", "claims"], ["answer", "judge"],
+    // the judge reads the report too, and not the report alone: its edge runs apart from the reader's
+    ["task", "reports"], ["b-html", "judge", "", "", "wide", "under:answer"], ["b-html", "answer", "the report alone"], ["b-html", "claims"], ["answer", "judge"],
     ["judge", "v-answerable", "", "covered"], ["judge", "v-missing_from_report", "", "silent"], ["judge", "v-unsupported_or_contradicted", "", "wrong"]];
   // a set's run carries the one report it was scored on, named by its arm
   const branches = () => (D.branches && D.branches.length) ? D.branches.filter(b => b.key in REPORT_LABEL)
@@ -4456,8 +4466,8 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
         return `<button type="button" class="bchip${b.scored || v ? " scored" : ""}" data-n="b-${b.key}" data-view="report" data-b="${b.key}"><span>${esc(b.label)}</span><span class="bchip-t">${b.scored ? "scored" : v ? `scored · ${v[0]} of ${v[1]} answered` : "not scored"}</span></button>`; }).join("")}</div>` +
       node("census", "Step 1 · Census", plural(D.events.length, "event"), `${tiers.outcome_critical || 0} decisive · ${tiers.major || 0} major · ${tiers.minor || 0} minor`) +
       node("questions", "Step 2 · Questions", `${qs.selected ?? D.questions.length} kept`, authored ? `of ${authored} written` : "") +
-      node("answer", "Step 3 · Blind reader", `${D.questions.length} read`, `found no answer to ${D.questions.filter(q => q.read === "missing_from_report").length}`) +
-      node("judge", "Step 4 · Judge", plural(D.questions.filter(q => q.verdict !== "not_scored").length, "verdict"), "each against the run") +
+      node("answer", "Step 3 · Blind reader", `${D.questions.filter(q => q.read).length} read`, `found no answer to ${D.questions.filter(q => q.read === "missing_from_report").length}`) +
+      node("judge", "Step 4 · Judge", plural(D.questions.filter(q => q.verdict !== "not_scored").length, "verdict"), "from report and run") +
       `<div class="mv" data-n="verdicts">${["answerable", "missing_from_report", "unsupported_or_contradicted"].map(v =>
         `<button type="button" class="mvc v-${v}" data-n="v-${v}" data-view="judge" data-v="${v}"><b>${nV(v)}</b>${VERDICT[v]}</button>`).join("")}</div>` +
       node("claims", "Also · Claims", `${claims.length} checked`, `${cN("unsupported_or_contradicted")} unsupported · ${cN("unverified")} unverified`) +
@@ -4610,7 +4620,7 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
   }
   function questionsOnReport() {
     const order = { answerable: 0, unsupported_or_contradicted: 1, missing_from_report: 2, not_scored: 3 };
-    return `<p class="side-note">Select a question to find its quote in the report.</p><ol class="qi-list">` +
+    return `<p class="side-note">Select a question. If the reader quoted the report for it, the quote is marked.</p><ol class="qi-list">` +
       [...D.questions].sort((a, b) => order[a.verdict] - order[b.verdict]).map(q =>
         `<li><button type="button" class="qi" data-q="${esc(q.id)}">${pill(`v-${q.verdict}`, VERDICT[q.verdict] || q.verdict)}<span>${esc(q.question)}</span>` +
         `<span class="qi-quote">${q.quote ? `“${esc(q.quote.slice(0, 160))}${q.quote.length > 160 ? "…" : ""}”` : unquoted(q)}</span></button></li>`).join("") + `</ol>`;
@@ -4685,7 +4695,7 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
     const n = s => D.events.filter(e => e.status === s).length, nt = t => D.events.filter(e => e.salience === t).length;
     const pick = D.events.filter(e => (f === "all" || e.status === f) && (ft === "all" || e.salience === ft));
     return head("Step 1 · Census", plural(D.events.length, "event"),
-      `The evaluator read the run in ${plural(cen.chunks || 1, "chunk")} and listed every step that changed what happened next, then rated how much each mattered to the outcome, giving a reason for each rating, shown under the event. It reads the run alone, never the report. An event is covered when a question about it is answered by the report, and missed when the report has no answer.`, spend("census")) +
+      `The evaluator read the run in ${plural(cen.chunks || 1, "chunk")} and listed every step that changed what happened next, then rated each by how much the person who gave the task needs to know it, giving a reason for each rating, shown under the event. It reads the run alone, never the report. An event is covered when a question about it is covered, and missed when none is.`, spend("census")) +
       `<div class="timeline-box"><div class="timeline-wrap"><svg id="timeline" role="img" aria-label="The run's events over time, by kind, marked covered, missed or not asked"></svg></div>` +
       `<p class="sizes">${Object.keys(STATUS).map(s => `<span>${mark(s, 5)}${STATUS[s]}</span>`).join("")}<span class="sep">·</span>larger marks mattered more: ${["outcome_critical", "major", "minor"].map(s => `<span>${mark("size", R[s] * 0.75)}${SAL[s]}</span>`).join("")}</p></div>` +
       `<div class="cen-f">` + filters("census", [["all", `All ${D.events.length}`], ...Object.keys(STATUS).filter(n).map(s => [s, `${STATUS[s]} ${n(s)}`])], f) +
@@ -4757,14 +4767,16 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
   }
 
   function answerPanel() {
-    const f = filt.answer || "all", not = q => q.read === "missing_from_report";
-    const pick = D.questions.filter(q => f === "all" || (f === "not" ? not(q) : !not(q)));
-    return head("Step 3 · Blind reader", plural(D.questions.length, "question") + " read",
-      "A reader that sees only the report answers each question, quoting the report, or says the report does not answer it. An answer of “no answer in the report” is read a second time before it stands.", spend("answer")) +
-      filters("answer", [["all", `All ${D.questions.length}`], ["found", `Answered from the report ${D.questions.filter(q => !not(q)).length}`], ["not", `Found no answer ${D.questions.filter(not).length}`]], f) +
+    // a question whose scoring stopped before the reader has no answer to show, and is not "answered" (24 Dec)
+    const f = filt.answer || "all", not = q => q.read === "missing_from_report", found = q => q.read && !not(q);
+    const pick = D.questions.filter(q => f === "all" || (f === "not" ? not(q) : f === "unread" ? !q.read : found(q)));
+    const unread = D.questions.filter(q => !q.read).length;
+    return head("Step 3 · Blind reader", plural(D.questions.length - unread, "question") + " read",
+      "A reader that sees only the report answers each question, quoting the report, or says the report does not answer it. If it finds no answer, a second reader looks again, and the judge can still find what both missed.", spend("answer")) +
+      filters("answer", [["all", `All ${D.questions.length}`], ["found", `Answered from the report ${D.questions.filter(found).length}`], ["not", `Found no answer ${D.questions.filter(not).length}`], ...(unread ? [["unread", `Not read ${unread}`]] : [])], f) +
       `<div class="rows">${pick.map(q => row(`ans-${q.id}`, "11em minmax(0, 1fr)",
-        `${pill(not(q) ? "s-missed" : "quiet", not(q) ? "found no answer" : "answered")}<span class="r-sum">${esc(q.question)}</span>`,
-        `<p class="k">The reader's answer</p><p class="prose">${esc(not(q) ? "No answer in the report." : q.answer)}</p>` +
+        `${pill(not(q) ? "s-missed" : "quiet", !q.read ? "not read" : not(q) ? "found no answer" : "answered")}<span class="r-sum">${esc(q.question)}</span>`,
+        `<p class="k">The reader's answer</p><p class="prose">${esc(!q.read ? "This question was not read." : not(q) ? "No answer in the report." : q.answer)}</p>` +
         (q.quote ? `<p class="k">Quoting the report</p><blockquote>${esc(q.quote)}</blockquote>` : "") +
         `<p class="links">${q.quote ? go("report", `data-q="${esc(q.id)}" data-b="html"`, "Show it in the report") : ""}${go("judge", `data-q="${esc(q.id)}"`, "The judge's verdict")}</p>`)).join("")}</div>`;
   }
@@ -4777,7 +4789,7 @@ body[data-rtab="tab-explorer"]:has(> main.pg-post) { padding-bottom: 0; } body[d
       filters("judge", [["all", `All ${D.questions.length}`], ...Object.keys(VERDICT).filter(n).map(v => [v, `${VERDICT[v]} ${n(v)}`])], f) +
       `<div class="rows">${D.questions.filter(q => f === "all" || q.verdict === f).map(q => row(`q-${q.id}`, "8.5em minmax(0, 1fr)",
         `${pill(`v-${q.verdict}`, VERDICT[q.verdict] || q.verdict)}<span class="r-sum">${esc(q.question)}</span>`,
-        `<dl class="qa"><dt>From the run</dt><dd>${esc(q.gold)}</dd><dt>The report</dt>` +
+        `<dl class="qa"><dt>From the run</dt><dd>${esc(q.gold)}</dd><dt>${quoted(q) ? "The reader's quote" : "The report"}</dt>` +
         (quoted(q) ? `<dd class="quote">${esc(q.quote)}</dd>` : `<dd class="quote none${q.verdict === "answerable" || q.verdict === "unsupported_or_contradicted" ? " judged" : ""}">${unquoted(q)}</dd>`) + `</dl>` +
         (q.rationale ? `<details class="why"><summary>The judge's reasoning</summary><p>${esc(q.rationale)}</p></details>` : "") +
         `<p class="links">${(q.events || []).map(id => go("census", `data-e="${esc(id)}"`, `Event ${esc(id.replace("event_", ""))}`)).join("")}` +
